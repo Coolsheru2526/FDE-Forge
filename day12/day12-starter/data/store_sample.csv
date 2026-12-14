@@ -1,0 +1,7 @@
+Store,StoreType,Assortment,CompetitionDistance,CompetitionOpenSinceMonth,CompetitionOpenSinceYear,Promo2,Promo2SinceWeek,Promo2SinceYear,PromoInterval
+1,c,a,1270,9,2008,0,,,
+2,a,a,570,11,2007,1,13,2010,"Jan,Apr,Jul,Oct"
+3,a,a,14130,12,2006,1,14,2011,"Jan,Apr,Jul,Oct"
+5,a,a,29910,4,2015,0,,,
+7,a,c,24000,4,2013,1,31,2015,"Jan,Apr,Jul,Oct"
+262,b,a,1180,,,0,,,

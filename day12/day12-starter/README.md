@@ -1,0 +1,43 @@
+# Rossmann Store Insight Copilot
+
+Checked against the code on Day 11 (every statement: refer `docs/claim_check.md`).
+
+## What it does
+- Shows store managers their key numbers on a dashboard (`app/dashboard.py`).
+- Answers questions about store rules from the store documents in `data/docs/`, with sources (`app/chat.py`).
+- Gives other apps the same numbers and answers through a web API (`app/api.py`).
+
+## The data
+- The data is read from `data/raw/train_eda.csv` and `data/raw/store_eda.csv` by `load_kept()` in `src/dashboard_data.py`.
+- It covers 62 stores and 48,115 open store-days, from 1 Jan 2013 to 31 Jul 2015.
+- Closed days and days with 0 sales are left out of every number.
+- Every column is described in `docs/data_dictionary.md`.
+
+## Set up
+```
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+Copy `.env.example` to `.env`. Put one key you make up on both lines `STORE_API_KEYS=` and `STORE_API_KEY=`.
+
+## Run it
+- The API: `python -m uvicorn app.api:app --reload`, then open http://127.0.0.1:8000/docs
+- The chat window: `python -m chainlit run app/chat.py --port 8001`
+- The dashboard: `python -m streamlit run app/dashboard.py`
+
+## The API
+- Every endpoint except `/health` needs the `X-API-Key` header. `/health` is open.
+- The keys the API accepts are in `.env`, on the line `STORE_API_KEYS=` (several keys separated by commas).
+- Each key may make 10 calls in any 60 seconds. Call 11 gets status 429 and a Retry-After header.
+- `GET /store/{id}/kpis` returns average sales per open day, customers per day, sales per customer,
+  open store-days and the change vs the same month last year.
+- `GET /store/{id}/days` lists the open days only, oldest first. Closed days are not listed.
+- `GET /store/{id}/days` accepts at most 31 days per call.
+- `POST /ask` answers a question from the store documents and lists its sources.
+- A store that is not in the data gets status 404.
+
+## Tests
+- Run every test with `python -m pytest -q`. With coverage: `python -m pytest -q --cov --cov-report=term-missing`.
+- The client's acceptance tests are in `tests/`. Do not change them: `python -m scripts.check_locked` fails if you do.
+- `src/report.py` holds `promo_uplift()`, which is UAT-locked.

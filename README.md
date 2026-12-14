@@ -25,6 +25,7 @@ Your own lab work goes in your own lab repo, not here.
 | 9 | Tue 8 Dec | Streamlit dashboard, Chainlit chat, feedback buttons | [day9-learner.html](day09/day9-learner.html) | [day9-starter.zip](day09/day9-starter.zip) (unzip and work there; it has its own git history), or browse it in [day9-starter/](day09/day9-starter/). Finished early? [Stretch assignments](day09/day9-stretch.html) |
 | 10 | Wed 9 Dec | Enterprise AI APIs with FastAPI: REST, Pydantic, API keys, rate limits | [day10-learner.html](day10/day10-learner.html) | [day10-starter.zip](day10/day10-starter.zip) (unzip and work there; it has its own git history), or browse it in [day10-starter/](day10/day10-starter/) |
 | 11 | Fri 11 Dec | Tests that catch bugs, coverage gate, docs, Copilot skills (SKILL.md) | [day11-learner.html](day11/day11-learner.html) | [day11-starter.zip](day11/day11-starter.zip) (unzip and work there; it has its own git history), or browse it in [day11-starter/](day11/day11-starter/) |
+| 12 | Mon 14 Dec | Sprint 1 integration: one flow end to end, the "done" checklist, demo storytelling, weekly quiz 2 | [day12-learner.html](day12/day12-learner.html) | [day12-starter.zip](day12/day12-starter.zip) (unzip and work there; it has its own git history), or browse it in [day12-starter/](day12/day12-starter/). Quiz and lab result for the Readiness Arena: `day12_quiz.html` and `lab_day12.py` inside the starter. Finished early? [Stretch assignments](day12/day12-stretch.html) |
 
 ## Run a lab's tests
 ```

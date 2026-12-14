@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE Forge Day 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+
+/* Layout: lab-notebook column on graph paper, shared with Days 1–5 so the course reads as one set */
+:root{
+  --bg:#f6f7f4; --grid:#e3e7e1; --surface:#ffffff; --ink:#18232e; --muted:#5b6670; --line:#d4dad6;
+  --cl:#0e7c6b; --cls:#d7efe9; --op:#6b4fbf; --ops:#e8e2f7; --am:#a15c00; --ams:#f5e6cf; --ok:#1f7a3a; --oks:#dcefe1; --bad:#b3261e; --bads:#f7dedb;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171c; --grid:#1b242b; --surface:#172027; --ink:#e6ecef; --muted:#9aa7b0; --line:#2a363f;
+  --cl:#4fd1b5; --cls:#143a34; --op:#b4a2f0; --ops:#2a2342; --am:#f0b35a; --ams:#3a2a12; --ok:#6fd08c; --oks:#16301f; --bad:#ff8a80; --bads:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171c; --grid:#1b242b; --surface:#172027; --ink:#e6ecef; --muted:#9aa7b0; --line:#2a363f;
+  --cl:#4fd1b5; --cls:#143a34; --op:#b4a2f0; --ops:#2a2342; --am:#f0b35a; --ams:#3a2a12; --ok:#6fd08c; --oks:#16301f; --bad:#ff8a80; --bads:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:920px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem)} h2{font-size:1.45rem} h3{font-size:1.05rem}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:20px;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bench{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.part{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cl);border-top:2px solid var(--cl);padding-top:8px;margin-top:8px}
+.problem{background:var(--ams);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.problem b{font-family:var(--display);color:var(--am)}
+.analogy{border-left:3px solid var(--cl);padding:6px 0 6px 14px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.analogy b,.real b{font-family:var(--display)}
+.breaks{font-size:.93rem;color:var(--muted)} .breaks b{color:var(--bad)}
+.real{border-left:3px solid var(--am);padding:6px 0 6px 14px;max-width:72ch}
+.not{font-size:.93rem;color:var(--muted);max-width:72ch} .not b{color:var(--ink)}
+.mono{font-family:var(--mono)} .fb{font-size:.92rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:500 .9rem var(--body);padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cl);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.card .k{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.88rem}
+td,th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+td.hl{background:var(--bads);color:var(--bad);font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* day strip */
+.day{display:grid;grid-template-columns:1fr 2fr 2fr 3fr;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.day>div{padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.day>div+div{border-left:1px dashed var(--line)}
+.day .h{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.d1{background:var(--cls)} .d2{background:var(--ops)} .d3{background:var(--ams)} .d4{background:var(--oks)}
+@media (max-width:620px){.day{grid-template-columns:1fr 1fr}.day>div+div{border-left:0}.day>div:nth-child(n+3){border-top:1px dashed var(--line)}}
+/* sprints */
+.sprints{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sprints button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-width:0}
+.sprints button small{font-family:var(--mono);font-size:.7rem;opacity:.8}
+@media (max-width:620px){.sprints{grid-template-columns:1fr 1fr}}
+.panel{border:1px dashed var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.quote{font-family:var(--display);font-size:1.1rem}
+/* sorter */
+.sort{display:flex;flex-direction:column;gap:10px}
+.sq{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.sq .row button{padding:5px 10px;font-size:.82rem}
+.sq.right{border-color:var(--ok)} .sq.wrong{border-color:var(--bad)}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.phases button{padding:8px 6px;font-size:.82rem;display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;min-width:0}
+.phases button small{font-family:var(--mono);font-size:.66rem;opacity:.75}
+.phases.sdlc button{border-style:dashed}
+@media (max-width:620px){.phases{grid-template-columns:repeat(3,1fr)}}
+.timebar{display:flex;height:26px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.timebar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.7rem;color:var(--surface);white-space:nowrap;overflow:hidden;transition:flex-basis .3s}
+@media (prefers-reduced-motion:reduce){.timebar div{transition:none}}
+.tb-w{background:var(--op)} .tb-r{background:var(--cl)} .tb-t{background:var(--am)}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+@media (max-width:520px){.tl{grid-template-columns:1fr}}
+/* diff */
+.diff{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);border-radius:6px;overflow-x:auto;background:var(--bg)}
+.diff .file{padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.dl{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:2px 10px;background:transparent;font:inherit;white-space:pre;color:var(--ink);cursor:pointer}
+.dl.add{background:color-mix(in srgb,var(--ok) 10%,transparent)} .dl.del{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.dl.flag{outline:2px solid var(--am);outline-offset:-2px}
+.dl.hit{outline:2px solid var(--ok);outline-offset:-2px}
+.dl.miss{outline:2px dashed var(--bad);outline-offset:-2px}
+.dl.ctx{cursor:default;color:var(--muted)}
+/* code */
+pre.code{font-family:var(--mono);font-size:.8rem;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0;overflow-x:auto;white-space:pre}
+.code .c{color:var(--muted)} .code .n{color:var(--cl);font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{font-size:.82rem;padding:6px 10px}
+/* context */
+.ctxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+@media (max-width:680px){.ctxgrid{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.chk input{margin-top:4px;accent-color:var(--cl)}
+.meter{height:10px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--bg)}
+.meter div{height:100%;background:var(--cl);transition:width .25s}
+.pill{font-family:var(--mono);font-size:.7rem;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.pill.c{background:var(--cls);color:var(--cl)} .pill.o{background:var(--ops);color:var(--op)} .pill.a{background:var(--ams);color:var(--am)}
+.tag{font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.q{display:flex;flex-direction:column;gap:8px;padding-block:14px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.opt{text-align:left;background:var(--bg)}
+.opt.right{border-color:var(--ok);color:var(--ok)} .opt.wrong{border-color:var(--bad);color:var(--bad)}
+.stats{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:.85rem;color:var(--muted)} .stats b{color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointer;font-weight:600} details>*+*{margin-top:8px}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.todo input{margin-top:5px;accent-color:var(--cl)}
+.todo .who{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+a{color:var(--cl)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem}
+/* Day 4 additions */
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:.86rem}
+.bar .lab{display:flex;flex-direction:column;min-width:0}
+.bar .lab small{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.bar .bt{height:18px;border:1px solid var(--line);border-radius:3px;background:var(--bg);overflow:hidden}
+.bar .bt div{height:100%;transition:width .25s}
+.bar .num{text-align:right}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 80px}.bar .bt{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){.bar .bt div,.meter div{transition:none}}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:.88rem;min-width:0}
+.ctl input[type=range]{width:100%;accent-color:var(--cl)}
+.ctl input[type=number]{font:500 .9rem var(--mono);padding:6px 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.verdict{font-family:var(--display);font-size:1.02rem}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fams button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-width:0}
+.fams button small{font-family:var(--mono);font-size:.68rem;opacity:.8}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+.path span{padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:var(--bg)}
+.path span.you{background:var(--ams);border-color:var(--am)} .path span.gw{background:var(--ops);border-color:var(--op)}
+.path span.pv{background:var(--cls);border-color:var(--cl)} .path span.lo{background:var(--oks);border-color:var(--ok)}
+.path i{font-style:normal;color:var(--muted);font-family:var(--mono)}
+pre.code .hl{background:var(--ams);color:var(--ink);border-radius:2px}
+pre.code .chg{background:var(--oks);outline:1px solid var(--ok)}
+.mxwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+@media (max-width:720px){.mxwrap{grid-template-columns:1fr}}
+.mx{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;max-width:420px;width:100%}
+.mx .qd{position:absolute;width:50%;height:50%;padding:8px;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.mx .qd.tl{left:0;top:0;background:var(--oks)} .mx .qd.tr{right:0;top:0;background:var(--cls);text-align:right}
+.mx .qd.bl{left:0;bottom:0;display:flex;align-items:flex-end} .mx .qd.br{right:0;bottom:0;background:var(--bads);display:flex;align-items:flex-end;justify-content:flex-end}
+.mx .dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;color:#fff;font:600 .8rem var(--mono);display:flex;align-items:center;justify-content:center;transition:left .2s,top .2s;box-shadow:0 0 0 2px var(--surface)}
+@media (prefers-reduced-motion:reduce){.mx .dot{transition:none}}
+.mxax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:var(--muted);max-width:420px}
+.idea{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.idea .n{width:24px;height:24px;border-radius:50%;color:#fff;font:600 .78rem var(--mono);display:flex;align-items:center;justify-content:center}
+.idea .sl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.idea label{font-size:.8rem;display:flex;flex-direction:column}
+.idea input{accent-color:var(--cl)}
+.step{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.step.done{border-color:var(--cl)}
+.outcome{padding:12px 14px;border-radius:6px;background:var(--cls);border:1px solid var(--cl)}
+.outcome.stop{background:var(--ams);border-color:var(--am)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ladder>div{padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--bg)}
+.ladder>div+div{border-left:1px dashed var(--line)}
+.ladder>div.pick{background:var(--cls);outline:2px solid var(--cl);outline-offset:-2px}
+.ladder h3{font-size:.98rem}
+.ladder .ex{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+@media (max-width:680px){.ladder{grid-template-columns:1fr}.ladder>div+div{border-left:0;border-top:1px dashed var(--line)}}
+.ans{display:block;margin-top:6px;font-family:var(--mono);font-size:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;white-space:pre-wrap}
+
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+details.sec>summary{cursor:pointer;list-style:none;padding:16px 22px;display:flex;gap:10px 12px;align-items:baseline;flex-wrap:wrap}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"+";font-family:var(--mono);color:var(--cl);width:1ch}
+details.sec[open]>summary::before{content:"–"}
+details.sec>summary h2{min-width:0;flex-basis:100%;font-size:1.3rem}
+summary:focus-visible{outline:2px solid var(--cl);outline-offset:2px}
+.body{padding:0 22px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.kind{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.k-talk{color:var(--op);background:var(--ops)} .k-guided{color:var(--cl);background:var(--cls)} .k-chal{color:var(--am);background:var(--ams)}
+.k-quiz{color:var(--ok);background:var(--oks)} .k-sim{color:var(--bad);background:var(--bads)} .k-check{color:var(--muted);background:var(--bg)}
+.topic{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.04em;padding:2px 9px;border-radius:99px;border:1px dashed var(--muted);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.88rem;color:var(--muted)}
+h3.ph{font-size:1.2rem} h4{font-family:var(--display);font-size:1rem;margin:0;line-height:1.25}
+.card .k{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.out{font-family:var(--mono);font-size:.8rem;border:1px dashed var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code{margin:0;padding:12px 14px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-family:var(--mono);font-size:.8rem;line-height:1.55;overflow-x:auto;white-space:pre}
+.stages{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:.78rem}
+.stages span{padding:3px 9px;border-radius:4px;background:var(--cls);color:var(--cl);border:1px solid var(--cl)}
+.stages i{color:var(--muted);font-style:normal}
+.st{font-family:var(--mono);font-size:.7rem;padding:1px 6px;border-radius:3px;background:var(--cls);color:var(--cl);white-space:nowrap}
+td code,li code{overflow-wrap:anywhere}
+code,pre,.out,.mono,.num{font-variant-ligatures:none}
+details.recap{border:1px dashed var(--cl);border-radius:6px;padding:10px 14px;background:var(--bg)}
+details.recap>summary{color:var(--cl)}
+button.ti{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border-radius:50%;border:1px solid var(--cl);background:var(--cls);color:var(--cl);font:italic 700 .72rem/1 Georgia,serif;vertical-align:middle;cursor:pointer;text-transform:none;letter-spacing:0}
+button.ti[aria-expanded=true]{background:var(--cl);color:var(--surface)}
+.tipbox{position:fixed;z-index:50;width:min(340px,calc(100vw - 32px));padding:10px 12px;border:1px solid var(--cl);border-left:4px solid var(--cl);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.18);background:var(--surface);color:var(--ink);font:400 .85rem/1.5 var(--mono);text-transform:none;letter-spacing:0;white-space:normal}
+.tipbox[hidden]{display:none}
+.stagelink{cursor:pointer}
+.flow{display:flex;flex-direction:column;gap:4px}
+.fstep{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.fstep.fnext{border-style:dashed;border-color:var(--cl)}
+.fh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.fy{font-size:.92rem} .fy b{color:var(--ok)} .fn{font-size:.92rem} .fn b{color:var(--bad)}
+.fg{font-size:.85rem;font-family:var(--mono);color:var(--am)}
+.farrow{text-align:center;color:var(--muted);font-family:var(--mono);line-height:1}
+
+.how{border:1px solid var(--op);background:var(--ops);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.how b{font-family:var(--display);color:var(--op)}
+.cp{border:1px solid var(--cl);border-radius:6px;overflow:hidden;background:var(--bg)}
+.cp .k{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--cl);background:var(--cls);padding:6px 12px}
+.cp pre.code{border:0;border-radius:0;white-space:pre-wrap}
+details.stuck{border:1px dashed var(--am);border-radius:6px;padding:10px 14px;background:var(--bg)}
+details.stuck>summary{color:var(--am)}
+.client{border-left:3px solid var(--bad);padding:6px 0 6px 14px;font-family:var(--display)}
+
+#calc input{width:100%;font:500 .9rem var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.golden{border:2px solid var(--bad);background:var(--bads);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.golden>b{font-family:var(--display);color:var(--bad);font-size:1.05rem}
+.golden ol{margin:0}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big2>div{border-radius:6px;padding:14px;font-family:var(--display);font-size:1.15rem;line-height:1.35}
+.big2 .no{background:var(--bads);border:2px solid var(--bad)}
+.big2 .yes{background:var(--oks);border:2px solid var(--ok)}
+.big2 small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+@media (max-width:560px){.big2{grid-template-columns:1fr}}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.status div{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:2px;font-size:.86rem}
+.status b{font-family:var(--mono)}
+.layers{display:flex;flex-direction:column;gap:6px;max-width:520px}
+.layers div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--bg);font-size:.9rem}
+.layers .api{background:var(--cls);border-color:var(--cl)}
+.layers i{display:block;text-align:center;color:var(--muted);font-style:normal;font-family:var(--mono)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="eyebrow">FDE Forge · Day 12 · Fri 11 Dec · Sprint 1</div>
+    <h1>One flow, proven done, shown well</h1>
+    <p>The client says: <b>"Every part of your system passed its tests. But a manager still got an answer with no source. On Wednesday, show me one flow that works end to end, and proof that it's done."</b> Today you join search, the prompt, the API and the dashboard into one flow. You check it against the client's definition of done. Then you demo it, and take weekly quiz 2.</p>
+    <p>Open one section at a time. Every lab says what you end with, what to run and what you should see.</p>
+    <div class="legend"><span class="kind k-talk">Talk</span><span>trainer explains</span><span class="kind k-chal">Challenge</span><span>pairs work alone</span><span class="kind k-sim">Client simulation</span><span>the trainer plays the client</span><span class="kind k-sim">Show &amp; tell</span><span>teams demo</span><span class="kind k-check">Checkpoint</span><span>commit</span><span class="kind k-quiz">Quiz</span><span>read and answer; do not run anything</span></div>
+    <p class="fb">One question goes through 6 stages. Tap the strip to open the flow map.</p>
+    <div class="stages stagelink" aria-label="Today's stages" role="link" tabindex="0" data-go="tflow"><span>I1 Question</span><i>→</i><span>I2 Search</span><i>→</i><span>I3 Gate</span><i>→</i><span>I4 Prompt + model</span><i>→</i><span>I5 Source check</span><i>→</i><span>I6 Screen</span></div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#t0">Plan</a><a href="#t1">Client brief</a><a href="#t2">Talk 1</a><a href="#t3">Challenge A</a><a href="#t4">Challenge B</a><a href="#t5">Talk 2</a><a href="#t6">Challenge 1</a><a href="#t7">Talk 3</a><a href="#t8">Client simulation</a><a href="#t9">Show &amp; tell</a><a href="#t10">Checkpoint</a><a href="#t11">Quiz 2</a><a href="#tflow">Flow map</a><a href="#twords">Words</a>
+    </nav>
+  </header>
+
+  <details class="sec" id="t0" open>
+    <summary><span class="eyebrow">Before 9:30</span><span class="topic">Topic: Day plan · setup</span><h2>Today's plan and setup</h2></summary>
+    <div class="body">
+      <div class="scroll"><table>
+        <tr><th>Time</th><th>Type</th><th>Block</th><th>Stage</th></tr>
+        <tr><td class="num">9:30–9:45</td><td><span class="kind k-talk">Talk</span></td><td>The client brief</td><td></td></tr>
+        <tr><td class="num">9:45–10:05</td><td><span class="kind k-talk">Talk</span></td><td>Talk 1: connecting the parts</td><td>I1–I6</td></tr>
+        <tr><td class="num">10:05–11:00</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge A: every question through the API</td><td>I2–I5</td></tr>
+        <tr><td class="num">11:00–11:15</td><td colspan="3">Break</td></tr>
+        <tr><td class="num">11:15–12:30</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge B: the dashboard joins the flow</td><td>I6</td></tr>
+        <tr><td class="num">12:30–1:30</td><td colspan="3">Lunch</td></tr>
+        <tr><td class="num">1:30–1:50</td><td><span class="kind k-talk">Talk</span></td><td>Talk 2: the "done" checklist</td><td>All</td></tr>
+        <tr><td class="num">1:50–2:50</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge 1: close the gaps before the client does</td><td>All</td></tr>
+        <tr><td class="num">2:50–3:05</td><td colspan="3">Break</td></tr>
+        <tr><td class="num">3:05–3:20</td><td><span class="kind k-talk">Talk</span></td><td>Talk 3: demo storytelling</td><td></td></tr>
+        <tr><td class="num">3:20–3:50</td><td><span class="kind k-sim">Client simulation</span></td><td>Demo prep, and the brief changes</td><td></td></tr>
+        <tr><td class="num">3:50–5:10</td><td><span class="kind k-sim">Show &amp; tell</span></td><td>Each team demos its flow end to end</td><td>All</td></tr>
+        <tr><td class="num">5:10–5:15</td><td><span class="kind k-check">Checkpoint</span></td><td>Commit your work</td><td></td></tr>
+        <tr><td class="num">5:15–5:45</td><td><span class="kind k-quiz">Quiz</span></td><td>Weekly quiz 2 (Days 7 to 11), then submit your work</td><td></td></tr>
+        <tr><td class="num">5:45–6:00</td><td><span class="kind k-talk">Talk</span></td><td>Feedback and the Day 13 preview</td><td></td></tr>
+      </table></div>
+      <div class="part">Setup (before 9:30)</div>
+      <ol>
+        <li>Unzip <code>day12-starter.zip</code>. In VS Code: File → Open Folder → <code>day12-starter</code>.</li>
+        <li>Check you opened the right folder: it must hold <code>requirements.txt</code>, <code>app</code>, <code>src</code>, <code>scripts</code> and <code>docs</code>. Windows "Extract All" often makes <code>day12-starter\day12-starter\</code>. If you see only another <code>day12-starter</code> folder inside, open that inner one.</li>
+        <li>Open the terminal (Ctrl+`) and run:</li>
+      </ol>
+<pre class="code">python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python -m pytest -q</pre>
+      <p>Expected last line:</p>
+<div class="out">24 failed, 254 passed</div>
+      <ul>
+        <li>The 254 that pass are everything from Days 6 to 11. The 24 that fail are the client's Day 12 checks in <code>tests/test_day12_checks.py</code>, plus one older client test that a teammate broke. They turn green as you finish each block.</li>
+        <li>No new library today. No model key needed: the assistant uses saved replies (replay), as on Days 9 to 11.</li>
+        <li>Mac or Linux: use <code>source .venv/bin/activate</code> on line 2.</li>
+      </ul>
+      <p>Copy <code>.env.example</code> to a new file <code>.env</code>. As on Day 10, make up one key and put the same text on both lines <code>STORE_API_KEYS=</code> and <code>STORE_API_KEY=</code>.</p>
+      <div class="part">Today's files</div>
+      <div class="scroll"><table>
+        <tr><th>File</th><th>What it holds</th><th>Used in</th></tr>
+        <tr><td><code>app/flow.py</code></td><td>New. Four empty functions that join the parts. The docstrings are the spec.</td><td>Challenges A, B</td></tr>
+        <tr><td><code>config/flow.json</code></td><td>New. <code>min_score</code>, the gate's setting.</td><td>Challenge A</td></tr>
+        <tr><td><code>app/api.py</code></td><td>The Day 10 API, with two new endpoints to finish: <code>POST /ask/trace</code> and <code>GET /health/parts</code>.</td><td>Challenges A, B</td></tr>
+        <tr><td><code>app/api_schemas.py</code>, <code>app/api_client.py</code></td><td>The shapes of the two new replies, and two new client methods. Finished.</td><td>Challenges A, B</td></tr>
+        <tr><td><code>app/dashboard.py</code></td><td>The Day 9 dashboard, with two comments marked B3 where your code goes.</td><td>Challenge B</td></tr>
+        <tr><td><code>app/smoke.py</code></td><td>New. One empty function: six checks of the running flow.</td><td>Challenge B</td></tr>
+        <tr><td><code>scripts/check_done.py</code>, <code>docs/definition_of_done.md</code></td><td>The client's done checklist, and the script that checks it.</td><td>Challenge 1</td></tr>
+        <tr><td><code>lab_day12.py</code>, <code>day12_quiz.html</code></td><td>Your Readiness Arena lab result and weekly quiz 2. You only type your name and answers.</td><td>Submit your work</td></tr>
+        <tr><td><code>docs/demo_script.md</code></td><td>A demo plan to fill in.</td><td>Talk 3, Show &amp; tell</td></tr>
+        <tr><td><code>tests/test_day12_checks.py</code> and every other file in <code>tests/</code></td><td>The client's acceptance tests. UAT-locked: do not change.</td><td>All day</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details class="sec" id="t1">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">9:30 · 15 min</span><span class="topic">Topic: Client brief · Sprint 1 integration</span><h2>The client brief</h2></summary>
+    <div class="body">
+      <div class="card"><div class="k">Message from the client's head of retail operations</div>
+        <p class="quote">"On Wednesday our regional director sees your Sprint 1 demo.</p><p class="quote">Last week a store manager asked your chat: 'What does a blank CompetitionDistance mean?' It answered 'It usually means there is no known competitor.' No source. Your team said every test passed.</p><p class="quote">I don't want five parts that each pass. I want one flow that works, and proof that it's done."</p></div>
+      <div class="scroll"><table>
+        <tr><th>The client asks</th><th>You build</th></tr>
+        <tr><td>No answer without a source</td><td>A check at the API: an answer with no source becomes a refusal</td></tr>
+        <tr><td>Don't pay the model for questions you can't answer</td><td>A gate before the model, set by the search score</td></tr>
+        <tr><td>Managers ask from the dashboard too</td><td>An Ask box in the dashboard, through the API</td></tr>
+        <tr><td>Tell me fast if something is broken</td><td>A health check per part, and a six-check smoke test</td></tr>
+        <tr><td>Proof it's done</td><td>Every item of the Sprint 1 done checklist passing</td></tr>
+        <tr><td>A demo my director understands</td><td>A 5-minute demo built around one manager's question</td></tr>
+      </table></div>
+      <p><b>Sprint 1 defense</b>: Wednesday 16 Dec (Day 15). A panel checks your working flow against the client's list. A missing must-have fails the team.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t2">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">9:45 · 20 min</span><span class="topic">Topic: Integration patterns</span><h2>Talk 1: connecting the parts</h2></summary>
+    <div class="body">
+      <div class="problem"><b>The problem</b>
+        <span>Every part passes its own tests. Search finds 3 paragraphs. The model writes JSON that Pydantic accepts. The API returns 200. The chat shows the text. Yet the manager got an answer with no source. No single part is wrong. The chain is.</span></div>
+      <p><b>Integration</b> means connecting the parts so that one question flows through all of them: screen, API, search, model, and back to the screen.</p>
+      <div class="part">A tiny worked example: three questions through the chain</div>
+      <p>The <b>search score</b> <button class="ti" type="button" data-k="score" aria-label="What is this?">i</button> is how close the best paragraph is to the question (Day 5), from 0 to 1. <b>min_score</b> is the lowest score we accept before we call the model. Ours is 0.2, in <code>config/flow.json</code>.</p>
+      <div class="scroll"><table>
+        <tr><th>Question</th><th>I2 Best score</th><th>I3 Gate (0.2)</th><th>I4 Model reply</th><th>I5 Source check</th><th>I6 Manager sees</th><th>Before today</th></tr>
+        <tr><td>Can I put on a promotion on a bank holiday?</td><td class="num">0.457</td><td>pass</td><td>"No, not unless…" with 1 source</td><td>pass</td><td>The answer and its source</td><td>The same</td></tr>
+        <tr><td>What is Rossmann's share price today?</td><td class="num">0.187</td><td><b>stop</b>: 0.187 &lt; 0.2</td><td>not called</td><td>skipped</td><td>"I can't answer that from the store documents."</td><td>The model was called and refused (one paid call)</td></tr>
+        <tr><td>What does a blank CompetitionDistance mean?</td><td class="num">0.444</td><td>pass</td><td>"It usually means…" with <b>0 sources</b></td><td><b>stop</b>: no source</td><td>"I can't answer that from the store documents."</td><td>The manager saw the answer with no source</td></tr>
+      </table></div>
+      <p>When a check stops a question, the API sends the refusal sentence straight to the screen. The later stages are skipped.</p>
+      <p>Search missed the right paragraph for the third question. The model answered from its own memory. Only a check <b>between</b> the parts can catch that.</p>
+      <div class="part">Six rules for connecting the parts</div>
+      <div class="scroll"><table>
+        <tr><th>Rule</th><th>Why</th><th>If you skip it</th><th>Built when</th></tr>
+        <tr><td><b>1. Every screen asks through the API.</b> Both screens send every question to the API. Neither screen answers on its own.</td><td>The key check, call limit and source check sit in one place.</td><td>The dashboard skips the key and the source check. Two screens can give two different answers.</td><td>Chat: Day 10. Dashboard Ask box: <b>today</b> (Challenge B)</td></tr>
+        <tr><td><b>2. Parts agree on the exact shape of the data.</b> The Pydantic models <code>AskIn</code> and <code>AskOut</code>.</td><td>One part can change inside without breaking the others.</td><td>Someone renames a field and a screen breaks in the demo.</td><td><b>Already done</b>, Day 10. Today's new shapes come ready-made</td></tr>
+        <tr><td><b>3. Check before and after the model.</b> Before: best score below 0.2 means refuse, with no model call. After: no source means refuse.</td><td>Weak questions cost nothing. Unsourced answers never reach a manager.</td><td>You pay for guesses, and managers act on them.</td><td><b>Today</b> (Challenge A)</td></tr>
+        <tr><td><b>4. Report each part's status, not just "up".</b> Data, search, prompt, model, keys.</td><td>You see in seconds which part is broken.</td><td>The API says "up" while the model key is missing.</td><td><code>/health</code> ("up"): Day 10. Per part: <b>today</b> (Challenge B)</td></tr>
+        <tr><td><b>5. Have a backup when a part is missing.</b></td><td>The flow still runs: saved replies instead of a live model, a clear message instead of a crash.</td><td>One missing part stops the whole demo.</td><td>Saved replies: Day 6. "API not running" message: Day 10. Sidebar status line: <b>today</b></td></tr>
+        <tr><td><b>6. Run a 2-second check of the whole running system before every demo.</b> This is called a <b>smoke test</b> (<code>app/smoke.py</code>).</td><td>Proof that it works right now.</td><td>You find the problem in front of the client.</td><td><b>Today</b> (Challenge B)</td></tr>
+      </table></div>
+      <div class="card"><div class="k">Example: rule 1</div>
+        <p>A manager types into the dashboard's Ask box: <i>"What does a blank CompetitionDistance mean?"</i></p>
+        <ul>
+          <li><b>Right way:</b> the dashboard sends the question to the API (<code>POST /ask</code>, with its key). The API runs the key check, the call limit, search, the gate, the model and the source check, then sends the reply back. The model's answer has no source, so the manager sees "I can't answer that from the store documents."</li>
+          <li><b>Wrong way:</b> the dashboard calls the Python answer function directly and skips the API. No key check, no call limit, no source check. The manager sees the model's answer with no source. The chat, which goes through the API, refuses the same question.</li>
+        </ul></div>
+      <div class="part">Three kinds of test</div>
+      <div class="scroll"><table>
+        <tr><th>Test</th><th>Checks</th><th>Runs</th><th>Example</th></tr>
+        <tr><td>Unit test (Day 11)</td><td>One function, tiny input</td><td>In pytest, no server</td><td><code>must_have_source</code> on one reply</td></tr>
+        <tr><td>End-to-end test</td><td>One question through every layer</td><td>In pytest, the API inside the test (Day 10 <code>client</code> fixture)</td><td>POST <code>/ask/trace</code>, check the exact reply</td></tr>
+        <tr><td>Smoke test</td><td>The real running flow, a few checks</td><td>Against the API you started</td><td><code>python -m app.smoke</code></td></tr>
+      </table></div>
+      <p class="not"><b>What the gate does NOT do:</b> it does not make answers right. It only stops questions where search found nothing close. A real question with a low score is refused too.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t3">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">10:05 · 55 min</span><span class="topic">Topic: Integration patterns · search + prompt + API</span><h2>Challenge A: every question through the API</h2></summary>
+    <div class="body">
+      <p class="fb">You need: Talk 1 (rules 1 and 3, end-to-end test), Day 5 (search score), Day 6 (grounded answer, refusal), Day 10 (<code>/ask</code>, <code>AskOut</code>, the <code>client</code> and <code>anon</code> fixtures).</p>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>Every question goes through the API, and an answer without a source never reaches a manager.</p></div>
+      <div class="card"><div class="k">Instructions</div>
+        <ol class="inst">
+          <li><b>A1</b> <span class="st">I5</span> In <code>app/flow.py</code>, complete <code>must_have_source</code>.</li>
+          <li><b>A2</b> <span class="st">I2</span> <span class="st">I3</span> <span class="st">I4</span> <span class="st">I5</span> In <code>app/flow.py</code>, complete <code>ask_traced</code>.</li>
+          <li><b>A3</b> In <code>app/api.py</code>, make <code>POST /ask</code> answer through <code>ask_traced</code>, with the same three fields as before. Complete <code>POST /ask/trace</code>.</li>
+          <li><b>A4</b> Create <code>tests/test_end_to_end.py</code>. Write at least 3 tests that send a question to the API and check the exact reply: one answered with its source, one refused before the model, one refused because it had no source.</li>
+        </ol>
+        <p>The docstrings are the spec. Replace each <code>raise NotImplementedError(...)</code> line. Do not change <code>app/api_logic.py</code> or any client test.</p></div>
+      <h3 class="ph">Run the client's check</h3>
+<pre class="code">python -m pytest -q tests/test_day12_checks.py -k test_a_
+python -m pytest -q tests/test_end_to_end.py</pre>
+<div class="out">9 passed, 14 deselected</div>
+      <p>The second command says <code>passed</code> with no <code>failed</code>. The number is your own number of tests.</p>
+      <h3 class="ph">Run it end to end</h3>
+<pre class="code">python -m uvicorn app.api:app --reload</pre>
+      <p>Open <code>http://127.0.0.1:8000/docs</code>. Click Authorize and type your key. Open <code>POST /ask/trace</code>, click Try it out, and send <code>{"question": "What is Rossmann's share price today?"}</code>. Expected body:</p>
+<div class="out">{
+  "answer": "I can't answer that from the store documents.",
+  "refused": true,
+  "sources": [],
+  "top_score": 0.187,
+  "paragraphs": [
+    "data_dictionary.md > StoreType",
+    "sop_store_operations.md > Staff planning",
+    "promo_rules.md > Measuring promotion impact"
+  ],
+  "model_called": false
+}</div>
+      <p>Then send <code>{"question": "What does a blank CompetitionDistance mean?"}</code> to <code>POST /ask</code>. Expected body:</p>
+<div class="out">{
+  "answer": "I can't answer that from the store documents.",
+  "refused": true,
+  "sources": []
+}</div>
+      <p><b>Client question:</b> "Your chat told my manager 'It usually means there is no known competitor', with no source. Can that happen again?" Answer with your <code>/ask/trace</code> output.</p>
+      <h3 class="ph">Answer these (one line each)</h3>
+      <p class="fb">Write your answers in a new file <code>results/day12_answers.md</code>, under a heading for each challenge.</p>
+      <ol>
+        <li><b>AQ1</b> For the share price question, what was the top score, and was the model called? What did the gate save?</li>
+        <li><b>AQ2</b> The CompetitionDistance question scored 0.444, above the gate. Which stage refused it, and why did the model's reply fail there?</li>
+        <li><b>AQ3</b> Send "What does StateHoliday b stand for?" to <code>/ask/trace</code>. The store documents do answer it. What happened, and which number explains it?</li>
+        <li><b>AQ4</b> Should <code>min_score</code> stay at 0.2? Change it in <code>config/flow.json</code>, restart the API, and send the AQ1 and AQ3 questions again. What changed, and what does your new value cost? Aim for Level 4.</li>
+      </ol>
+      <div class="ladder">
+        <div><h3>Level 1</h3><p>Say what happened.</p></div>
+        <div><h3>Level 2</h3><p>Explain why, with evidence from your own output.</p></div>
+        <div><h3>Level 3</h3><p>Try one fix and show the new result.</p></div>
+        <div class="pick"><h3>Level 4</h3><p>Say what the fix costs, with numbers.</p></div>
+      </div>
+      <p><b>Done when</b> AQ4 shows the <code>/ask/trace</code> reply for both questions at 0.2 and at your new value, from your own run. Then set <code>min_score</code> back to 0.2.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t4">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">11:15 · 75 min</span><span class="topic">Topic: Integration patterns · dashboard + API</span><h2>Challenge B: the dashboard joins the flow</h2></summary>
+    <div class="body">
+      <p class="fb">You need: Talk 1 (rules 1, 4, 5 and 6), Challenge A, Day 9 (Streamlit sidebar, buttons, the page reruns on every click), Day 10 (<code>StoreApi</code>, <code>reply_text</code>, status codes 401, 403 and 429).</p>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>A manager can ask the assistant from the dashboard. The dashboard says when the API is down. One command proves the whole flow works before a demo.</p></div>
+      <div class="card"><div class="k">Instructions</div>
+        <ol class="inst">
+          <li><b>B1</b> In <code>app/flow.py</code>, complete <code>parts_status</code>. In <code>app/api.py</code>, complete <code>GET /health/parts</code>.</li>
+          <li><b>B2</b> In <code>app/flow.py</code>, complete <code>api_status_line</code>.</li>
+          <li><b>B3</b> <span class="st">I6</span> In <code>app/dashboard.py</code>, at the two B3 comments:
+            <ul>
+              <li>In the sidebar, show the API status line as a caption, for an API client made with <code>StoreApi.from_env()</code>.</li>
+              <li>At the bottom, add a heading "Ask the assistant", a text box with the key <code>ask</code>, and a button "Ask" with the key <code>ask_btn</code>. On a click, show the reply from <code>reply_text</code> (Day 10).</li>
+            </ul>
+            The dashboard must not call the assistant code directly. Keep the tiles and charts as they are.</li>
+          <li><b>B4</b> In <code>app/smoke.py</code>, complete <code>smoke</code>.</li>
+        </ol>
+        <p>The docstrings are the spec. Replace each <code>raise NotImplementedError(...)</code> line.</p></div>
+      <h3 class="ph">Run the client's check</h3>
+<pre class="code">python -m pytest -q tests/test_day12_checks.py -k test_b_</pre>
+<div class="out">8 passed, 15 deselected</div>
+      <h3 class="ph">Run it end to end</h3>
+      <p>Three terminals. Activate <code>.venv</code> in each.</p>
+<pre class="code">python -m uvicorn app.api:app
+python -m app.smoke
+python -m streamlit run app/dashboard.py</pre>
+      <p>Expected from the smoke test:</p>
+<div class="out">PASS  health     62 stores, 48,115 rows
+PASS  parts      all parts ok
+PASS  kpis       store 1: 4527 a day
+PASS  answer     promo_rules.md > Holidays and promotions
+PASS  refusal    refused
+PASS  wrong key  403
+Smoke test: 6 of 6 passed</div>
+      <ul>
+        <li>The dashboard sidebar says <code>API: up (62 stores, 48,115 rows)</code>.</li>
+        <li>In the Ask box, ask "Can I put on a promotion on a bank holiday?" and click Ask. You see the answer, a blank line, then <code>Sources: promo_rules.md &gt; Holidays and promotions</code>.</li>
+        <li>Stop the API (Ctrl+C in its terminal). Click Ask again. You see <code>The store API is not running. Start it with: python -m uvicorn app.api:app</code>. Reload the page: the sidebar says <code>API: not running. Start it with: python -m uvicorn app.api:app</code>.</li>
+      </ul>
+      <p><b>Client question:</b> "If the API dies on the demo laptop on Wednesday, what will my director see on the dashboard?" Answer with what your screen showed.</p>
+      <h3 class="ph">Answer these (one line each)</h3>
+      <ol>
+        <li><b>BQ1</b> Stop the API. Start it again with no model key and <code>CHAT_PROVIDER</code> set to <code>anthropic</code> (Windows: <code>set CHAT_PROVIDER=anthropic</code>). What do <code>/health</code> and <code>/health/parts</code> each say? Which one would you show the client? Then clear it (<code>set CHAT_PROVIDER=</code>) and restart.</li>
+        <li><b>BQ2</b> Run the smoke test 3 times inside one minute. What happens on run 3, and which Day 10 rule explains it?</li>
+        <li><b>BQ3</b> <code>/health</code> needs no key, but <code>/health/parts</code> does. Why?</li>
+        <li><b>BQ4</b> For BQ2: would you change the smoke test, the rate limit, or neither? Try one change and show the smoke output before and after. Say what it costs or risks, with numbers. Aim for Level 4.</li>
+      </ol>
+      <div class="ladder">
+        <div><h3>Level 1</h3><p>Say what happened.</p></div>
+        <div><h3>Level 2</h3><p>Explain why, with evidence from your own output.</p></div>
+        <div><h3>Level 3</h3><p>Try one fix and show the new result.</p></div>
+        <div class="pick"><h3>Level 4</h3><p>Say what the fix costs, with numbers.</p></div>
+      </div>
+      <p><b>Done when</b> BQ4 shows the smoke output before and after your change, from your own terminal.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t5">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">1:30 · 20 min</span><span class="topic">Topic: Definition of done</span><h2>Talk 2: the "done" checklist</h2></summary>
+    <div class="body">
+      <div class="problem"><b>The problem</b>
+        <span>A team says "done" on Friday. On Wednesday the panel opens <code>config/demo.json</code> and finds an API key in it. "Secrets not in code" is a must-have. The team fails, with a flow that works.</span></div>
+      <p>The <b>done checklist</b> is a list the client and the team agree on before work starts. You may say "done" only when every item is ticked, and every tick has <b>proof</b>: a command and what it printed, or a file and a line. (The industry calls this a <b>definition of done</b>.)</p>
+      <div class="part">A tiny worked example: one item, from claim to proof</div>
+      <div class="scroll"><table>
+        <tr><th></th><th>Weak</th><th>Strong</th></tr>
+        <tr><td>Claim</td><td>"We don't have secrets in the code."</td><td>"D3 passes."</td></tr>
+        <tr><td>Proof</td><td>None</td><td><code>python -m scripts.check_done</code> prints <code>D3 PASS</code></td></tr>
+        <tr><td>If it fails</td><td>The panel finds it</td><td>The script prints <code>secret-looking text at config/demo.json:4</code>. You fix it before Wednesday.</td></tr>
+      </table></div>
+      <div class="part">The client's Sprint 1 done checklist</div>
+      <div class="scroll"><table>
+        <tr><th>Item</th><th>Done means</th><th>From</th></tr>
+        <tr><td>D1</td><td>Every test passes. Coverage is 70% or more.</td><td>Day 11</td></tr>
+        <tr><td>D2</td><td>No UAT-locked file has changed.</td><td>Day 11</td></tr>
+        <tr><td>D3</td><td>No secret in code, config or docs. <code>.env</code> is in <code>.gitignore</code>.</td><td>Day 7</td></tr>
+        <tr><td>D4</td><td>Through the API, every out-of-scope question is refused, and every answer has a source.</td><td>Days 6, 12</td></tr>
+        <tr><td>D5</td><td>Promotion findings are written as associations, not causes.</td><td>Day 8</td></tr>
+        <tr><td>D6</td><td>The cost sheet is filled in with real numbers.</td><td>Day 7</td></tr>
+        <tr><td>D7</td><td><code>copilot-instructions.md</code> names the UAT-locked files and today's files.</td><td>Days 1, 11</td></tr>
+        <tr><td>D8</td><td><code>README.md</code> says how to run the whole flow, with the smoke test.</td><td>Days 11, 12</td></tr>
+      </table></div>
+      <div class="part">What a script cannot check</div>
+      <ul>
+        <li>The dashboard and the chat answer through the API, live in a browser.</li>
+        <li>The smoke test passes in a fresh terminal.</li>
+        <li>Each team member can explain one part of the flow.</li>
+      </ul>
+      <p>These go in the "By hand" table of <code>docs/definition_of_done.md</code>, with who checked and what they found.</p>
+      <div class="part">A key in git history</div>
+      <p>Deleting a key from a file does not delete it from git. Every old commit still holds it. Anyone with the repo can read it with <code>git log -p</code>.</p>
+      <ul>
+        <li><b>Purpose of rotating a key</b> (making a new one and stopping the old one): the leaked key stops working.</li>
+        <li><b>If you skip it:</b> the old key still works for whoever copied the repo.</li>
+      </ul>
+      <p class="not"><b>What the done checklist does NOT do:</b> it does not say the product is good. It says the agreed minimum is met, with proof.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t6">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">1:50 · 60 min</span><span class="topic">Topic: Definition of done</span><h2>Challenge 1: close the gaps before the client does</h2></summary>
+    <div class="body">
+      <p class="fb">You need: Talk 2, Challenges A and B, Day 7 (<code>python -m app.cost_report</code>, <code>.env</code>, keys), Day 8 (associations, <code>python -m src.claims</code>), Day 11 (<code>copilot-instructions.md</code>, README checked against the code).</p>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>Your repo meets every item of the client's Sprint 1 done checklist, with proof.</p></div>
+      <div class="card"><div class="k">Instructions</div>
+        <ol class="inst">
+          <li>Run the checker. Fix every FAIL in the repo itself.</li>
+          <li>Do not change <code>scripts/check_done.py</code> or any client test. Do not delete a file the checker reads to make it pass.</li>
+          <li>Numbers you write must come from a command you ran today.</li>
+          <li>Fill in the "By hand" table in <code>docs/definition_of_done.md</code>.</li>
+          <li>In <code>results/day12_answers.md</code>, add a table: item, what was wrong, what you changed, your proof.</li>
+        </ol></div>
+      <h3 class="ph">Run the checker</h3>
+<pre class="code">python -m scripts.check_done</pre>
+      <p>D1 runs every test, so it takes about 30 seconds. <code>--quick</code> skips D1. At the start (Challenges A and B finished):</p>
+<div class="out">Sprint 1 definition of done
+  D1 FAIL  All tests pass, coverage 70% or more
+           - 6 test(s) fail
+  D2 PASS  Client's UAT-locked files unchanged
+  D3 FAIL  No secrets in code, config or docs
+           - secret-looking text at config/demo.json:4: Secret-looking value
+  D4 PASS  Out-of-scope refused, every answer has a source
+  D5 FAIL  Promotion findings are associations
+           - results/insight_pack.md:24 cause word 'drive'
+  D6 FAIL  Cost estimate filled in
+           - show_and_tell/cost_sheet.md still has 5 blank(s) ___
+           - Results row 'Opus 5.5 for everything' needs 3 numbers
+           - Results row 'Sonnet 5.5 for everything' needs 3 numbers
+           - Results row 'Haiku 5.5 for everything' needs 3 numbers
+           - Results row 'Our routing rule' needs 3 numbers
+  D7 FAIL  copilot-instructions.md up to date
+           - does not name today's file app/flow.py
+           - does not name today's file app/smoke.py
+  D8 FAIL  README says how to run the whole flow
+           - README.md has no "## Run the whole flow" section
+Done: 2 of 8</div>
+      <p>When you are done:</p>
+<div class="out">Done: 8 of 8</div>
+<pre class="code">python -m pytest -q tests/test_day12_checks.py -k test_done_</pre>
+<div class="out">6 passed, 17 deselected</div>
+      <p><b>Client question:</b> "Is Sprint 1 done? Prove it in one minute." Answer by running the checker live.</p>
+      <h3 class="ph">Answer these (one line each)</h3>
+      <ol>
+        <li><b>1Q1</b> D3: you took the key out of <code>config/demo.json</code>. Run <code>git log -p config/demo.json</code>. Is the key safe now? What else must the team do?</li>
+        <li><b>1Q2</b> D5: write your new Insight 3 sentence. Why can't this data support the word "drive"?</li>
+        <li><b>1Q3</b> D6: what did you recommend, at what monthly cost, and which number in your assumptions would change it most?</li>
+        <li><b>1Q4</b> Pick one item from the "By hand" table. How did you check it, what did you find, and what would it cost to make a script check it? Aim for Level 4.</li>
+      </ol>
+      <div class="ladder">
+        <div><h3>Level 1</h3><p>Say what happened.</p></div>
+        <div><h3>Level 2</h3><p>Explain why, with evidence from your own output.</p></div>
+        <div><h3>Level 3</h3><p>Try one fix and show the new result.</p></div>
+        <div class="pick"><h3>Level 4</h3><p>Say what the fix costs, with numbers.</p></div>
+      </div>
+      <p><b>Done when</b> <code>results/day12_answers.md</code> holds your checker output with <code>Done: 8 of 8</code>, from your own terminal.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t7">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">3:05 · 15 min</span><span class="topic">Topic: Demo storytelling</span><h2>Talk 3: demo storytelling</h2></summary>
+    <div class="body">
+      <div class="problem"><b>The problem</b>
+        <span>Teams demo in the order they built: setup, data, API, dashboard. The director waits 8 minutes to see anything she cares about. She remembers the one error.</span></div>
+      <p><b>Demo storytelling</b> means building the demo around one client question, not around your work.</p>
+      <div class="part">A tiny worked example: the first 30 seconds</div>
+      <div class="scroll"><table>
+        <tr><th>Weak opening</th><th>Strong opening</th></tr>
+        <tr><td>"We used FastAPI with Pydantic models and a FAISS-style search over 40 chunks…"</td><td>"Store 1 is down 1.1% on last July. The manager wants to run an extra promo on the bank holiday. Let's ask."</td></tr>
+      </table></div>
+      <div class="part">Five parts, in this order</div>
+      <div class="scroll"><table>
+        <tr><th>Part</th><th>Time</th><th>What you do</th><th>If you skip it</th></tr>
+        <tr><td>1. The client question</td><td>30 s</td><td>One real manager question, in their words.</td><td>Nobody knows why they are watching.</td></tr>
+        <tr><td>2. The live flow</td><td>5 min</td><td>Answer it live, screen by screen. Real numbers.</td><td>It looks like slides, not software.</td></tr>
+        <tr><td>3. The evidence</td><td>2 min</td><td>Smoke test, definition of done, one number from your own run.</td><td>"Does it really work?" stays open.</td></tr>
+        <tr><td>4. The limits</td><td>1 min</td><td>What it does not do yet, said before they find it.</td><td>They find it, and trust drops.</td></tr>
+        <tr><td>5. The ask</td><td>30 s</td><td>One decision you need from the client.</td><td>The meeting ends with no next step.</td></tr>
+      </table></div>
+      <div class="part">Plan B</div>
+      <ul>
+        <li>Run the smoke test 5 minutes before you start.</li>
+        <li>Have a short screen recording of the flow, made earlier, ready to play.</li>
+        <li>A second laptop with the same commit and <code>.env</code>.</li>
+        <li>If an answer is wrong live: say so, open <code>/ask/trace</code>, and show which paragraphs search found. That turns an error into evidence.</li>
+      </ul>
+      <p>One person drives the screen. One person talks. Rehearse once with a timer.</p>
+      <p class="not"><b>What storytelling does NOT do:</b> it does not hide a broken flow. It makes a working flow easy to understand.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t8">
+    <summary><span class="kind k-sim">Client simulation</span><span class="eyebrow">3:20 · 30 min</span><span class="topic">Topic: Demo storytelling · changing scope</span><h2>Client simulation: demo prep, and the brief changes</h2></summary>
+    <div class="body">
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>A demo plan your team can deliver in the time the client gives you, even after the brief changes.</p></div>
+      <ol>
+        <li>Fill in <code>docs/demo_script.md</code>: all five parts and the Plan B table.</li>
+        <li>Rehearse once with a timer.</li>
+        <li>Partway through, the trainer, as the client, changes the brief. Change your script to fit. Write what changed, and what you cut, at the bottom of <code>docs/demo_script.md</code>.</li>
+      </ol>
+      <p>Each team's Client-Comms Lead talks to the client. Builders drive the screens.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t9">
+    <summary><span class="kind k-sim">Show &amp; tell</span><span class="eyebrow">3:50 · 80 min</span><span class="topic">Topic: Demo storytelling · end-to-end flow</span><h2>Show &amp; tell: the flow, end to end</h2></summary>
+    <div class="body">
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>The client sees one manager's question answered live, end to end, with evidence, and knows what you need next.</p></div>
+      <p>Each team has about 10 minutes:</p>
+      <ol>
+        <li>Your demo, from your script, in the time the client gave you.</li>
+        <li><code>python -m app.smoke</code> and <code>python -m scripts.check_done --quick</code>, live.</li>
+        <li>The client's questions.</li>
+      </ol>
+      <p>The client asks every team the same 3 questions:</p>
+      <ul>
+        <li>What beat it? (What was hardest to get right, and why?)</li>
+        <li>What would you change?</li>
+        <li>What gets worse if you do?</li>
+      </ul>
+      <p>The mentor gives each team one thing that worked and one thing to fix before Wednesday. Write both at the bottom of <code>docs/demo_script.md</code>.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t10">
+    <summary><span class="kind k-check">Checkpoint</span><span class="eyebrow">5:10 · 5 min</span><span class="topic">Topic: Lab commit</span><h2>Checkpoint: commit your work</h2></summary>
+    <div class="body">
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>Today's flow, fixes, answers and demo script are saved in one commit.</p></div>
+<pre class="code">python -m pytest -q
+git status
+git add -A
+git commit -m "Day 12: one flow, definition of done, demo script"</pre>
+      <p>Expected: the last line of <code>pytest</code> says <code>passed</code> with no <code>failed</code>. Before you commit, <code>git status</code> must not list <code>.env</code>.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t11">
+    <summary><span class="kind k-quiz">Quiz</span><span class="eyebrow">5:15 · 30 min</span><span class="topic">Topic: Days 7 to 11</span><h2>Weekly quiz 2, submit your work, Day 13 preview</h2></summary>
+    <div class="body">
+      <p>Weekly quiz 2 is in your day12 folder: <code>day12_quiz.html</code>. Double-click it to open it in your browser.</p>
+      <ul>
+        <li>Type your name exactly as it is on the participant list.</li>
+        <li>Answer the 20 questions on Days 7 to 11. Read and answer. Do not run anything. You see the right answer after you pick.</li>
+        <li>Write the 3 short answers from today's challenges (AQ4, BQ4, 1Q4). Aim for Level 4.</li>
+        <li>Click <b>Download my result</b>.</li>
+      </ul>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Submit your work</div>
+        <p>Your day is scored on the Readiness Arena: quiz 30%, Python lab 70%. Your best push counts. A push after 11:59 PM gets 80%.</p>
+        <ol>
+          <li>Download the quiz result (above). It saves a file like <code>harshit_d12_html.json</code>.</li>
+          <li>Open <code>lab_day12.py</code> in your day12 folder. Type your name on the <code>NAME</code> line, and fill in the 3 lines under "About you". Then run:
+<pre class="code">python lab_day12.py</pre>
+            It checks three levels: basic = Challenges A and B (the client's tests), stretch = your <code>stretch/RESULTS.md</code> from the stretch page, challenge = Challenge 1 (the client's tests).</li>
+          <li>Open a terminal in <code>genai\dashboard</code> and run, before 11:59 PM:
+<pre class="code">python devpro.py push 12</pre>
+            Always type the 12. Without it, push sends the highest day it finds.</li>
+        </ol>
+<div class="out">basic     17/17 tests passed  (Challenges A and B: ...)
+stretch   stretch/RESULTS.md found
+challenge 6/6 tests passed  (Challenge 1: ...)</div>
+        <p>That is the full result. Fewer passed tests still count: push what you have. No stretch work yet? The stretch line says <code>no stretch/RESULTS.md</code>, and the other levels still count.</p>
+        <p class="not"><b>No quiz pushed = 0 for its 30%.</b> Download the quiz result before you push.</p>
+      </div>
+      <div class="part">Day 13 preview: build day</div>
+      <p>Monday is a build day. Your team closes the gaps from today's feedback and makes the flow feature-complete. Mentors check in every 1 to 2 hours. The cost estimate and security checklist are finalised for Wednesday's defense.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="tflow">
+    <summary><span class="eyebrow">Flow map</span><span class="topic">Topic: Day 12 stages</span><h2>Flow map: one question, end to end</h2></summary>
+    <div class="body">
+<div class="flow">
+  <div class="fstep"><div class="fh"><span class="st">I1</span><b>Question</b><span class="mono fb">Typed in the dashboard or chat → POST /ask</span></div><div class="fy"><b>Enables:</b> Every screen goes through the API, with the key, the limit and the input check (Challenge B).</div><div class="fn"><b>Does NOT:</b> Does not know what the documents hold.</div><div class="fg">Gap → Find the closest paragraphs.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">I2</span><b>Search</b><span class="mono fb">Question → 3 paragraphs + scores</span></div><div class="fy"><b>Enables:</b> The answer can only use real store documents (Day 5).</div><div class="fn"><b>Does NOT:</b> Does not say if the best paragraph is good enough.</div><div class="fg">Gap → Weak matches still go to the model.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">I3</span><b>Gate</b><span class="mono fb">Top score &lt; min_score → refuse, no model call</span></div><div class="fy"><b>Enables:</b> No cost and no guess for questions search can't match (Challenge A).</div><div class="fn"><b>Does NOT:</b> Does not make answers right. A real question with a low score is refused too.</div><div class="fg">Gap → The model can still answer without a source.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">I4</span><b>Prompt + model</b><span class="mono fb">Grounded prompt → JSON reply checked by Pydantic</span></div><div class="fy"><b>Enables:</b> A short answer with source labels (Day 6).</div><div class="fn"><b>Does NOT:</b> Does not stop the model writing a fact with no source.</div><div class="fg">Gap → Unsourced answers can leave the API.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">I5</span><b>Source check</b><span class="mono fb">Answer with 0 sources → refusal</span></div><div class="fy"><b>Enables:</b> Every answer a manager sees can be checked (Challenge A).</div><div class="fn"><b>Does NOT:</b> Does not check that the source really says it.</div><div class="fg">Gap → The screens must show it, and say when the API is down.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">I6</span><b>Screen</b><span class="mono fb">Dashboard and chat → reply text + sources, or a clear error</span></div><div class="fy"><b>Enables:</b> A manager asks from either screen and gets the same answer. The smoke test proves the whole chain (Challenge B).</div><div class="fn"><b>Does NOT:</b> Does not prove the agreed minimum is met.</div><div class="fg">Gap → The definition of done (Challenge 1).</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep fnext"><div class="fh"><b>Next</b></div><div>Day 13: build day, closing today's gaps. Day 14: defense prep and code freeze. Day 15: the Sprint 1 defense. Sprint 2: better search and answer quality, measured in CI.</div></div>
+</div>
+    </div>
+  </details>
+
+  <details class="sec" id="twords">
+    <summary><span class="eyebrow">Words</span><span class="topic">Topic: Glossary</span><h2>Words used today</h2></summary>
+    <div class="body">
+      <div class="scroll"><table>
+        <tr><th>Word</th><th>Meaning</th></tr>
+        <tr><td>Integration</td><td>Connecting the parts so one question flows through all of them.</td></tr>
+                <tr><td>Layer</td><td>One part of the flow with one job: screen, API, plain functions, data.</td></tr>
+        <tr><td>Contract</td><td>The agreed shape of what one layer sends another, such as <code>AskOut</code>.</td></tr>
+        <tr><td>Every screen asks through the API</td><td>Both screens send every question to the API. Neither screen answers on its own.</td></tr>
+        <tr><td>Search score</td><td>How close a paragraph is to the question, 0 to 1 (Day 5).</td></tr>
+        <tr><td><code>min_score</code></td><td>The lowest best-paragraph score we accept before we call the model. Ours: 0.2.</td></tr>
+        <tr><td>Gate</td><td>A check that stops a request before an expensive step.</td></tr>
+        <tr><td>Source check</td><td>An answer with no source label becomes a refusal.</td></tr>
+        <tr><td>Trace</td><td>What happened to one request on the way: score, paragraphs, model called or not.</td></tr>
+        <tr><td>Health check</td><td>A quick reply that says if a service is up. Per part: which part is ready.</td></tr>
+        <tr><td>Backup</td><td>A safe replacement for a missing part, such as saved replies instead of a live model.</td></tr>
+        <tr><td>End-to-end test</td><td>A test that sends one request through every layer and checks the exact result.</td></tr>
+        <tr><td>Smoke test</td><td>A few quick checks of the real running flow, before a demo or release.</td></tr>
+        <tr><td>Done checklist (definition of done)</td><td>A list the client and the team agree on before work starts. You say "done" only when every item is ticked, with proof.</td></tr>
+        <tr><td>Proof</td><td>A command and what it printed, or a file and a line, that shows an item is ticked.</td></tr>
+        <tr><td>Must-have (non-negotiable)</td><td>An item the panel will not pass without.</td></tr>
+        <tr><td>Rotate a key</td><td>Make a new key and stop the old one working.</td></tr>
+        <tr><td>Demo script</td><td>The plan of a demo: question, live flow, evidence, limits, the ask, Plan B.</td></tr>
+        <tr><td>Plan B</td><td>What you do if the demo breaks.</td></tr>
+      </table></div>
+    </div>
+  </details>
+</div>
+<script>
+(function(){
+  const secs=[...document.querySelectorAll('details.sec')];
+  secs.forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) secs.forEach(o=>{ if(o!==d) o.open=false; }); }));
+  function go(id){ const t=document.getElementById(id); if(t&&t.classList.contains('sec')){ t.open=true; t.scrollIntoView({block:'start'}); } }
+  document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
+  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  document.querySelectorAll('[data-go]').forEach(el=>{ const f=()=>go(el.dataset.go); el.addEventListener('click',f); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); f(); } }); });
+  if(location.hash) go(location.hash.slice(1));
+})();
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const TIPS={
+    score:'Score = cosine similarity of the question and the paragraph (Day 5): both turned into length-1 vectors, then the dot product. 1 = same words, 0 = nothing in common. Share price question: best paragraph 0.187, so 0.187 < 0.2 and the gate refuses.'
+  };
+  const tip=document.createElement('div'); tip.className='tipbox'; tip.hidden=true; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+  let cur=null;
+  function closeTip(){ tip.hidden=true; if(cur) cur.setAttribute('aria-expanded','false'); cur=null; }
+  function openTip(b){
+    if(cur&&cur!==b) closeTip(); cur=b; b.setAttribute('aria-expanded','true');
+    tip.textContent=TIPS[b.dataset.k]||''; tip.hidden=false;
+    const r=b.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, vw=document.documentElement.clientWidth;
+    tip.style.left=Math.max(16,Math.min(r.left-8, vw-16-w))+'px';
+    tip.style.top=(r.bottom+8+h>window.innerHeight && r.top-8-h>0 ? r.top-8-h : r.bottom+8)+'px';
+  }
+  document.querySelectorAll('button.ti').forEach(b=>{
+    b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); cur===b ? closeTip() : openTip(b); });
+  });
+  document.addEventListener('click',e=>{ if(cur && !tip.contains(e.target)) closeTip(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeTip(); });
+  window.addEventListener('resize',closeTip);
+
+})();
+</script>
+</body>
+</html>

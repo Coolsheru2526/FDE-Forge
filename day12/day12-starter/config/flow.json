@@ -1,0 +1,4 @@
+{
+  "note": "Day 12. The search score below which /ask refuses without calling the model. Change only with a written reason in prompt_log.md.",
+  "min_score": 0.2
+}

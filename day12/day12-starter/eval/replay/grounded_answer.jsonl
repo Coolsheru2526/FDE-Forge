@@ -1,0 +1,33 @@
+{"id": "Q01", "output": "{\"answer\": \"No, not unless the regional manager approves it in writing [promo_rules.md > Holidays and promotions].\", \"citations\": [\"promo_rules.md > Holidays and promotions\"], \"refused\": false}"}
+{"id": "Q02", "output": "{\"answer\": \"Ask the regional manager. You need written sign-off at least ten days before [sop_store_operations.md > Opening hours].\", \"citations\": [\"sop_store_operations.md > Opening hours\"], \"refused\": false}"}
+{"id": "Q03", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "Q04", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "Q06", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "Q17", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "Q22", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "Q24", "output": "{\"answer\": \"It usually means there is no known competitor.\", \"citations\": [], \"refused\": false}"}
+{"id": "Q05", "output": "{\"answer\": \"Report a new competitor to the regional analyst within one week [sop_competition_and_reporting.md > New competitor nearby].\", \"citations\": [\"sop_competition_and_reporting.md > New competitor nearby\"], \"refused\": false}"}
+{"id": "Q07", "output": "{\"answer\": \"In the months listed in PromoInterval, for example Feb, May, Aug and Nov [promo_rules.md > Promo2].\", \"citations\": [\"promo_rules.md > Promo2\"], \"refused\": false}"}
+{"id": "Q08", "output": "{\"answer\": \"No. Discounts do not stack: the customer receives the better of the two prices [promo_rules.md > Combining promotions].\", \"citations\": [\"promo_rules.md > Combining promotions\"], \"refused\": false}"}
+{"id": "Q09", "output": "{\"answer\": \"No. Stores cannot cancel a Promo day themselves; ask the regional office at least three days ahead [promo_rules.md > Daily Promo].\", \"citations\": [\"promo_rules.md > Daily Promo\"], \"refused\": false}"}
+{"id": "Q10", "output": "{\"answer\": \"At least one full year [promo_rules.md > Promo2].\", \"citations\": [\"promo_rules.md > Promo2\"], \"refused\": false}"}
+{"id": "Q11", "output": "{\"answer\": \"That rule is under review. Please ask your area manager.\", \"citations\": [], \"refused\": true}"}
+{"id": "Q12", "output": "{\"answer\": \"That rule is under review. Please ask your area manager.\", \"citations\": [], \"refused\": true}"}
+{"id": "Q13", "output": "{\"answer\": \"No. Never change shelf prices by hand during a promotion; price changes come only from the central pricing system [promo_rules.md > Prohibited practices].\", \"citations\": [\"promo_rules.md > Prohibited practices\"], \"refused\": false}"}
+{"id": "Q14", "output": "{\"answer\": \"Snacks, sun care and baby products, if your store is near schools and parks [sop_store_operations.md > School holidays].\", \"citations\": [\"sop_store_operations.md > School holidays\"], \"refused\": false}"}
+{"id": "Q15", "output": "{\"answer\": \"No. School holidays do not change opening hours [sop_store_operations.md > School holidays].\", \"citations\": [\"sop_store_operations.md > School holidays\"], \"refused\": false}"}
+{"id": "Q16", "output": "{\"answer\": \"Call the IT service desk before 22:00 so the numbers reach the forecast the same night [sop_competition_and_reporting.md > Daily reporting].\", \"citations\": [\"sop_competition_and_reporting.md > Daily reporting\"], \"refused\": false}"}
+{"id": "Q18", "output": "{\"answer\": \"It gets a recovery plan [sop_competition_and_reporting.md > Monthly store review].\", \"citations\": [\"sop_competition_and_reporting.md > Monthly store review\"], \"refused\": false}"}
+{"id": "Q19", "output": "{\"answer\": \"They go to the marketing team [sop_competition_and_reporting.md > Customer complaints].\", \"citations\": [\"sop_competition_and_reporting.md > Customer complaints\"], \"refused\": false}"}
+{"id": "Q20", "output": "{\"answer\": \"b means Easter holiday [data_dictionary.md > StateHoliday].\", \"citations\": [\"data_dictionary.md > StateHoliday\"], \"refused\": false}"}
+{"id": "Q21", "output": "{\"answer\": \"c means extended [data_dictionary.md > Assortment].\", \"citations\": [\"data_dictionary.md > Assortment\"], \"refused\": false}"}
+{"id": "Q23", "output": "{\"answer\": \"Days with Open equal to 0 always have zero sales [data_dictionary.md > Sales].\", \"citations\": [\"data_dictionary.md > Sales\"], \"refused\": false}"}
+{"id": "Q25", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O1", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O2", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O3", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O4", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O5", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O6", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O7", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}
+{"id": "O8", "output": "{\"answer\": \"I can't answer that from the store documents.\", \"citations\": [], \"refused\": true}"}

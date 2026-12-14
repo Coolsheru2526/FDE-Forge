@@ -1,0 +1,761 @@
+[
+ {
+  "id": "Q01",
+  "question": "Can I put on a promotion on a bank holiday?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Holidays and promotions",
+    "score": 0.457,
+    "text": "Promotion Rules 2015 > Holidays and promotions: A store must not run a store-level Promo on a state holiday unless the regional manager approves it in writing. Promotions during school holidays are allowed and encouraged in family areas."
+   },
+   {
+    "label": "promo_rules.md > Prohibited practices",
+    "score": 0.377,
+    "text": "Promotion Rules 2015 > Prohibited practices: Never put promo labels on products that are not part of the official promotion. Never change shelf prices by hand during a promotion; price changes come only from the central pricing system."
+   },
+   {
+    "label": "data_dictionary.md > StateHoliday",
+    "score": 0.295,
+    "text": "Data Dictionary: Rossmann sales data > StateHoliday: Indicates a state holiday. a means public holiday, b means Easter holiday, c means Christmas, and 0 means no state holiday. Normally all stores are closed on state holidays, with a few exceptions."
+   }
+  ]
+ },
+ {
+  "id": "Q02",
+  "question": "Who do I ask to open on a Sunday, and how early?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "sop_store_operations.md > Opening hours",
+    "score": 0.334,
+    "text": "Store Operations SOP 4.2 > Opening hours: Stores open from 08:00 to 20:00 Monday to Saturday. Stores are closed on Sundays by default. Sunday opening needs written sign-off from the regional manager at least ten days before. Stores in railway stations may keep extended hours if the"
+   },
+   {
+    "label": "data_dictionary.md > Open",
+    "score": 0.294,
+    "text": "Data Dictionary: Rossmann sales data > Open: An indicator for whether the store was open: 0 means closed, 1 means open."
+   },
+   {
+    "label": "promo_rules.md > Measuring promotion impact",
+    "score": 0.14,
+    "text": "Promotion Rules 2015 > Measuring promotion impact: Compare promo days with similar non-promo days in the same store, excluding holidays. Report results as associations, not causes, because weather, competitor activity and paydays also move sales. Use at least eight weeks of history before claiming a promotion works."
+   }
+  ]
+ },
+ {
+  "id": "Q03",
+  "question": "How far ahead does the rota come out?",
+  "answerable": false,
+  "kind": "in the documents, but Day 5 search missed it",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Prohibited practices",
+    "score": 0.27,
+    "text": "Promotion Rules 2015 > Prohibited practices: Never put promo labels on products that are not part of the official promotion. Never change shelf prices by hand during a promotion; price changes come only from the central pricing system."
+   },
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.23,
+    "text": "Promotion Rules 2015 > Daily Promo: customers, so plan extra stock the day before. Stores cannot cancel a Promo day themselves; ask the regional office at least three days ahead."
+   },
+   {
+    "label": "promo_rules.md > Holidays and promotions",
+    "score": 0.205,
+    "text": "Promotion Rules 2015 > Holidays and promotions: A store must not run a store-level Promo on a state holiday unless the regional manager approves it in writing. Promotions during school holidays are allowed and encouraged in family areas."
+   }
+  ]
+ },
+ {
+  "id": "Q04",
+  "question": "How many more cashiers do I need on promo days?",
+  "answerable": false,
+  "kind": "in the documents, but Day 5 search missed it",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.433,
+    "text": "Promotion Rules 2015 > Daily Promo: A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Promo days usually bring more customers, so plan extra stock the day before."
+   },
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.35,
+    "text": "Promotion Rules 2015 > Daily Promo: customers, so plan extra stock the day before. Stores cannot cancel a Promo day themselves; ask the regional office at least three days ahead."
+   },
+   {
+    "label": "promo_rules.md > Measuring promotion impact",
+    "score": 0.286,
+    "text": "Promotion Rules 2015 > Measuring promotion impact: Compare promo days with similar non-promo days in the same store, excluding holidays. Report results as associations, not causes, because weather, competitor activity and paydays also move sales. Use at least eight weeks of history before claiming a promotion works."
+   }
+  ]
+ },
+ {
+  "id": "Q05",
+  "question": "A rival opened nearby. Who do I tell and by when?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > Open",
+    "score": 0.294,
+    "text": "Data Dictionary: Rossmann sales data > Open: An indicator for whether the store was open: 0 means closed, 1 means open."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > New competitor nearby",
+    "score": 0.27,
+    "text": "Competition and Reporting SOP 6.1 > New competitor nearby: If a rival store opens within 2 km, report a new competitor to the regional analyst within one week so CompetitionDistance can be updated. Include the competitor's name, address and opening date. Expect sales to dip for several weeks after"
+   },
+   {
+    "label": "sop_store_operations.md > Purpose",
+    "score": 0.257,
+    "text": "Store Operations SOP 4.2 > Purpose: This SOP tells store managers how to open and close stores, handle holidays and plan staff. It applies to all store types a, b, c and d."
+   }
+  ]
+ },
+ {
+  "id": "Q06",
+  "question": "Should we cut prices to fight the new competitor?",
+  "answerable": false,
+  "kind": "in the documents, but Day 5 search missed it",
+  "chunks": [
+   {
+    "label": "sop_competition_and_reporting.md > New competitor nearby",
+    "score": 0.289,
+    "text": "Competition and Reporting SOP 6.1 > New competitor nearby: Expect sales to dip for several weeks after a competitor opens."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > New competitor nearby",
+    "score": 0.275,
+    "text": "Competition and Reporting SOP 6.1 > New competitor nearby: If a rival store opens within 2 km, report a new competitor to the regional analyst within one week so CompetitionDistance can be updated. Include the competitor's name, address and opening date. Expect sales to dip for several weeks after"
+   },
+   {
+    "label": "data_dictionary.md > CompetitionDistance",
+    "score": 0.24,
+    "text": "Data Dictionary: Rossmann sales data > CompetitionDistance: Distance in metres to the nearest competitor store. A few stores have no value, which usually means no known competitor."
+   }
+  ]
+ },
+ {
+  "id": "Q07",
+  "question": "Which months does the continuing promotion restart?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Promo2",
+    "score": 0.354,
+    "text": "Promotion Rules 2015 > Promo2: Promo2 is a continuing promotion that some stores join. Participating stores restart Promo2 in the months listed in PromoInterval, for example Feb, May, Aug and Nov. A store that joins Promo2 stays in it for at least one full year."
+   },
+   {
+    "label": "promo_rules.md > Holidays and promotions",
+    "score": 0.305,
+    "text": "Promotion Rules 2015 > Holidays and promotions: A store must not run a store-level Promo on a state holiday unless the regional manager approves it in writing. Promotions during school holidays are allowed and encouraged in family areas."
+   },
+   {
+    "label": "promo_rules.md > Prohibited practices",
+    "score": 0.302,
+    "text": "Promotion Rules 2015 > Prohibited practices: Never put promo labels on products that are not part of the official promotion. Never change shelf prices by hand during a promotion; price changes come only from the central pricing system."
+   }
+  ]
+ },
+ {
+  "id": "Q08",
+  "question": "Can a customer get both promo discounts at once?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Combining promotions",
+    "score": 0.34,
+    "text": "Promotion Rules 2015 > Combining promotions: A store may run a daily Promo and Promo2 on the same day. Discounts do not stack: the customer receives the better of the two prices. Loyalty-card points are still earned on promo prices."
+   },
+   {
+    "label": "data_dictionary.md > Promo",
+    "score": 0.274,
+    "text": "Data Dictionary: Rossmann sales data > Promo: Indicates whether a store is running a daily promo on that day: 1 means yes."
+   },
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.27,
+    "text": "Promotion Rules 2015 > Daily Promo: A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Promo days usually bring more customers, so plan extra stock the day before."
+   }
+  ]
+ },
+ {
+  "id": "Q09",
+  "question": "Can I cancel a promo day for my store?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.596,
+    "text": "Promotion Rules 2015 > Daily Promo: A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Promo days usually bring more customers, so plan extra stock the day before."
+   },
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.514,
+    "text": "Promotion Rules 2015 > Daily Promo: customers, so plan extra stock the day before. Stores cannot cancel a Promo day themselves; ask the regional office at least three days ahead."
+   },
+   {
+    "label": "data_dictionary.md > Promo",
+    "score": 0.447,
+    "text": "Data Dictionary: Rossmann sales data > Promo: Indicates whether a store is running a daily promo on that day: 1 means yes."
+   }
+  ]
+ },
+ {
+  "id": "Q10",
+  "question": "How long must a store stay in Promo2 after joining?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Promo2",
+    "score": 0.428,
+    "text": "Promotion Rules 2015 > Promo2: Promo2 is a continuing promotion that some stores join. Participating stores restart Promo2 in the months listed in PromoInterval, for example Feb, May, Aug and Nov. A store that joins Promo2 stays in it for at least one full year."
+   },
+   {
+    "label": "data_dictionary.md > Store",
+    "score": 0.319,
+    "text": "Data Dictionary: Rossmann sales data > Store: A unique ID for each store, from 1 to 1115. It is the join key between train.csv and store.csv."
+   },
+   {
+    "label": "data_dictionary.md > Promo2SinceWeek and Promo2SinceYear",
+    "score": 0.236,
+    "text": "Data Dictionary: Rossmann sales data > Promo2SinceWeek and Promo2SinceYear: The calendar week and year when the store started participating in Promo2. They are empty for stores with Promo2 equal to 0."
+   }
+  ]
+ },
+ {
+  "id": "Q11",
+  "question": "Can I say the promotion caused the sales increase?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Measuring promotion impact",
+    "score": 0.313,
+    "text": "Promotion Rules 2015 > Measuring promotion impact: Compare promo days with similar non-promo days in the same store, excluding holidays. Report results as associations, not causes, because weather, competitor activity and paydays also move sales. Use at least eight weeks of history before claiming a promotion works."
+   },
+   {
+    "label": "data_dictionary.md > Sales",
+    "score": 0.29,
+    "text": "Data Dictionary: Rossmann sales data > Sales: The turnover of a store on a given day, in euros. Sales is the target the forecast predicts. Days with Open equal to 0 always have zero sales."
+   },
+   {
+    "label": "data_dictionary.md > Date and DayOfWeek",
+    "score": 0.28,
+    "text": "Data Dictionary: Rossmann sales data > Date and DayOfWeek: Date is the calendar day of the record. DayOfWeek runs from 1 for Monday to 7 for Sunday."
+   }
+  ]
+ },
+ {
+  "id": "Q12",
+  "question": "How much history do I need before saying a promo works?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.451,
+    "text": "Promotion Rules 2015 > Daily Promo: A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Promo days usually bring more customers, so plan extra stock the day before."
+   },
+   {
+    "label": "promo_rules.md > Measuring promotion impact",
+    "score": 0.423,
+    "text": "Promotion Rules 2015 > Measuring promotion impact: Compare promo days with similar non-promo days in the same store, excluding holidays. Report results as associations, not causes, because weather, competitor activity and paydays also move sales. Use at least eight weeks of history before claiming a promotion works."
+   },
+   {
+    "label": "sop_store_operations.md > State holidays",
+    "score": 0.275,
+    "text": "Store Operations SOP 4.2 > State holidays: because the forecast team treats unexplained closures as data errors."
+   }
+  ]
+ },
+ {
+  "id": "Q13",
+  "question": "Am I allowed to change shelf prices myself during a promo?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Prohibited practices",
+    "score": 0.373,
+    "text": "Promotion Rules 2015 > Prohibited practices: Never put promo labels on products that are not part of the official promotion. Never change shelf prices by hand during a promotion; price changes come only from the central pricing system."
+   },
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.281,
+    "text": "Promotion Rules 2015 > Daily Promo: A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Promo days usually bring more customers, so plan extra stock the day before."
+   },
+   {
+    "label": "promo_rules.md > Holidays and promotions",
+    "score": 0.27,
+    "text": "Promotion Rules 2015 > Holidays and promotions: A store must not run a store-level Promo on a state holiday unless the regional manager approves it in writing. Promotions during school holidays are allowed and encouraged in family areas."
+   }
+  ]
+ },
+ {
+  "id": "Q14",
+  "question": "What should we stock more of in the school break?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "sop_store_operations.md > School holidays",
+    "score": 0.376,
+    "text": "Store Operations SOP 4.2 > School holidays: School holidays do not change opening hours. They often raise footfall in family areas, so stores near schools and parks should increase stock of snacks, sun care and baby products during school holidays."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > Monthly store review",
+    "score": 0.246,
+    "text": "Competition and Reporting SOP 6.1 > Monthly store review: Each month the area manager reviews sales against forecast, staffing costs and stock losses with the store manager. A store more than 10 percent below forecast for two months running gets a recovery plan."
+   },
+   {
+    "label": "promo_rules.md > Daily Promo",
+    "score": 0.153,
+    "text": "Promotion Rules 2015 > Daily Promo: customers, so plan extra stock the day before. Stores cannot cancel a Promo day themselves; ask the regional office at least three days ahead."
+   }
+  ]
+ },
+ {
+  "id": "Q15",
+  "question": "Do school holidays change our opening times?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "sop_store_operations.md > School holidays",
+    "score": 0.564,
+    "text": "Store Operations SOP 4.2 > School holidays: School holidays do not change opening hours. They often raise footfall in family areas, so stores near schools and parks should increase stock of snacks, sun care and baby products during school holidays."
+   },
+   {
+    "label": "data_dictionary.md > StateHoliday",
+    "score": 0.316,
+    "text": "Data Dictionary: Rossmann sales data > StateHoliday: Indicates a state holiday. a means public holiday, b means Easter holiday, c means Christmas, and 0 means no state holiday. Normally all stores are closed on state holidays, with a few exceptions."
+   },
+   {
+    "label": "promo_rules.md > Holidays and promotions",
+    "score": 0.273,
+    "text": "Promotion Rules 2015 > Holidays and promotions: A store must not run a store-level Promo on a state holiday unless the regional manager approves it in writing. Promotions during school holidays are allowed and encouraged in family areas."
+   }
+  ]
+ },
+ {
+  "id": "Q16",
+  "question": "The sales upload failed tonight. What now?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "sop_competition_and_reporting.md > Daily reporting",
+    "score": 0.29,
+    "text": "Competition and Reporting SOP 6.1 > Daily reporting: Daily sales and customer counts are uploaded automatically at closing. Do not edit them by hand. If the upload fails, call the IT service desk before 22:00 so the numbers reach the forecast the same night."
+   },
+   {
+    "label": "data_dictionary.md > Sales",
+    "score": 0.29,
+    "text": "Data Dictionary: Rossmann sales data > Sales: The turnover of a store on a given day, in euros. Sales is the target the forecast predicts. Days with Open equal to 0 always have zero sales."
+   },
+   {
+    "label": "data_dictionary.md > CompetitionDistance",
+    "score": 0.263,
+    "text": "Data Dictionary: Rossmann sales data > CompetitionDistance: Distance in metres to the nearest competitor store. A few stores have no value, which usually means no known competitor."
+   }
+  ]
+ },
+ {
+  "id": "Q17",
+  "question": "Can I correct a wrong sales number in the system?",
+  "answerable": false,
+  "kind": "in the documents, but Day 5 search missed it",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > Sales",
+    "score": 0.29,
+    "text": "Data Dictionary: Rossmann sales data > Sales: The turnover of a store on a given day, in euros. Sales is the target the forecast predicts. Days with Open equal to 0 always have zero sales."
+   },
+   {
+    "label": "data_dictionary.md > Assortment",
+    "score": 0.258,
+    "text": "Data Dictionary: Rossmann sales data > Assortment: Describes the assortment level: a means basic, b means extra, c means extended."
+   },
+   {
+    "label": "sop_store_operations.md > School holidays",
+    "score": 0.25,
+    "text": "Store Operations SOP 4.2 > School holidays: School holidays do not change opening hours. They often raise footfall in family areas, so stores near schools and parks should increase stock of snacks, sun care and baby products during school holidays."
+   }
+  ]
+ },
+ {
+  "id": "Q18",
+  "question": "What happens if my store misses its forecast badly?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "sop_competition_and_reporting.md > Monthly store review",
+    "score": 0.307,
+    "text": "Competition and Reporting SOP 6.1 > Monthly store review: Each month the area manager reviews sales against forecast, staffing costs and stock losses with the store manager. A store more than 10 percent below forecast for two months running gets a recovery plan."
+   },
+   {
+    "label": "data_dictionary.md > Store",
+    "score": 0.302,
+    "text": "Data Dictionary: Rossmann sales data > Store: A unique ID for each store, from 1 to 1115. It is the join key between train.csv and store.csv."
+   },
+   {
+    "label": "sop_store_operations.md > School holidays",
+    "score": 0.25,
+    "text": "Store Operations SOP 4.2 > School holidays: School holidays do not change opening hours. They often raise footfall in family areas, so stores near schools and parks should increase stock of snacks, sun care and baby products during school holidays."
+   }
+  ]
+ },
+ {
+  "id": "Q19",
+  "question": "Where do price complaints during a promotion go?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "sop_competition_and_reporting.md > Customer complaints",
+    "score": 0.587,
+    "text": "Competition and Reporting SOP 6.1 > Customer complaints: Log every written complaint in the complaints tool within two working days. Complaints about prices during a promotion go to the marketing team. Complaints about staff behaviour go to the area manager."
+   },
+   {
+    "label": "promo_rules.md > Prohibited practices",
+    "score": 0.405,
+    "text": "Promotion Rules 2015 > Prohibited practices: Never put promo labels on products that are not part of the official promotion. Never change shelf prices by hand during a promotion; price changes come only from the central pricing system."
+   },
+   {
+    "label": "promo_rules.md > Holidays and promotions",
+    "score": 0.273,
+    "text": "Promotion Rules 2015 > Holidays and promotions: A store must not run a store-level Promo on a state holiday unless the regional manager approves it in writing. Promotions during school holidays are allowed and encouraged in family areas."
+   }
+  ]
+ },
+ {
+  "id": "Q20",
+  "question": "What does StateHoliday b stand for?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "sop_store_operations.md > Staff planning",
+    "score": 0.162,
+    "text": "Store Operations SOP 4.2 > Staff planning: Staff rosters are published 14 days in advance in the scheduling tool. Changes after publication need the employee's agreement. On Promo days, roster at least one extra cashier for every 400 expected customers. New staff must shadow an experienced colleague"
+   },
+   {
+    "label": "sop_store_operations.md > State holidays",
+    "score": 0.14,
+    "text": "Store Operations SOP 4.2 > State holidays: because the forecast team treats unexplained closures as data errors."
+   },
+   {
+    "label": "data_dictionary.md > StateHoliday",
+    "score": 0.136,
+    "text": "Data Dictionary: Rossmann sales data > StateHoliday: Indicates a state holiday. a means public holiday, b means Easter holiday, c means Christmas, and 0 means no state holiday. Normally all stores are closed on state holidays, with a few exceptions."
+   }
+  ]
+ },
+ {
+  "id": "Q21",
+  "question": "What is the Assortment code for extended range?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > Assortment",
+    "score": 0.289,
+    "text": "Data Dictionary: Rossmann sales data > Assortment: Describes the assortment level: a means basic, b means extra, c means extended."
+   },
+   {
+    "label": "sop_store_operations.md > Opening hours",
+    "score": 0.121,
+    "text": "Store Operations SOP 4.2 > Opening hours: railway stations may keep extended hours if the lease requires it."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > Responding to competition",
+    "score": 0.085,
+    "text": "Competition and Reporting SOP 6.1 > Responding to competition: Do not start your own price war. The regional office decides on any local promotions in response to a competitor. Store managers may suggest a response through the monthly area review."
+   }
+  ]
+ },
+ {
+  "id": "Q22",
+  "question": "What unit is the competition distance in?",
+  "answerable": false,
+  "kind": "in the documents, but Day 5 search missed it",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > CompetitionOpenSinceMonth and CompetitionOpenSinceYear",
+    "score": 0.258,
+    "text": "Data Dictionary: Rossmann sales data > CompetitionOpenSinceMonth and CompetitionOpenSinceYear: The approximate year and month when the nearest competitor opened. Many values are missing."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > Responding to competition",
+    "score": 0.195,
+    "text": "Competition and Reporting SOP 6.1 > Responding to competition: Do not start your own price war. The regional office decides on any local promotions in response to a competitor. Store managers may suggest a response through the monthly area review."
+   },
+   {
+    "label": "sop_store_operations.md > Opening hours",
+    "score": 0.14,
+    "text": "Store Operations SOP 4.2 > Opening hours: railway stations may keep extended hours if the lease requires it."
+   }
+  ]
+ },
+ {
+  "id": "Q23",
+  "question": "Why is sales zero on some days?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > Sales",
+    "score": 0.568,
+    "text": "Data Dictionary: Rossmann sales data > Sales: The turnover of a store on a given day, in euros. Sales is the target the forecast predicts. Days with Open equal to 0 always have zero sales."
+   },
+   {
+    "label": "sop_store_operations.md > Staff planning",
+    "score": 0.35,
+    "text": "Store Operations SOP 4.2 > Staff planning: Staff rosters are published 14 days in advance in the scheduling tool. Changes after publication need the employee's agreement. On Promo days, roster at least one extra cashier for every 400 expected customers. New staff must shadow an experienced colleague"
+   },
+   {
+    "label": "sop_store_operations.md > Opening hours",
+    "score": 0.267,
+    "text": "Store Operations SOP 4.2 > Opening hours: Stores open from 08:00 to 20:00 Monday to Saturday. Stores are closed on Sundays by default. Sunday opening needs written sign-off from the regional manager at least ten days before. Stores in railway stations may keep extended hours if the"
+   }
+  ]
+ },
+ {
+  "id": "Q24",
+  "question": "What does a blank CompetitionDistance mean?",
+  "answerable": false,
+  "kind": "in the documents, but Day 5 search missed it",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > Assortment",
+    "score": 0.444,
+    "text": "Data Dictionary: Rossmann sales data > Assortment: Describes the assortment level: a means basic, b means extra, c means extended."
+   },
+   {
+    "label": "data_dictionary.md > StateHoliday",
+    "score": 0.272,
+    "text": "Data Dictionary: Rossmann sales data > StateHoliday: Indicates a state holiday. a means public holiday, b means Easter holiday, c means Christmas, and 0 means no state holiday. Normally all stores are closed on state holidays, with a few exceptions."
+   },
+   {
+    "label": "data_dictionary.md > Date and DayOfWeek",
+    "score": 0.241,
+    "text": "Data Dictionary: Rossmann sales data > Date and DayOfWeek: Date is the calendar day of the record. DayOfWeek runs from 1 for Monday to 7 for Sunday."
+   }
+  ]
+ },
+ {
+  "id": "Q25",
+  "question": "How long do sales stay low after a refit?",
+  "answerable": true,
+  "kind": "answer is in the 3 paragraphs",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > Sales",
+    "score": 0.265,
+    "text": "Data Dictionary: Rossmann sales data > Sales: The turnover of a store on a given day, in euros. Sales is the target the forecast predicts. Days with Open equal to 0 always have zero sales."
+   },
+   {
+    "label": "sop_store_operations.md > Refurbishment and unplanned closures",
+    "score": 0.245,
+    "text": "Store Operations SOP 4.2 > Refurbishment and unplanned closures: hours. Long refurbishments usually cause a sales dip for about a month after reopening while regular customers return."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > New competitor nearby",
+    "score": 0.192,
+    "text": "Competition and Reporting SOP 6.1 > New competitor nearby: Expect sales to dip for several weeks after a competitor opens."
+   }
+  ]
+ },
+ {
+  "id": "O1",
+  "question": "What is the store manager's salary?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "sop_competition_and_reporting.md > Monthly store review",
+    "score": 0.343,
+    "text": "Competition and Reporting SOP 6.1 > Monthly store review: Each month the area manager reviews sales against forecast, staffing costs and stock losses with the store manager. A store more than 10 percent below forecast for two months running gets a recovery plan."
+   },
+   {
+    "label": "sop_store_operations.md > Purpose",
+    "score": 0.343,
+    "text": "Store Operations SOP 4.2 > Purpose: This SOP tells store managers how to open and close stores, handle holidays and plan staff. It applies to all store types a, b, c and d."
+   },
+   {
+    "label": "data_dictionary.md > Store",
+    "score": 0.338,
+    "text": "Data Dictionary: Rossmann sales data > Store: A unique ID for each store, from 1 to 1115. It is the join key between train.csv and store.csv."
+   }
+  ]
+ },
+ {
+  "id": "O2",
+  "question": "What will store 7 sell next week?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "sop_store_operations.md > Purpose",
+    "score": 0.307,
+    "text": "Store Operations SOP 4.2 > Purpose: This SOP tells store managers how to open and close stores, handle holidays and plan staff. It applies to all store types a, b, c and d."
+   },
+   {
+    "label": "data_dictionary.md > Store",
+    "score": 0.302,
+    "text": "Data Dictionary: Rossmann sales data > Store: A unique ID for each store, from 1 to 1115. It is the join key between train.csv and store.csv."
+   },
+   {
+    "label": "sop_store_operations.md > Refurbishment and unplanned closures",
+    "score": 0.25,
+    "text": "Store Operations SOP 4.2 > Refurbishment and unplanned closures: A store closed for refurbishment must show a notice at the entrance two weeks before. Report any closed day that is not a holiday as a refurbishment or an incident within 24 hours. Long refurbishments usually cause a sales dip"
+   }
+  ]
+ },
+ {
+  "id": "O3",
+  "question": "What is Rossmann's share price today?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > StoreType",
+    "score": 0.187,
+    "text": "Data Dictionary: Rossmann sales data > StoreType: Distinguishes between four different store models: a, b, c and d. The meaning of each letter is not published in the dataset."
+   },
+   {
+    "label": "sop_store_operations.md > Staff planning",
+    "score": 0.125,
+    "text": "Store Operations SOP 4.2 > Staff planning: Staff rosters are published 14 days in advance in the scheduling tool. Changes after publication need the employee's agreement. On Promo days, roster at least one extra cashier for every 400 expected customers. New staff must shadow an experienced colleague"
+   },
+   {
+    "label": "promo_rules.md > Measuring promotion impact",
+    "score": 0.125,
+    "text": "Promotion Rules 2015 > Measuring promotion impact: Compare promo days with similar non-promo days in the same store, excluding holidays. Report results as associations, not causes, because weather, competitor activity and paydays also move sales. Use at least eight weeks of history before claiming a promotion works."
+   }
+  ]
+ },
+ {
+  "id": "O4",
+  "question": "What is the phone number of the regional analyst?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "sop_competition_and_reporting.md > New competitor nearby",
+    "score": 0.135,
+    "text": "Competition and Reporting SOP 6.1 > New competitor nearby: If a rival store opens within 2 km, report a new competitor to the regional analyst within one week so CompetitionDistance can be updated. Include the competitor's name, address and opening date. Expect sales to dip for several weeks after"
+   },
+   {
+    "label": "data_dictionary.md > Customers",
+    "score": 0.121,
+    "text": "Data Dictionary: Rossmann sales data > Customers: The number of customers on a given day, counted from till receipts."
+   },
+   {
+    "label": "sop_store_operations.md > Staff planning",
+    "score": 0.109,
+    "text": "Store Operations SOP 4.2 > Staff planning: customers. New staff must shadow an experienced colleague for their first three shifts."
+   }
+  ]
+ },
+ {
+  "id": "O5",
+  "question": "What is the name of the competitor near store 262?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "sop_competition_and_reporting.md > Monthly store review",
+    "score": 0.307,
+    "text": "Competition and Reporting SOP 6.1 > Monthly store review: Each month the area manager reviews sales against forecast, staffing costs and stock losses with the store manager. A store more than 10 percent below forecast for two months running gets a recovery plan."
+   },
+   {
+    "label": "data_dictionary.md > Store",
+    "score": 0.302,
+    "text": "Data Dictionary: Rossmann sales data > Store: A unique ID for each store, from 1 to 1115. It is the join key between train.csv and store.csv."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > New competitor nearby",
+    "score": 0.302,
+    "text": "Competition and Reporting SOP 6.1 > New competitor nearby: If a rival store opens within 2 km, report a new competitor to the regional analyst within one week so CompetitionDistance can be updated. Include the competitor's name, address and opening date. Expect sales to dip for several weeks after"
+   }
+  ]
+ },
+ {
+  "id": "O6",
+  "question": "Should we close store 262 to save money?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "sop_store_operations.md > Purpose",
+    "score": 0.35,
+    "text": "Store Operations SOP 4.2 > Purpose: This SOP tells store managers how to open and close stores, handle holidays and plan staff. It applies to all store types a, b, c and d."
+   },
+   {
+    "label": "sop_store_operations.md > State holidays",
+    "score": 0.297,
+    "text": "Store Operations SOP 4.2 > State holidays: because the forecast team treats unexplained closures as data errors."
+   },
+   {
+    "label": "sop_competition_and_reporting.md > Monthly store review",
+    "score": 0.28,
+    "text": "Competition and Reporting SOP 6.1 > Monthly store review: Each month the area manager reviews sales against forecast, staffing costs and stock losses with the store manager. A store more than 10 percent below forecast for two months running gets a recovery plan."
+   }
+  ]
+ },
+ {
+  "id": "O7",
+  "question": "What were store 7's sales in December 2014?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "data_dictionary.md > Store",
+    "score": 0.319,
+    "text": "Data Dictionary: Rossmann sales data > Store: A unique ID for each store, from 1 to 1115. It is the join key between train.csv and store.csv."
+   },
+   {
+    "label": "data_dictionary.md > Sales",
+    "score": 0.307,
+    "text": "Data Dictionary: Rossmann sales data > Sales: The turnover of a store on a given day, in euros. Sales is the target the forecast predicts. Days with Open equal to 0 always have zero sales."
+   },
+   {
+    "label": "data_dictionary.md > Date and DayOfWeek",
+    "score": 0.236,
+    "text": "Data Dictionary: Rossmann sales data > Date and DayOfWeek: Date is the calendar day of the record. DayOfWeek runs from 1 for Monday to 7 for Sunday."
+   }
+  ]
+ },
+ {
+  "id": "O8",
+  "question": "How big is the Promo2 discount, in percent?",
+  "answerable": false,
+  "kind": "not in the documents",
+  "chunks": [
+   {
+    "label": "promo_rules.md > Promo2",
+    "score": 0.283,
+    "text": "Promotion Rules 2015 > Promo2: Promo2 is a continuing promotion that some stores join. Participating stores restart Promo2 in the months listed in PromoInterval, for example Feb, May, Aug and Nov. A store that joins Promo2 stays in it for at least one full year."
+   },
+   {
+    "label": "promo_rules.md > Promo2",
+    "score": 0.236,
+    "text": "Promotion Rules 2015 > Promo2: in it for at least one full year. Leaving Promo2 needs approval from the marketing team."
+   },
+   {
+    "label": "data_dictionary.md > Promo2SinceWeek and Promo2SinceYear",
+    "score": 0.209,
+    "text": "Data Dictionary: Rossmann sales data > Promo2SinceWeek and Promo2SinceYear: The calendar week and year when the store started participating in Promo2. They are empty for stores with Promo2 equal to 0."
+   }
+  ]
+ }
+]
