@@ -16,3 +16,7 @@ results/feedback.jsonl
 .coverage
 htmlcov/
 coverage.xml
+
+# Readiness Arena lab result
+*_d11_python.json
+.lab_tries

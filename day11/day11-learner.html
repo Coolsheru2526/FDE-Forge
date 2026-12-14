@@ -306,6 +306,7 @@ python -m pytest -q</pre>
         <tr><td><code>docs/claim_check.md</code>, <code>docs/pr_summary.md</code></td><td>Tables to fill in.</td><td>Challenge C, Checkpoint</td></tr>
         <tr><td><code>sql/</code>, <code>src/sql_runner.py</code></td><td>Two SQL files the data team wrote in a hurry, and the code that runs them on the store data.</td><td>Challenge 2</td></tr>
         <tr><td><code>scripts/check_skills.py</code>, <code>docs/skill_review.md</code></td><td>Checks each SKILL.md has every part. The review record to fill in.</td><td>Challenge 2</td></tr>
+        <tr><td><code>lab_day11.py</code>, <code>mcq-day11-copilot.html</code></td><td>Your Readiness Arena lab result and the Day 11 quiz. You only type your name and answers.</td><td>Checkpoint: submit your work</td></tr>
         <tr><td><code>tests/test_day11_checks.py</code> and every other file in <code>tests/</code> except the two above</td><td>The client's acceptance tests. Do not change. They are UAT-locked.</td><td>All day</td></tr>
       </table></div>
     </div>
@@ -955,6 +956,23 @@ git status
 git add -A
 git commit -m "Day 11: tests, coverage gate, docs, two skills"</pre>
       <p>Expected: the last line of <code>pytest</code> says <code>passed</code> with no <code>failed</code>. The number depends on how many tests you wrote. Before you commit, <code>git status</code> must not list <code>.env</code>.</p>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Submit your work</div>
+        <p>Your day is scored on the Readiness Arena: quiz 30%, Python lab 70%. Your best push counts. A push after 11:59 PM gets 80%.</p>
+        <ol>
+          <li>Open the Day 11 quiz, <code>mcq-day11-copilot.html</code>, in your browser. Type your name exactly as in the participant list, answer every question, write the 3 answers, and click <b>Download my result</b>. It saves a file like <code>harshit_d11_html.json</code> in Downloads.</li>
+          <li>Open <code>lab_day11.py</code> in your day11-starter folder. Type the same name on the <code>NAME</code> line, and fill in the 3 lines under "About you". Then run:
+<pre class="code">python lab_day11.py</pre>
+            It runs the client's Day 11 checks in three groups: basic = Challenges A and B, stretch = Challenges 1 and C, challenge = Challenge 2 and your PR summary. It takes up to a minute, and copies your result to Downloads.</li>
+          <li>Open a terminal in <code>genai\dashboard</code> and run, before 11:59 PM:
+<pre class="code">python devpro.py push 11</pre>
+            Always type the 11. Without it, push sends the highest day it finds.</li>
+        </ol>
+<div class="out">basic     6/6 tests passed  (Challenges A and B: ...)
+stretch   5/5 tests passed  (Challenge 1 and C: ...)
+challenge 4/4 tests passed  (Challenge 2 and checkpoint: ...)</div>
+        <p>That is the full result. Fewer passed tests still count: push what you have.</p>
+        <p><b>No quiz pushed = 0 for its 30%.</b> Download the quiz result before you push.</p>
+      </div>
       <div class="part">Day 12 preview: Sprint 1 integration</div>
       <p>Tomorrow is a half day. You join search, prompts, the API and the dashboard into one working flow, check it against the Sprint 1 definition of done, and show it end to end. Then weekly quiz 2, on Days 7 to 11.</p>
     </div>
