@@ -32,7 +32,7 @@ Done. You never type the token again. Keep your token private, like a password.
 - Your day score is quiz 30% + Python lab 70%. If the quiz file is missing, that part counts as 0.
 - You can push again. Your best score counts. A push after 11:59 PM counts at 80%.
 - Always add the day number to push. Without it, push sends the highest day it finds.
-- Push finds your files in `genai\dashboard` and in your Downloads folder. The quiz download and the lab result both land in Downloads.
+- Push finds your files in your `genai` folders (dashboard and every day folder) and in your Downloads folder. The quiz download and the lab result both land in Downloads.
 
 ## If something goes wrong
 

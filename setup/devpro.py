@@ -14,6 +14,7 @@ Your .env file, virtual environments, .git and big data files are never uploaded
 """
 import io
 import json
+import shutil
 import os
 import sys
 import time
@@ -54,16 +55,38 @@ def request(method, path, conf, body=None, headers=None):
         sys.exit(f"✗ Cannot reach {conf['hub']} ({e.reason}). Check the URL and your network.")
 
 
+DEFAULT_HUB = "https://devpro-training.centralindia.cloudapp.azure.com/arena"
+GENAI = Path.home() / "genai"
+DASH = GENAI / "dashboard"
+
+
+def make_folders():
+    """Standard layout: ~/genai/dashboard (devpro.py, forge_save.py) and ~/genai/dayNN (the trainer's lab files)."""
+    DASH.mkdir(parents=True, exist_ok=True)
+    here = Path(__file__).resolve().parent
+    for f in ("devpro.py", "forge_save.py"):
+        src = here / f
+        if src.exists() and src.resolve() != (DASH / f).resolve():
+            shutil.copy2(src, DASH / f)
+
+
 def setup():
     conf = load_conf()
-    hub = input(f"Hub URL [{conf.get('hub', '')}]: ").strip() or conf.get("hub", "")
+    default = conf.get("hub") or DEFAULT_HUB
+    hub = input(f"Hub URL (press Enter for {default}): ").strip() or default
     token = input("Your participant token (FRG-...): ").strip() or conf.get("token", "")
     if not hub.startswith("http"):
         hub = "https://" + hub
     conf = {"hub": hub, "token": token}
     me = request("GET", "/api/me", conf)
     CONF.write_text(json.dumps(conf))
-    print(f"✓ Hello {me['summary']['name']} (Team {me['summary']['team']}). You're set up.")
+    print(f"✓ Hello {me['summary']['name']}. You're set up.")
+    try:
+        make_folders()
+        print(f"✓ Your folders are ready:\n    {DASH}   ← devpro.py and forge_save.py (run push from here)"
+              f"\n    {GENAI / 'day13'}, {GENAI / 'day14'} …   ← put each day's lab files here")
+    except OSError as e:
+        print(f"(Could not create {DASH}: {e}. You can still push from this folder.)")
 
 
 def build_zip(folder: Path):
@@ -157,14 +180,15 @@ def init(day):
 
 
 def find_lab_jsons(extra=None):
-    """Lab JSON files in this folder (and sub-folders) and in Downloads; newest file per (day, type) wins."""
-    roots = [Path(extra)] if extra else [Path.cwd(), Path.home() / "Downloads"]
+    """Lab JSON files in this folder, in ~/genai (all day folders) and in Downloads; newest file per (day, type) wins."""
+    roots = [Path(extra)] if extra else [Path.cwd(), GENAI, Path.home() / "Downloads"]
+    roots = [r for i, r in enumerate(roots) if r.exists() and r.resolve() not in [x.resolve() for x in roots[:i] if x.exists()]]
     best = {}
     for root in roots:
         if not root.is_dir():
             continue
         depth_ok = lambda p: len(p.relative_to(root).parts) <= 4
-        for p in root.rglob("*.json") if root == Path.cwd() or extra else root.glob("*.json"):
+        for p in root.rglob("*.json") if root in (Path.cwd(), GENAI) or extra else root.glob("*.json"):
             if any(part in SKIP_DIRS for part in p.parts) or not depth_ok(p) or p.stat().st_size > 2_000_000:
                 continue
             try:
