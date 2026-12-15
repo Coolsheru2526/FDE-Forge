@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Capstone guide</title>
-<meta name="claude:search" content="Learner guide for a two-day team capstone before a sprint defense. Team roles, a step-by-step flow for each day, templates for scope, slides, defense script, Q&A prep and dry-run feedback, and code-freeze checks. Collapsible sections on a graph-paper background.">
+<meta name="claude:search" content="Learner guide for a two-day team capstone before a sprint defense. Team roles, a step-by-step flow for each day, templates for scope, slides, defense script, Q&A prep, practice runs, and code-freeze checks. Collapsible sections on a graph-paper background.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -248,9 +248,9 @@ details.stuck>summary{color:var(--am)}
     <p>Your team gets a client with a real problem. You find out what they need, agree what you will build, and build it on top of your Day 12 app. On Day 2 you package it, practise it, and freeze the code at 5:00 PM. On Fri 18 Dec you defend it in front of the client and a tech reviewer.</p>
     <p class="fb">Note: your client is played by your trainer. Treat them as a real client.</p>
     <div class="legend"><span class="kind k-chal">Challenge</span><span>teams work alone</span><span class="kind k-sim">Client simulation</span><span>the trainer plays the client</span><span class="kind k-check">Checkpoint</span><span>show it working</span></div>
-    <div class="stages"><span>Brief</span><i>→</i><span>Ask the client</span><i>→</i><span>Scope</span><i>→</i><span>Build</span><i>→</i><span>Package</span><i>→</i><span>Dry run</span><i>→</i><span>Freeze</span></div>
+    <div class="stages"><span>Brief</span><i>→</i><span>Ask the client</span><i>→</i><span>Scope</span><i>→</i><span>Build</span><i>→</i><span>Package</span><i>→</i><span>Practice run</span><i>→</i><span>Freeze</span></div>
     <nav class="toc" aria-label="Sections">
-      <a href="#c0">How it works</a><a href="#c1">Team slices</a><a href="#c2">Day 1 flow</a><a href="#c3">Day 2 flow</a><a href="#c4">Scope card</a><a href="#c5">Architecture</a><a href="#c6">Slides</a><a href="#c7">Defense script</a><a href="#c8">Q&amp;A prep</a><a href="#c9">Dry run</a><a href="#c10">Freeze</a><a href="#c11">Defense day</a>
+      <a href="#c0">How it works</a><a href="#c1">Team slices</a><a href="#c2">Day 1 flow</a><a href="#c3">Day 2 flow</a><a href="#c4">Scope card</a><a href="#c5">Architecture</a><a href="#c6">Slides</a><a href="#c7">Defense script</a><a href="#c8">Q&amp;A prep</a><a href="#c9">Practice run</a><a href="#c10">Freeze</a><a href="#c11">Defense day</a>
     </nav>
   </header>
 
@@ -319,7 +319,7 @@ details.stuck>summary{color:var(--am)}
         <tr><td class="num">3:00</td><td colspan="3">Break</td></tr>
         <tr><td class="num">3:15</td><td><span class="kind k-chal">Challenge</span></td><td>Join the new function to the screen (API, chat or dashboard). Run all the tests.</td><td>One question in, one answer out, end to end</td></tr>
         <tr><td class="num">5:15</td><td><span class="kind k-check">Checkpoint</span></td><td>Show it working.</td><td></td></tr>
-        <tr><td class="num">5:40</td><td><span class="kind k-chal">Challenge</span></td><td>Copy every slice's files into the team folder. Run all tests. Commit.</td><td><code>python -m pytest -q</code>: 0 failed</td></tr>
+        <tr><td class="num">5:40</td><td><span class="kind k-chal">Challenge</span></td><td>Copy every slice's files into the team folder. Run all tests.</td><td><code>python -m pytest -q</code>: 0 failed</td></tr>
       </table></div>
       <p class="fb">Your client may message you during the day. Answer like you would answer a real client.</p>
     </div>
@@ -335,11 +335,11 @@ details.stuck>summary{color:var(--am)}
         <tr><td class="num">11:00</td><td colspan="3">Break</td></tr>
         <tr><td class="num">11:15</td><td><span class="kind k-chal">Challenge</span></td><td>Package: slides (refer Slides), architecture (refer Architecture), defense script (refer Defense script), 10 questions with answers (refer Q&amp;A prep). Everyone rehearses their part.</td><td>Slides, script and Q&amp;A list exist</td></tr>
         <tr><td class="num">12:30</td><td colspan="3">Lunch</td></tr>
-        <tr><td class="num">1:30</td><td><span class="kind k-sim">Client simulation</span></td><td>Dry run, round 1 (refer Dry run).</td><td>One feedback form</td></tr>
-        <tr><td class="num">2:05</td><td><span class="kind k-sim">Client simulation</span></td><td>Dry run, round 2.</td><td>Two feedback forms</td></tr>
-        <tr><td class="num">2:40</td><td><span class="kind k-chal">Challenge</span></td><td>Merge both forms into one fix list. Keep the top 3. Fix them. Take a 15-minute break when it suits you.</td><td>Top 3 fixed</td></tr>
+        <tr><td class="num">1:30</td><td><span class="kind k-sim">Client simulation</span></td><td>Practice run 1, inside your team (refer Practice run).</td><td>Notes written</td></tr>
+        <tr><td class="num">2:05</td><td><span class="kind k-sim">Client simulation</span></td><td>Practice run 2.</td><td>Notes written</td></tr>
+        <tr><td class="num">2:40</td><td><span class="kind k-chal">Challenge</span></td><td>Pick the top 3 things to fix from both runs. Fix them. Take a 15-minute break when it suits you.</td><td>Top 3 fixed</td></tr>
         <tr><td class="num">4:30</td><td><span class="kind k-check">Checkpoint</span></td><td>Run the 4 freeze checks (refer Freeze).</td><td>All 4 pass</td></tr>
-        <tr><td class="num">5:00</td><td><span class="kind k-check">Checkpoint</span></td><td><b>CODE FREEZE.</b> Commit, tag, upload. No code changes after this.</td><td>Upload done</td></tr>
+        <tr><td class="num">5:00</td><td><span class="kind k-check">Checkpoint</span></td><td><b>CODE FREEZE.</b> Email your work. No code changes after this.</td><td>Upload done</td></tr>
         <tr><td class="num">5:00</td><td><span class="kind k-chal">Challenge</span></td><td>Final rehearsal: the full 30 minutes, timed.</td><td>Within 30 minutes</td></tr>
       </table></div>
       <p class="fb">If the client asks for something new before the freeze, decide as a team. Reply in writing.</p>
@@ -405,21 +405,20 @@ details.stuck>summary{color:var(--am)}
   </details>
 
   <details class="sec" id="c9">
-    <summary><span class="eyebrow">Capstone Day 2 · 1:30 PM</span><span class="topic">Topic: Dry run</span><h2>Dry run: practise on another team</h2></summary>
+    <summary><span class="eyebrow">Capstone Day 2 · 1:30 PM</span><span class="topic">Topic: Practice run</span><h2>Practice run: inside your team</h2></summary>
     <div class="body">
-      <p>All teams run at the same time. Each team sends one reviewer to another team. The other 3 present. Two rounds, so you present twice.</p>
+      <p>Run the full defense twice, inside your own team. Present exactly as you will on Friday: slides, live demo, technical walkthrough, questions.</p>
       <div class="scroll"><table class="stack">
-        <tr><th>Round</th><th>Reviewer</th><th>Goes to</th><th>Time</th></tr>
-        <tr><td>1 (1:30)</td><td>Safety person</td><td>The next team: 1→2, 2→3 … 7→1</td><td>25 min presenting and questions, 5 min form</td></tr>
-        <tr><td>2 (2:05)</td><td>Story person</td><td>Two teams on: 1→3, 2→4 … 6→1, 7→2</td><td>Same</td></tr>
+        <tr><th>Run</th><th>Plays the client</th><th>Keeps time and notes</th></tr>
+        <tr><td>1 (1:30)</td><td>Safety person, using your Q&amp;A list</td><td>Story person</td></tr>
+        <tr><td>2 (2:05)</td><td>Story person, with new questions</td><td>Safety person</td></tr>
       </table></div>
-      <p>The reviewer plays the client and fills in this form. File: <code>templates/dry_run_feedback.md</code>.</p>
-      <div data-t="dry"></div>
+      <p>After each run, write down: what broke, which question you couldn't answer, and where you ran over time. Then pick the top 3 to fix.</p>
     </div>
   </details>
 
   <details class="sec" id="c10">
-    <summary><span class="eyebrow">Capstone Day 2 · 4:30 to 5:00 PM</span><span class="topic">Topic: Freeze</span><h2>Code freeze: 4 checks, then commit, tag, upload</h2></summary>
+    <summary><span class="eyebrow">Capstone Day 2 · 4:30 to 5:00 PM</span><span class="topic">Topic: Freeze</span><h2>Code freeze: 4 checks, then email your work</h2></summary>
     <div class="body">
       <div class="scroll"><table class="stack">
         <tr><th>Check</th><th>Run</th><th>Must show</th></tr>
@@ -428,11 +427,10 @@ details.stuck>summary{color:var(--am)}
         <tr><td>Locked files untouched</td><td><code>python -m scripts.check_locked</code></td><td><code>0 changed</code></td></tr>
         <tr><td>No secrets in code</td><td><code>python -m scripts.scan_secrets</code></td><td><code>No secrets found.</code></td></tr>
       </table></div>
-      <p>Then save the frozen version:</p>
-      <pre class="code">git add -A
-git commit -m "Sprint 1 freeze"
-git tag sprint1-freeze</pre>
-      <p><b>Upload by 5:00 PM:</b> slides as PDF, <code>docs/scope.md</code>, <code>docs/demo_script.md</code>, and a zip of the team folder. On defense day you demo the tagged version only. The same steps are in <code>templates/freeze_checklist.md</code>.</p>
+      <p><b>Email by 5:00 PM</b> to <b>pingananth@gmail.com</b>, subject <code>Sprint 1 freeze: Team __, Brief __</code>, with:</p>
+      <ul><li>your slides, saved as PDF</li><li><code>docs/scope.md</code> and <code>docs/demo_script.md</code></li><li>a zip of the team folder</li></ul>
+      <p>Before you zip, take out the <code>.venv</code> folder and the <code>.env</code> file. <code>.venv</code> is large and can be rebuilt. <code>.env</code> holds your keys.</p>
+      <p>On defense day you demo the version you emailed. The same steps are in <code>templates/freeze_checklist.md</code>.</p>
     </div>
   </details>
 
@@ -444,7 +442,7 @@ git tag sprint1-freeze</pre>
         <tr><td>Panel</td><td>Your client (the person on your brief card) and a tech reviewer.</td></tr>
         <tr><td>Your slot</td><td>About 30 minutes: about 18 presenting and demo, about 12 questions.</td></tr>
         <tr><td>Who speaks</td><td>Every team member. Each person answers at least one question.</td></tr>
-        <tr><td>Code</td><td>The tagged version from the freeze. No changes after 5:00 PM on Day 2.</td></tr>
+        <tr><td>Code</td><td>The version you emailed at the freeze. No changes after 5:00 PM on Day 2.</td></tr>
         <tr><td>Other teams</td><td>Every team has a different client, so watch the others. You may learn something for Sprint 2.</td></tr>
       </table></div>
     </div>
@@ -452,7 +450,7 @@ git tag sprint1-freeze</pre>
 </div>
 <script>
 {
-const T={"scope": "# Scope: Team ___, Brief ___\n\nSave this as docs/scope.md in your team folder.\n\n## Our client\nRole: ___\nTheir problem, in their own words: \"___\"\nThe one limit they gave us: ___\n\n## We will\n- ___\n- ___\n\n## We won't (this sprint)\n- ___ (because ___)\n\n## Done when (3 checks the client can see)\n1. ___\n2. ___\n3. ___\n\n## Assumptions we made\n- ___ (why it is sensible: ___)\n\n## Who owns what\n- Data: ___\n- Screen: ___\n- Safety: ___\n- Story: ___\n\nApproved by the client at: ___ (time)\n", "demo": "# Defense script: Team ___, Brief ___\n\nAbout 30 minutes in total. Every team member speaks.\n\n| Part | Minutes | Who speaks | What we show |\n|---|---|---|---|\n| Problem and scope | ~3 | ___ | ___ |\n| Architecture | ~1 | ___ | ___ |\n| Live demo | ~8 | ___ | ___ |\n| Technical walkthrough | ~5 | ___ | ___ |\n| Proof | ~1 | ___ | ___ |\n| Limits and next steps | ~1 | ___ | ___ |\n| Questions | ~12 | everyone | |\n\n## The live demo\n1. The question we type: \"___\"\n2. What the client should notice: ___\n3. The out-of-scope question we show being refused: \"___\"\n4. Our new part working: ___\n\n## Plan B\n| If this breaks | We do this |\n|---|---|\n| The API does not start | ___ |\n| A question gets a wrong answer | ___ |\n| The laptop or screen fails | ___ |\n", "qa": "# Q&A prep: Team ___\n\nWrite 10 questions the client or the tech reviewer could ask, and your answer to each.\nAnswer in 2 or 3 sentences. If you don't know, say what you would do to find out.\n\nThese 4 are a start. Add 6 of your own.\n\n1. Why should I trust this number?\n   Answer: ___\n2. What does it cost per 1,000 questions, and what would make it cheaper?\n   Answer: ___\n3. What happens if the data is wrong or missing?\n   Answer: ___\n4. Why not just use Excel?\n   Answer: ___\n5. ___\n   Answer: ___\n6. ___\n   Answer: ___\n7. ___\n   Answer: ___\n8. ___\n   Answer: ___\n9. ___\n   Answer: ___\n10. ___\n   Answer: ___\n", "dry": "# Dry-run feedback\n\nReviewer: ___   Reviewing team: ___   Round: 1 / 2\n\nYou play their client. Ask at least 3 hard questions.\n\nScore each from 1 to 5 (3 = ready):\n- It works live, end to end: __\n- They explain WHY they chose this design: __\n- Cost, security and refusals are shown: __\n- It solves the client's problem, not only the tech: __\n- They stay calm under pushback: __\n- They say what is not done yet: __\n\nThe one thing that would fail them on defense day: ___\n\nTwo things to fix before the freeze:\n1. ___\n2. ___\n"};
+const T={"scope": "# Scope: Team ___, Brief ___\n\nSave this as docs/scope.md in your team folder.\n\n## Our client\nRole: ___\nTheir problem, in their own words: \"___\"\nThe one limit they gave us: ___\n\n## We will\n- ___\n- ___\n\n## We won't (this sprint)\n- ___ (because ___)\n\n## Done when (3 checks the client can see)\n1. ___\n2. ___\n3. ___\n\n## Assumptions we made\n- ___ (why it is sensible: ___)\n\n## Who owns what\n- Data: ___\n- Screen: ___\n- Safety: ___\n- Story: ___\n\nApproved by the client at: ___ (time)\n", "demo": "# Defense script: Team ___, Brief ___\n\nAbout 30 minutes in total. Every team member speaks.\n\n| Part | Minutes | Who speaks | What we show |\n|---|---|---|---|\n| Problem and scope | ~3 | ___ | ___ |\n| Architecture | ~1 | ___ | ___ |\n| Live demo | ~8 | ___ | ___ |\n| Technical walkthrough | ~5 | ___ | ___ |\n| Proof | ~1 | ___ | ___ |\n| Limits and next steps | ~1 | ___ | ___ |\n| Questions | ~12 | everyone | |\n\n## The live demo\n1. The question we type: \"___\"\n2. What the client should notice: ___\n3. The out-of-scope question we show being refused: \"___\"\n4. Our new part working: ___\n\n## Plan B\n| If this breaks | We do this |\n|---|---|\n| The API does not start | ___ |\n| A question gets a wrong answer | ___ |\n| The laptop or screen fails | ___ |\n", "qa": "# Q&A prep: Team ___\n\nWrite 10 questions the client or the tech reviewer could ask, and your answer to each.\nAnswer in 2 or 3 sentences. If you don't know, say what you would do to find out.\n\nThese 4 are a start. Add 6 of your own.\n\n1. Why should I trust this number?\n   Answer: ___\n2. What does it cost per 1,000 questions, and what would make it cheaper?\n   Answer: ___\n3. What happens if the data is wrong or missing?\n   Answer: ___\n4. Why not just use Excel?\n   Answer: ___\n5. ___\n   Answer: ___\n6. ___\n   Answer: ___\n7. ___\n   Answer: ___\n8. ___\n   Answer: ___\n9. ___\n   Answer: ___\n10. ___\n   Answer: ___\n"};
 document.querySelectorAll('[data-t]').forEach((el,i)=>{const k=el.dataset.t;const w=document.createElement('div');w.className='cp';
  const s=document.createElement('span');s.className='k';s.textContent='Copy into your file';
  const p=document.createElement('pre');p.className='code';p.textContent=T[k];

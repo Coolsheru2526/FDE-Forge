@@ -9,16 +9,14 @@ Run these 4 checks on the team laptop, in the team folder:
 | Locked files untouched | python -m scripts.check_locked | 0 changed |
 | No secrets in code | python -m scripts.scan_secrets | No secrets found. |
 
-Then save the frozen version:
-
-    git add -A
-    git commit -m "Sprint 1 freeze"
-    git tag sprint1-freeze
-
-Upload by 5:00 PM:
+Email by 5:00 PM to pingananth@gmail.com
+Subject: Sprint 1 freeze: Team __, Brief __
+Attach:
 - your slides, saved as PDF
 - docs/scope.md
 - docs/demo_script.md (your defense script)
 - a zip of the team folder
 
-No code changes after 5:00 PM. On defense day you demo the tagged version.
+Before you zip, take out the .venv folder (large, can be rebuilt) and the .env file (holds your keys).
+
+No code changes after 5:00 PM. On defense day you demo the version you emailed.
