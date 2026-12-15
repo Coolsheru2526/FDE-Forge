@@ -1,0 +1,6 @@
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 2000,
+  "debug": false,
+  "allow_origins": ["http://localhost:8501"]
+}

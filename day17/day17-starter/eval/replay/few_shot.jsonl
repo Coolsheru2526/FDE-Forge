@@ -1,0 +1,3 @@
+{"id": "Q01", "output": "{\"answer\": \"No, not unless the regional manager approves it in writing [promo_rules.md > Holidays and promotions].\", \"citations\": [\"promo_rules.md > Holidays and promotions\"], \"refused\": false}"}
+{"id": "Q11", "output": "{\"answer\": \"No. Report results as associations, not causes [promo_rules.md > Measuring promotion impact].\", \"citations\": [\"promo_rules.md > Measuring promotion impact\"], \"refused\": false}"}
+{"id": "O8", "output": "{\"answer\": \"Promo2 restarts in the PromoInterval months, for example Feb, May, Aug and Nov [promo_rules.md > Promo2].\", \"citations\": [\"promo_rules.md > Promo2\"], \"refused\": false}"}

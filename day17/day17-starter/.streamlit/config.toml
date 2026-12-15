@@ -1,0 +1,6 @@
+# Day 9: Streamlit settings for this repo.
+[server]
+headless = true          # no "enter your email" question; open http://localhost:8501 yourself
+
+[browser]
+gatherUsageStats = false # send nothing to Streamlit's servers

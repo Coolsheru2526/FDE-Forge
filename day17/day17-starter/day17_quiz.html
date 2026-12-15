@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE Forge — Daily Lab</title>
+<script>
+/* ==================== TRAINER: EDIT ONLY THIS BLOCK ==================== */
+const LAB = {
+  "day": 17,
+  "title": "Day 17 - Client documents: load, chunk, cite (weekly quiz 3)",
+  "intro": "Weekly quiz 3: 15 questions on Day 12 and today, then 4 written answers from today's challenges. Type your name exactly as in the participant list. Click Download at the end.",
+  "questions": [
+    {
+      "q": "(Day 12) Your team's definition of done says 'every test passes and coverage is 70% or more'. What is it for?",
+      "options": [
+        "It makes the demo look better",
+        "Everyone checks 'done' the same way, before the client sees it",
+        "It replaces the client's acceptance tests",
+        "It is only needed for the final sprint"
+      ],
+      "answer": 1,
+      "hint": "Think about who decides 'done' if there is no written list.",
+      "why": "A shared, checkable list means 'done' does not depend on who you ask."
+    },
+    {
+      "q": "(Day 12) In an integrated flow, the dashboard calls the API instead of importing the Python functions. Why?",
+      "options": [
+        "It runs faster",
+        "Python cannot be imported twice",
+        "The client asked for more servers",
+        "Every screen gets the same numbers from one place, and each layer can change on its own"
+      ],
+      "answer": 3,
+      "hint": "How many places would hold the numbers if every screen imported its own code?",
+      "why": "Separation of layers: one source of numbers, many screens."
+    },
+    {
+      "q": "(Day 12) A smoke test runs a few quick end-to-end checks. When is it most useful?",
+      "options": [
+        "Right after starting the whole flow, before a demo or a hand-over",
+        "Only after the sprint ends",
+        "Instead of unit tests",
+        "Only when a test fails"
+      ],
+      "answer": 0,
+      "hint": "It is quick and checks the parts talk to each other. When does that matter most?",
+      "why": "It catches 'the parts don't talk to each other' in seconds."
+    },
+    {
+      "q": "(Day 12) A good demo story starts with...",
+      "options": [
+        "The architecture diagram",
+        "A list of every library used",
+        "The client's question, then the answer, then how it works",
+        "The test coverage number"
+      ],
+      "answer": 2,
+      "hint": "What does the client care about first?",
+      "why": "Lead with what the client cares about."
+    },
+    {
+      "q": "(Day 12) The assistant refuses when its best match scores below a gate. Raise the gate, and...",
+      "options": [
+        "Nothing changes",
+        "Fewer wrong answers, but more good questions get refused",
+        "Every answer gets better for free",
+        "Search becomes faster"
+      ],
+      "answer": 1,
+      "hint": "A higher bar stops more answers. Which kinds of answers?",
+      "why": "Every gate has a cost: measure both sides."
+    },
+    {
+      "q": "(Day 17) Retrieve-then-generate (RAG) means:",
+      "options": [
+        "The model answers from memory, then we search to check",
+        "Train the model on the client's documents",
+        "Search the web, then answer",
+        "Find matching chunks of the client's documents, then the model answers from those only"
+      ],
+      "answer": 3,
+      "hint": "Which step comes first: search or answer?",
+      "why": "Retrieve first, then generate from what was retrieved."
+    },
+    {
+      "q": "(Day 17) A loader drops the page number. What happens on Day 18?",
+      "options": [
+        "The answer cannot cite the page: no later step can get it back",
+        "The answer can still cite the page",
+        "Search finds the page itself",
+        "Nothing, pages don't matter"
+      ],
+      "answer": 0,
+      "hint": "Can a later step invent a field the loader threw away?",
+      "why": "A field lost at load time is lost for good."
+    },
+    {
+      "q": "(Day 17) The data dictionary CSV gives one document per row because...",
+      "options": [
+        "CSV files can't be read whole",
+        "It makes fewer documents",
+        "Each row answers its own question, and its row number is the citation",
+        "LangChain requires it"
+      ],
+      "answer": 2,
+      "hint": "What does one row of the dictionary describe?",
+      "why": "One row, one meaning, one citation."
+    },
+    {
+      "q": "(Day 17) A section of a PDF export continues on the next page. The text at the top of page 2 belongs to...",
+      "options": [
+        "No section",
+        "The last heading seen on page 1",
+        "Page 2's first heading",
+        "The file title"
+      ],
+      "answer": 1,
+      "hint": "Where does the text at the top of page 2 really belong?",
+      "why": "Carry the heading over the page break."
+    },
+    {
+      "q": "(Day 17) Fixed 40-word chunks over the whole file gave 33 wrong citations. Why?",
+      "options": [
+        "The toy search is weak",
+        "The files have typos",
+        "Overlap was too small",
+        "A window runs over a heading, but is cited with the section where it starts"
+      ],
+      "answer": 3,
+      "hint": "Where does a 40-word window start, and where can it end?",
+      "why": "A chunk that spans two sections can't name one."
+    },
+    {
+      "q": "(Day 17) Overlap between chunks costs...",
+      "options": [
+        "More chunks, and some words stored twice",
+        "Nothing",
+        "Lost sentences",
+        "Wrong versions"
+      ],
+      "answer": 0,
+      "hint": "The next chunk repeats some words. What does that cost?",
+      "why": "It protects cut sentences at the cost of size."
+    },
+    {
+      "q": "(Day 17) Two versions of the promo rules arrive. Which reaches an answer?",
+      "options": [
+        "Both, so the model can choose",
+        "The one that scores higher in search",
+        "Only the newest version of that family",
+        "The older one, because it was there first"
+      ],
+      "answer": 2,
+      "hint": "Search measures similar text. Does it know which rule is in force?",
+      "why": "Search scores how similar text is, not whether a rule is in force."
+    },
+    {
+      "q": "(Day 17) Why compare versions as numbers, not text?",
+      "options": [
+        "It is faster",
+        "As text, '4.10' comes before '4.2', so the older file would win",
+        "Text compare can't read dots",
+        "Numbers use less memory"
+      ],
+      "answer": 1,
+      "hint": "Compare '4.10' and '4.2' one character at a time.",
+      "why": "'1' sorts before '2' as text."
+    },
+    {
+      "q": "(Day 17) 'What were store 262 sales in July 2015?' should go to...",
+      "options": [
+        "The documents path",
+        "The model's memory",
+        "The data dictionary row for Sales",
+        "The sales table path, then a fact chunk with its own citation"
+      ],
+      "answer": 3,
+      "hint": "Which source holds store-level sales numbers?",
+      "why": "Numbers come from the data finance uses."
+    },
+    {
+      "q": "(Day 17) There are no sales rows for store 7. The answer should say...",
+      "options": [
+        "We have no data for store 7 in that month",
+        "Sales per day 0 euros",
+        "An average of all stores",
+        "The 2014 number"
+      ],
+      "answer": 0,
+      "hint": "Is 'no rows' the same as 'sold nothing'?",
+      "why": "No data is not zero. Zero says the store sold nothing."
+    }
+  ],
+  "boxes": [
+    {
+      "prompt": "Challenge A, AQ4. Store 262 asked about a Christmas promo. Which message answers it, and what is the answer? Level 1: what you found. Level 2: why that message wins over the other, with dates. Level 3: the citation your loader gives it. Level 4: what goes wrong if the loader kept only the first message.",
+      "min_words": 40
+    },
+    {
+      "prompt": "Challenge B, BQ4. D19 asks \"Can store 262 run a promo before Christmas?\" and every strategy misses it. Which chunk comes first in ask_day17, and why is it not the answer? What would you change, and what would it cost, with numbers?",
+      "min_words": 50
+    },
+    {
+      "prompt": "Challenge C, CQ4. The email has no version. Store 262's own message is from 28 May 2015. Should an old email ever be dropped? Who decides, and what could go wrong either way?",
+      "min_words": 40
+    },
+    {
+      "prompt": "Challenge D, DQ2. Run python -m scripts.ask_day17 \"How did store 262 sell in July 2015?\". Which path did it take? Is that right? What would you change, and what could go wrong if you did?",
+      "min_words": 40
+    }
+  ]
+};
+/* ======================================================================= */
+</script>
+<style>
+  :root { --bg:#18212b; --surface:#202b37; --line:#354352; --muted:#93a3b3; --text:#e9eef3; --temper:#79b8ff;
+          --good:#7fd8a0; --bad:#ff8f80; --gold:#f3c969; --heat:#f5b83d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI", system-ui, sans-serif; line-height:1.5; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 22px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0; flex:1; min-width:220px; }
+  .pill { border:1px solid var(--line); border-radius:99px; padding:3px 12px; font-weight:700; white-space:nowrap; }
+  .xpbar { width:180px; height:8px; background:#2e3a48; border-radius:4px; overflow:hidden; }
+  .xpbar span { display:block; height:100%; width:0; background:linear-gradient(90deg,#ea7a12,var(--heat),#fff1b8); transition:width .4s; }
+  main { max-width:820px; margin:0 auto; padding:22px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .q { font-weight:650; margin-bottom:10px; }
+  .opt { display:block; width:100%; text-align:left; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:6px 0; cursor:pointer; font:inherit; }
+  .opt:hover:not(:disabled) { border-color:var(--temper); }
+  .opt.right { background:rgba(127,216,160,.15); border-color:var(--good); }
+  .opt.wrong { background:rgba(255,143,128,.15); border-color:var(--bad); }
+  .why { color:var(--muted); font-size:.9rem; margin-top:6px; }
+  .hint { background:none; border:0; color:var(--temper); cursor:pointer; padding:0; font:inherit; font-size:.85rem; }
+  textarea, input { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; }
+  textarea { min-height:90px; }
+  .wc { color:var(--muted); font-size:.82rem; margin-top:4px; }
+  .wc.ok { color:var(--good); }
+  .btn { background:var(--text); color:var(--bg); border:0; border-radius:8px; padding:12px 20px; font-weight:800; cursor:pointer; font:inherit; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .toast { position:fixed; right:20px; bottom:20px; background:var(--heat); color:#18212b; font-weight:800; padding:10px 16px; border-radius:8px; }
+  :focus-visible { outline:2px solid var(--temper); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <span class="pill" id="lvl">Rookie</span>
+  <div><div class="xpbar"><span id="xpfill"></span></div><small id="xp" style="color:var(--muted)">0 XP</small></div>
+  <span class="pill" id="streak">🔥 0</span>
+</header>
+<main>
+  <div class="card"><p id="intro" style="margin-top:0"></p>
+    <label for="name"><strong>Your name</strong> (as in the participant list)</label>
+    <input id="name" placeholder="e.g. Harshit Raj" autocomplete="name"></div>
+  <h2>Quiz</h2><div id="quiz"></div>
+  <h2>Your answers</h2><div id="boxes"></div>
+  <div class="card" style="text-align:center">
+    <p id="status" style="margin-top:0;color:var(--muted)"></p>
+    <button class="btn" id="dl">Download my result</button>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:0">Saves a file like <code>harshit_d09_html.json</code>. At day end run <code>python devpro.py push</code>.</p>
+  </div>
+</main>
+<script>
+const KEY = "forge-lab-d" + LAB.day;
+const st = JSON.parse(localStorage.getItem(KEY) || "null") || { picks: {}, texts: {}, hints: 0, start: Date.now(), name: "" };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const words = (t) => (t.trim().match(/\S+/g) || []).length;
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 1600); }
+
+function score() {
+  const correct = LAB.questions.filter((q, i) => st.picks[i] === q.answer).length;
+  const boxesOk = LAB.boxes.filter((b, i) => words(st.texts[i] || "") >= b.min_words).length;
+  let streak = 0, best = 0;
+  LAB.questions.forEach((q, i) => { if (st.picks[i] === q.answer) { streak++; best = Math.max(best, streak); } else if (st.picks[i] !== undefined) streak = 0; });
+  const xp = Math.max(0, correct * 10 + boxesOk * 8 + best * 2 - st.hints * 2);
+  return { correct, boxesOk, best, xp };
+}
+function refresh() {
+  const s = score(), max = LAB.questions.length * 12 + LAB.boxes.length * 8;
+  $("xp").textContent = `${s.xp} XP`;
+  $("xpfill").style.width = Math.min(100, (100 * s.xp) / max) + "%";
+  $("streak").textContent = `🔥 ${s.best}`;
+  $("lvl").textContent = s.xp >= max * 0.85 ? "💎 Pro" : s.xp >= max * 0.6 ? "🥇 Builder" : s.xp >= max * 0.3 ? "🥈 Apprentice" : "Rookie";
+  const answered = Object.keys(st.picks).length;
+  $("status").textContent = `Quiz ${answered}/${LAB.questions.length} answered · ${s.boxesOk}/${LAB.boxes.length} answers long enough`;
+  $("dl").disabled = !st.name.trim() || answered < LAB.questions.length;
+}
+function renderQuiz() {
+  $("quiz").innerHTML = LAB.questions.map((q, i) => {
+    const picked = st.picks[i];
+    const opts = q.options.map((o, j) => {
+      const cls = picked === undefined ? "" : j === q.answer ? "right" : j === picked ? "wrong" : "";
+      return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${picked !== undefined ? "disabled" : ""}>${esc(o)}</button>`;
+    }).join("");
+    const hint = picked === undefined && q.hint ? `<button class="hint" data-h="${i}">Need a hint? (−2 XP)</button>` : "";
+    return `<div class="card"><div class="q">${i + 1}. ${esc(q.q)}</div>${opts}${hint}<div class="why" id="why${i}">${picked !== undefined ? esc(q.why || "") : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".opt").forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.q, j = +b.dataset.o;
+    st.picks[i] = j; save(); renderQuiz(); refresh();
+    toast(j === LAB.questions[i].answer ? "+10 XP — correct!" : "Not quite — read why below");
+  }));
+  document.querySelectorAll(".hint").forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.h; st.hints++; save(); b.outerHTML = `<div class="why">💡 ${esc(LAB.questions[i].hint)}</div>`; refresh();
+  }));
+}
+function renderBoxes() {
+  $("boxes").innerHTML = LAB.boxes.map((b, i) => `<div class="card"><label for="t${i}" class="q">${esc(b.prompt)}</label>
+    <textarea id="t${i}" data-i="${i}">${esc(st.texts[i] || "")}</textarea><div class="wc" id="wc${i}"></div></div>`).join("");
+  document.querySelectorAll("textarea").forEach((t) => {
+    const upd = () => { const i = +t.dataset.i, w = words(t.value); st.texts[i] = t.value; save();
+      const el = $("wc" + i); el.textContent = `${w} words (min ${LAB.boxes[i].min_words})`; el.className = "wc" + (w >= LAB.boxes[i].min_words ? " ok" : ""); refresh(); };
+    t.oninput = upd; upd();
+  });
+}
+$("title").textContent = `Day ${LAB.day} · ${LAB.title}`;
+$("intro").textContent = LAB.intro;
+$("name").value = st.name;
+$("name").oninput = (e) => { st.name = e.target.value; save(); refresh(); };
+$("dl").onclick = () => {
+  const s = score();
+  const data = {
+    name: st.name.trim(), day: LAB.day, type: "html", lab: LAB.title,
+    quiz: { score: s.correct, total: LAB.questions.length, attempts: 1, time_sec: Math.round((Date.now() - st.start) / 1000) },
+    answers: LAB.boxes.map((b, i) => ({ q: b.prompt, text: st.texts[i] || "" })),
+    picks: LAB.questions.map((q, i) => ({ q: q.q, picked: st.picks[i] ?? null, correct: st.picks[i] === q.answer })),
+    hints_used: st.hints, xp: s.xp, saved_at: new Date().toISOString(),
+  };
+  const first = st.name.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "me";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = `${first}_d${String(LAB.day).padStart(2, "0")}_html.json`;
+  a.click();
+  toast("Saved! Now run: python devpro.py push");
+};
+renderQuiz(); renderBoxes(); refresh();
+</script>
+</body>
+</html>

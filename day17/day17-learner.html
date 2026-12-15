@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE Forge Day 17</title>
+<meta name="claude:search" content="Day 17 learner page for a GenAI bootcamp: loading real client documents, chunking strategies, citations, old rule versions and number answers from a sales table. Collapsible sections with challenges, run commands, expected outputs and a self-check quiz. A lab notebook style course page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: lab-notebook column on graph paper, shared with Days 1–5 so the course reads as one set */
+:root{
+  --bg:#f6f7f4; --grid:#e3e7e1; --surface:#ffffff; --ink:#18232e; --muted:#5b6670; --line:#d4dad6;
+  --cl:#0e7c6b; --cls:#d7efe9; --op:#6b4fbf; --ops:#e8e2f7; --am:#a15c00; --ams:#f5e6cf; --ok:#1f7a3a; --oks:#dcefe1; --bad:#b3261e; --bads:#f7dedb;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171c; --grid:#1b242b; --surface:#172027; --ink:#e6ecef; --muted:#9aa7b0; --line:#2a363f;
+  --cl:#4fd1b5; --cls:#143a34; --op:#b4a2f0; --ops:#2a2342; --am:#f0b35a; --ams:#3a2a12; --ok:#6fd08c; --oks:#16301f; --bad:#ff8a80; --bads:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171c; --grid:#1b242b; --surface:#172027; --ink:#e6ecef; --muted:#9aa7b0; --line:#2a363f;
+  --cl:#4fd1b5; --cls:#143a34; --op:#b4a2f0; --ops:#2a2342; --am:#f0b35a; --ams:#3a2a12; --ok:#6fd08c; --oks:#16301f; --bad:#ff8a80; --bads:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:920px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem)} h2{font-size:1.45rem} h3{font-size:1.05rem}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:20px;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bench{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.part{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cl);border-top:2px solid var(--cl);padding-top:8px;margin-top:8px}
+.problem{background:var(--ams);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.problem b{font-family:var(--display);color:var(--am)}
+.analogy{border-left:3px solid var(--cl);padding:6px 0 6px 14px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.analogy b,.real b{font-family:var(--display)}
+.breaks{font-size:.93rem;color:var(--muted)} .breaks b{color:var(--bad)}
+.real{border-left:3px solid var(--am);padding:6px 0 6px 14px;max-width:72ch}
+.not{font-size:.93rem;color:var(--muted);max-width:72ch} .not b{color:var(--ink)}
+.mono{font-family:var(--mono)} .fb{font-size:.92rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:500 .9rem var(--body);padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cl);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.card .k{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.88rem}
+td,th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+td.hl{background:var(--bads);color:var(--bad);font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* day strip */
+.day{display:grid;grid-template-columns:1fr 2fr 2fr 3fr;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.day>div{padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.day>div+div{border-left:1px dashed var(--line)}
+.day .h{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.d1{background:var(--cls)} .d2{background:var(--ops)} .d3{background:var(--ams)} .d4{background:var(--oks)}
+@media (max-width:620px){.day{grid-template-columns:1fr 1fr}.day>div+div{border-left:0}.day>div:nth-child(n+3){border-top:1px dashed var(--line)}}
+/* sprints */
+.sprints{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sprints button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-width:0}
+.sprints button small{font-family:var(--mono);font-size:.7rem;opacity:.8}
+@media (max-width:620px){.sprints{grid-template-columns:1fr 1fr}}
+.panel{border:1px dashed var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.quote{font-family:var(--display);font-size:1.1rem}
+/* sorter */
+.sort{display:flex;flex-direction:column;gap:10px}
+.sq{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.sq .row button{padding:5px 10px;font-size:.82rem}
+.sq.right{border-color:var(--ok)} .sq.wrong{border-color:var(--bad)}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.phases button{padding:8px 6px;font-size:.82rem;display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;min-width:0}
+.phases button small{font-family:var(--mono);font-size:.66rem;opacity:.75}
+.phases.sdlc button{border-style:dashed}
+@media (max-width:620px){.phases{grid-template-columns:repeat(3,1fr)}}
+.timebar{display:flex;height:26px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.timebar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.7rem;color:var(--surface);white-space:nowrap;overflow:hidden;transition:flex-basis .3s}
+@media (prefers-reduced-motion:reduce){.timebar div{transition:none}}
+.tb-w{background:var(--op)} .tb-r{background:var(--cl)} .tb-t{background:var(--am)}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+@media (max-width:520px){.tl{grid-template-columns:1fr}}
+/* diff */
+.diff{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);border-radius:6px;overflow-x:auto;background:var(--bg)}
+.diff .file{padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.dl{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:2px 10px;background:transparent;font:inherit;white-space:pre;color:var(--ink);cursor:pointer}
+.dl.add{background:color-mix(in srgb,var(--ok) 10%,transparent)} .dl.del{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.dl.flag{outline:2px solid var(--am);outline-offset:-2px}
+.dl.hit{outline:2px solid var(--ok);outline-offset:-2px}
+.dl.miss{outline:2px dashed var(--bad);outline-offset:-2px}
+.dl.ctx{cursor:default;color:var(--muted)}
+/* code */
+pre.code{font-family:var(--mono);font-size:.8rem;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0;overflow-x:auto;white-space:pre}
+.code .c{color:var(--muted)} .code .n{color:var(--cl);font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{font-size:.82rem;padding:6px 10px}
+/* context */
+.ctxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+@media (max-width:680px){.ctxgrid{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.chk input{margin-top:4px;accent-color:var(--cl)}
+.meter{height:10px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--bg)}
+.meter div{height:100%;background:var(--cl);transition:width .25s}
+.pill{font-family:var(--mono);font-size:.7rem;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.pill.c{background:var(--cls);color:var(--cl)} .pill.o{background:var(--ops);color:var(--op)} .pill.a{background:var(--ams);color:var(--am)}
+.tag{font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.q{display:flex;flex-direction:column;gap:8px;padding-block:14px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.opt{text-align:left;background:var(--bg)}
+.opt.right{border-color:var(--ok);color:var(--ok)} .opt.wrong{border-color:var(--bad);color:var(--bad)}
+.stats{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:.85rem;color:var(--muted)} .stats b{color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:10px} summary{cursor:pointer;font-weight:600} details>*+*{margin-top:8px}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.todo input{margin-top:5px;accent-color:var(--cl)}
+.todo .who{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+a{color:var(--cl)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem}
+/* Day 4 additions */
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:.86rem}
+.bar .lab{display:flex;flex-direction:column;min-width:0}
+.bar .lab small{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.bar .bt{height:18px;border:1px solid var(--line);border-radius:3px;background:var(--bg);overflow:hidden}
+.bar .bt div{height:100%;transition:width .25s}
+.bar .num{text-align:right}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 80px}.bar .bt{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){.bar .bt div,.meter div{transition:none}}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:.88rem;min-width:0}
+.ctl input[type=range]{width:100%;accent-color:var(--cl)}
+.ctl input[type=number]{font:500 .9rem var(--mono);padding:6px 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.verdict{font-family:var(--display);font-size:1.02rem}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fams button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-width:0}
+.fams button small{font-family:var(--mono);font-size:.68rem;opacity:.8}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+.path span{padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:var(--bg)}
+.path span.you{background:var(--ams);border-color:var(--am)} .path span.gw{background:var(--ops);border-color:var(--op)}
+.path span.pv{background:var(--cls);border-color:var(--cl)} .path span.lo{background:var(--oks);border-color:var(--ok)}
+.path i{font-style:normal;color:var(--muted);font-family:var(--mono)}
+pre.code .hl{background:var(--ams);color:var(--ink);border-radius:2px}
+pre.code .chg{background:var(--oks);outline:1px solid var(--ok)}
+.mxwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+@media (max-width:720px){.mxwrap{grid-template-columns:1fr}}
+.mx{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;max-width:420px;width:100%}
+.mx .qd{position:absolute;width:50%;height:50%;padding:8px;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.mx .qd.tl{left:0;top:0;background:var(--oks)} .mx .qd.tr{right:0;top:0;background:var(--cls);text-align:right}
+.mx .qd.bl{left:0;bottom:0;display:flex;align-items:flex-end} .mx .qd.br{right:0;bottom:0;background:var(--bads);display:flex;align-items:flex-end;justify-content:flex-end}
+.mx .dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;color:#fff;font:600 .8rem var(--mono);display:flex;align-items:center;justify-content:center;transition:left .2s,top .2s;box-shadow:0 0 0 2px var(--surface)}
+@media (prefers-reduced-motion:reduce){.mx .dot{transition:none}}
+.mxax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:var(--muted);max-width:420px}
+.idea{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.idea .n{width:24px;height:24px;border-radius:50%;color:#fff;font:600 .78rem var(--mono);display:flex;align-items:center;justify-content:center}
+.idea .sl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.idea label{font-size:.8rem;display:flex;flex-direction:column}
+.idea input{accent-color:var(--cl)}
+.step{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.step.done{border-color:var(--cl)}
+.outcome{padding:12px 14px;border-radius:6px;background:var(--cls);border:1px solid var(--cl)}
+.outcome.stop{background:var(--ams);border-color:var(--am)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ladder>div{padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--bg)}
+.ladder>div+div{border-left:1px dashed var(--line)}
+.ladder>div.pick{background:var(--cls);outline:2px solid var(--cl);outline-offset:-2px}
+.ladder h3{font-size:.98rem}
+.ladder .ex{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+@media (max-width:680px){.ladder{grid-template-columns:1fr}.ladder>div+div{border-left:0;border-top:1px dashed var(--line)}}
+.ans{display:block;margin-top:6px;font-family:var(--mono);font-size:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;white-space:pre-wrap}
+
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+details.sec>summary{cursor:pointer;list-style:none;padding:16px 22px;display:flex;gap:10px 12px;align-items:baseline;flex-wrap:wrap}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"+";font-family:var(--mono);color:var(--cl);width:1ch}
+details.sec[open]>summary::before{content:"–"}
+details.sec>summary h2{min-width:0;flex-basis:100%;font-size:1.3rem}
+summary:focus-visible{outline:2px solid var(--cl);outline-offset:2px}
+.body{padding:0 22px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.kind{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.k-talk{color:var(--op);background:var(--ops)} .k-guided{color:var(--cl);background:var(--cls)} .k-chal{color:var(--am);background:var(--ams)}
+.k-quiz{color:var(--ok);background:var(--oks)} .k-sim{color:var(--bad);background:var(--bads)} .k-check{color:var(--muted);background:var(--bg)}
+.topic{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.04em;padding:2px 9px;border-radius:99px;border:1px dashed var(--muted);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.88rem;color:var(--muted)}
+h3.ph{font-size:1.2rem} h4{font-family:var(--display);font-size:1rem;margin:0;line-height:1.25}
+.card .k{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.out{font-family:var(--mono);font-size:.8rem;border:1px dashed var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code{margin:0;padding:12px 14px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-family:var(--mono);font-size:.8rem;line-height:1.55;overflow-x:auto;white-space:pre}
+.stages{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:.78rem}
+.stages span{padding:3px 9px;border-radius:4px;background:var(--cls);color:var(--cl);border:1px solid var(--cl)}
+.stages i{color:var(--muted);font-style:normal}
+.st{font-family:var(--mono);font-size:.7rem;padding:1px 6px;border-radius:3px;background:var(--cls);color:var(--cl);white-space:nowrap}
+td code,li code{overflow-wrap:anywhere}
+code,pre,.out,.mono,.num{font-variant-ligatures:none}
+details.recap{border:1px dashed var(--cl);border-radius:6px;padding:10px 14px;background:var(--bg)}
+details.recap>summary{color:var(--cl)}
+button.ti{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border-radius:50%;border:1px solid var(--cl);background:var(--cls);color:var(--cl);font:italic 700 .72rem/1 Georgia,serif;vertical-align:middle;cursor:pointer;text-transform:none;letter-spacing:0}
+button.ti[aria-expanded=true]{background:var(--cl);color:var(--surface)}
+.tipbox{position:fixed;z-index:50;width:min(340px,calc(100vw - 32px));padding:10px 12px;border:1px solid var(--cl);border-left:4px solid var(--cl);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.18);background:var(--surface);color:var(--ink);font:400 .85rem/1.5 var(--mono);text-transform:none;letter-spacing:0;white-space:normal}
+.tipbox[hidden]{display:none}
+.stagelink{cursor:pointer}
+.flow{display:flex;flex-direction:column;gap:4px}
+.fstep{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.fstep.fnext{border-style:dashed;border-color:var(--cl)}
+.fh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.fy{font-size:.92rem} .fy b{color:var(--ok)} .fn{font-size:.92rem} .fn b{color:var(--bad)}
+.fg{font-size:.85rem;font-family:var(--mono);color:var(--am)}
+.farrow{text-align:center;color:var(--muted);font-family:var(--mono);line-height:1}
+
+.how{border:1px solid var(--op);background:var(--ops);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.how b{font-family:var(--display);color:var(--op)}
+.cp{border:1px solid var(--cl);border-radius:6px;overflow:hidden;background:var(--bg)}
+.cp .k{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--cl);background:var(--cls);padding:6px 12px}
+.cp pre.code{border:0;border-radius:0;white-space:pre-wrap}
+details.stuck{border:1px dashed var(--am);border-radius:6px;padding:10px 14px;background:var(--bg)}
+details.stuck>summary{color:var(--am)}
+.client{border-left:3px solid var(--bad);padding:6px 0 6px 14px;font-family:var(--display)}
+
+#calc input{width:100%;font:500 .9rem var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.golden{border:2px solid var(--bad);background:var(--bads);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.golden>b{font-family:var(--display);color:var(--bad);font-size:1.05rem}
+.golden ol{margin:0}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big2>div{border-radius:6px;padding:14px;font-family:var(--display);font-size:1.15rem;line-height:1.35}
+.big2 .no{background:var(--bads);border:2px solid var(--bad)}
+.big2 .yes{background:var(--oks);border:2px solid var(--ok)}
+.big2 small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+@media (max-width:560px){.big2{grid-template-columns:1fr}}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.status div{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:2px;font-size:.86rem}
+.status b{font-family:var(--mono)}
+.layers{display:flex;flex-direction:column;gap:6px;max-width:520px}
+.layers div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--bg);font-size:.9rem}
+.layers .api{background:var(--cls);border-color:var(--cl)}
+.layers i{display:block;text-align:center;color:var(--muted);font-style:normal;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="eyebrow">FDE Forge · Day 17 · Fri 18 Dec · Sprint 2 starts</div>
+    <h1>Answers the client can check</h1>
+    <p>The client says: <b>"Every answer must show where it came from, so my managers can open the file and check it. Any number must come from our actual sales data."</b> Today you load the client's real documents, cut them into chunks that keep every rule whole, tag each chunk so an answer can cite file, page or row, and version, and send number questions to the sales table.</p>
+    <p>Open one section at a time. Every challenge says what you end with, what to run and what you should see.</p>
+    <div class="legend"><span class="kind k-talk">Talk</span><span>trainer explains</span><span class="kind k-chal">Challenge</span><span>pairs work alone</span><span class="kind k-sim">Client simulation</span><span>the trainer plays the client</span><span class="kind k-quiz">Quiz</span><span>read and answer, do not run anything</span></div>
+    <p class="fb">Today's 4 stages. Tap the strip to open the flow map.</p>
+    <div class="stages stagelink" aria-label="Today's stages" role="link" tabindex="0" data-go="tflow"><span>L1 Load</span><i>→</i><span>L2 Chunk</span><i>→</i><span>L3 Cite</span><i>→</i><span>L4 Route</span><i>→</i><span style="background:var(--bg);color:var(--muted);border-style:dashed">Day 18: Embed · Retrieve · Answer</span></div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#t0">Plan</a><a href="#t1">Client brief</a><a href="#t2">Talk 1</a><a href="#t3">Challenge A</a><a href="#t4">Talk 2</a><a href="#t5">LangChain demo</a><a href="#t6">Challenge B</a><a href="#t7">Challenge C</a><a href="#t8">Talk 3</a><a href="#t9">Challenge D</a><a href="#t10">Capstone</a><a href="#t11">Show &amp; tell</a><a href="#t12">Quiz 3</a><a href="#tflow">Flow map</a><a href="#twords">Words</a>
+    </nav>
+  </header>
+
+  <details class="sec" id="t0" open>
+    <summary><span class="eyebrow">Before 9:30</span><span class="topic">Topic: Day plan · setup</span><h2>Today's plan and setup</h2></summary>
+    <div class="body">
+      <div class="scroll"><table>
+        <tr><th>Time</th><th>Type</th><th>Block</th><th>Stage</th></tr>
+        <tr><td class="num">9:30–10:15</td><td><span class="kind k-sim">Client simulation</span></td><td>The Sprint 2 brief: ask the client your questions</td><td></td></tr>
+        <tr><td class="num">10:15–10:30</td><td><span class="kind k-talk">Talk</span></td><td>Talk 1: Retrieve, then generate, on real documents</td><td>L1</td></tr>
+        <tr><td class="num">10:30–11:00</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge A: load every document (part 1)</td><td>L1</td></tr>
+        <tr><td class="num">11:00–11:15</td><td colspan="3">Break</td></tr>
+        <tr><td class="num">11:15–12:00</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge A: load every document (part 2)</td><td>L1</td></tr>
+        <tr><td class="num">12:00–12:20</td><td><span class="kind k-talk">Talk</span></td><td>Talk 2: Chunking strategies and citations</td><td>L2, L3</td></tr>
+        <tr><td class="num">12:20–12:30</td><td><span class="kind k-talk">Talk</span></td><td>Demo: the same job with LangChain (watch only)</td><td>L1, L2</td></tr>
+        <tr><td class="num">12:30–1:30</td><td colspan="3">Lunch</td></tr>
+        <tr><td class="num">1:30–2:30</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge B: chunk and cite, prove it with numbers</td><td>L2, L3</td></tr>
+        <tr><td class="num">2:30–3:05</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge C: the client's request about an old rule</td><td>L1, L2</td></tr>
+        <tr><td class="num">3:05–3:20</td><td colspan="3">Break</td></tr>
+        <tr><td class="num">3:20–3:35</td><td><span class="kind k-talk">Talk</span></td><td>Talk 3: Numbers live in the sales table</td><td>L4</td></tr>
+        <tr><td class="num">3:35–4:20</td><td><span class="kind k-chal">Challenge</span></td><td>Challenge D: number answers from the sales table</td><td>L4</td></tr>
+        <tr><td class="num">4:20–4:50</td><td><span class="kind k-chal">Challenge</span></td><td>Capstone: restate the brief and agree acceptance criteria</td><td>All</td></tr>
+        <tr><td class="num">4:50–5:20</td><td><span class="kind k-sim">Show &amp; tell</span></td><td>Teams read their criteria; the client pushes back</td><td></td></tr>
+        <tr><td class="num">5:20–5:50</td><td><span class="kind k-quiz">Quiz</span></td><td>Weekly quiz 3, then submit your work</td><td></td></tr>
+        <tr><td class="num">5:50–6:00</td><td><span class="kind k-talk">Talk</span></td><td>Flow map and Day 18 preview</td><td></td></tr>
+      </table></div>
+      <h3 class="ph">Set up (once, before 9:30)</h3>
+      <p>Unzip <code>day17-starter.zip</code>, open the folder in VS Code, then in the terminal:</p>
+<pre class="code">python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python -m pytest -q tests/test_day17_loaders.py tests/test_day17_chunking.py tests/test_day17_versions.py tests/test_day17_sales_facts.py</pre>
+<div class="out">24 failed in 0.3s</div>
+      <p class="fb">No new installs: the libraries are the same as Day 12. No API key is needed today. Nothing calls a model.</p>
+      <div class="card"><div class="k">What is new in the starter</div>
+        <div class="scroll"><table>
+          <tr><th>Path</th><th>What it is</th><th>Used in</th></tr>
+          <tr><td><code>data/client_docs/</code></td><td>The client's 7 real documents. Do not edit them.</td><td>All</td></tr>
+          <tr><td><code>rag/loaders.py</code></td><td>Reads each kind of file into documents</td><td>Challenge A</td></tr>
+          <tr><td><code>rag/chunking.py</code></td><td>Cuts documents into chunks and builds citations</td><td>Challenge B</td></tr>
+          <tr><td><code>rag/versions.py</code></td><td>Old and new versions of the same file</td><td>Challenge C</td></tr>
+          <tr><td><code>rag/sales_facts.py</code></td><td>Number answers from the sales table</td><td>Challenge D</td></tr>
+          <tr><td><code>rag/measure.py</code></td><td>Given. Search and the chunk quality numbers</td><td>Challenges B, C</td></tr>
+          <tr><td><code>scripts/ingest.py</code>, <code>scripts/compare_chunking.py</code>, <code>scripts/rule_changes.py</code>, <code>scripts/ask_day17.py</code></td><td>Given. The programs you run</td><td>All</td></tr>
+          <tr><td><code>eval/day17_questions.json</code>, <code>eval/day17_key_rules.json</code></td><td>Given. 20 client questions with where each answer lives, and 13 key rules</td><td>Challenges B, C</td></tr>
+          <tr><td><code>docs/sprint2_brief.md</code></td><td>Template for the restated brief</td><td>Capstone</td></tr>
+          <tr><td><code>tests/test_day17_*.py</code></td><td>The client's acceptance tests. Do not change them.</td><td>All</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" id="t1">
+    <summary><span class="kind k-sim">Client simulation</span><span class="eyebrow">9:30 · 45 min</span><span class="topic">Topic: Sprint 2 client brief</span><h2>The Sprint 2 brief</h2></summary>
+    <div class="body">
+      <div class="problem"><b>From the Head of Store Operations</b>
+        <span>"Sprint 1 was a good demo. Then my area managers tried your assistant, and they stopped trusting it. It quoted a promotion rule we dropped a year ago. It gave a sales number that nobody could find."</span>
+        <span>"From now on, every answer must show where it came from, so a manager can open the file and check it. Which document. Which page or row. Which version. Any answer with a number must come from our actual sales data. Not from a document, and not from the model's memory."</span>
+        <span>"Here are our real documents. Some are old. Some disagree with each other. That is how they really are."</span>
+      </div>
+      <div class="card"><div class="k">The client's real documents (in <code>data/client_docs/</code>)</div>
+        <div class="scroll"><table>
+          <tr><th>File</th><th>What it is</th></tr>
+          <tr><td><code>data_dictionary.csv</code></td><td>One row per column of the sales data. Finance keeps it in a spreadsheet.</td></tr>
+          <tr><td><code>sop_store_operations_v4.2.txt</code></td><td>Store operations SOP, version 4.2. Exported from a PDF, with page marks.</td></tr>
+          <tr><td><code>sop_competition_reporting_v6.1.txt</code></td><td>Competition and reporting SOP, version 6.1. Exported from a PDF.</td></tr>
+          <tr><td><code>promo_rules_2015.md</code></td><td>Promotion rules, version 2015</td></tr>
+          <tr><td><code>promo_rules_2014.md</code></td><td>Promotion rules, version 2014. Still on the shared drive.</td></tr>
+          <tr><td><code>kpi_definitions.md</code></td><td>How finance calculates each KPI, version 3</td></tr>
+          <tr><td><code>email_regional_office.txt</code></td><td>An email thread about Christmas trading</td></tr>
+        </table></div>
+      </div>
+      <h3 class="ph">What you do</h3>
+      <ol>
+        <li>10 minutes in your team: open the 7 files. Write down every question you must ask the client before you build.</li>
+        <li>30 minutes: the client takes questions from each team in turn. The client answers only what you ask.</li>
+        <li>5 minutes: write the answers you got into your team notes. You need them for the capstone at 4:20.</li>
+      </ol>
+      <p class="fb">A good question names a file, a case or a number. "What do you want?" gets a vague answer. "When two versions of a rule disagree, which one wins?" gets a useful one.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t2">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">10:15 · 15 min</span><span class="topic">Topic: Retrieve-then-generate · document loaders</span><h2>Talk 1: Retrieve, then generate, on real documents</h2></summary>
+    <div class="body">
+      <div class="problem"><b>The problem</b>
+        <span>A manager asks: "Can a store cancel a promo day?" With every file kept, search puts the 2014 rule first:</span>
+<div class="out">0.679  [promo_rules_2014.md &gt; Daily Promo (version 2014)]
+       ... A store may cancel a Promo day by telling the regional office one day ahead.
+0.674  [promo_rules_2015.md &gt; Daily Promo (version 2015)]
+       ... Stores cannot cancel a Promo day themselves.</div>
+        <span>The answer that follows is wrong, and it sounds sure of itself. The model only sees what search hands it.</span>
+      </div>
+      <h3 class="ph">Retrieve, then generate</h3>
+      <p>A retrieve-then-generate assistant (RAG) works in two halves:</p>
+      <ul>
+        <li><b>Retrieve:</b> find the few chunks of the client's documents that match the question.</li>
+        <li><b>Generate:</b> the model writes the answer from those chunks only, and cites them.</li>
+      </ul>
+      <p><b>Purpose:</b> the answer comes from the client's own documents, not from the model's memory. <b>If you skip retrieve:</b> the model answers from what it learned in training, which knows nothing about this client.</p>
+      <p>The answer can only be as good as the chunks, and the chunks come from the loaders. So we start at the start.</p>
+      <div class="stages"><span>L1 Load</span><i>→</i><span>L2 Chunk</span><i>→</i><span>L3 Cite</span><i>→</i><span>L4 Route</span><i>→</i><span style="background:var(--bg);color:var(--muted);border-style:dashed">Day 18: Embed → Retrieve → Answer</span></div>
+      <h3 class="ph">A document loader</h3>
+      <p>A <b>loader</b> reads one kind of file and turns it into <b>documents</b>. A document is a small piece of text, plus where it came from.</p>
+      <div class="scroll"><table>
+        <tr><th>Field</th><th>Example</th><th>Why the client needs it</th></tr>
+        <tr><td><code>text</code></td><td>"Stores cannot cancel a Promo day themselves. ..."</td><td>What search reads</td></tr>
+        <tr><td><code>source</code></td><td><code>promo_rules_2015.md</code></td><td>Which file to open</td></tr>
+        <tr><td><code>doc_type</code></td><td>rules, sop, dictionary or email</td><td>What kind of evidence it is</td></tr>
+        <tr><td><code>section</code></td><td>Daily Promo</td><td>Where in the file</td></tr>
+        <tr><td><code>page</code></td><td>2 (PDF exports only)</td><td>Which page to turn to</td></tr>
+        <tr><td><code>row</code></td><td>5 (spreadsheets only)</td><td>Which row to look at</td></tr>
+        <tr><td><code>version</code></td><td>2015</td><td>Is this the rule in force?</td></tr>
+      </table></div>
+      <p><b>Purpose:</b> the answer on Day 18 can cite every one of these fields. <b>If you skip a field here:</b> it is lost. No later step can get it back.</p>
+      <p class="not"><b>What a loader does NOT do:</b> it does not decide which version is right, and it does not cut text into chunks. Those are later steps.</p>
+      <h3 class="ph">Each kind of file needs its own loader</h3>
+      <div class="scroll"><table>
+        <tr><th>File</th><th>One document per</th><th>Watch out for</th></tr>
+        <tr><td>Markdown rules</td><td><code>##</code> section</td><td>The version line under the title</td></tr>
+        <tr><td>Spreadsheet (CSV)</td><td>Row</td><td>Commas inside quotes. Row numbers as the spreadsheet shows them.</td></tr>
+        <tr><td>PDF export</td><td>Section on a page</td><td>A section that runs over a page break</td></tr>
+        <tr><td>Email thread</td><td>Message</td><td>The newest message comes first</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details class="sec" id="t3">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">10:30 · 30 + 45 min</span><span class="topic">Topic: Document loaders</span><h2>Challenge A: load every document</h2></summary>
+    <div class="body">
+      <p class="fb">You need: Talk 1 (the 7 fields of a document, one loader per kind of file).</p>
+      <div class="problem"><b>Message from the client's data team</b>
+        <span>"Read all our documents: the spreadsheet, the PDF exports, the rules and the email. Every piece must say which file, which section, which page or row and which version it came from. We will add more files later. If you get a file type you can't read, stop and tell us. Don't skip it quietly."</span>
+      </div>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>Every one of the client's documents is read into pieces that each know exactly where they came from.</p></div>
+      <div class="card"><div class="k">Files you will touch</div>
+        <div class="scroll"><table>
+          <tr><th>File</th><th>What it holds now</th></tr>
+          <tr><td><code>rag/loaders.py</code></td><td>Empty spots for the loaders. Each docstring says exactly what it must return. Two helpers are given.</td></tr>
+          <tr><td><code>data/client_docs/</code></td><td>The 7 files. Open each one first and see how a section, a page and a message start.</td></tr>
+          <tr><td><code>tests/test_day17_loaders.py</code></td><td>The client's acceptance tests. Read them: they say exactly what the client will accept.</td></tr>
+        </table></div>
+        <p>Work in pairs. Write your own Copilot prompts. Plan first: for each file, write down how you know where one piece ends and the next begins. Then build it.</p>
+      </div>
+      <h3 class="ph">Run it end to end</h3>
+<pre class="code">python -m pytest -q tests/test_day17_loaders.py
+python -m scripts.ingest --load-only</pre>
+<div class="out">9 passed
+L1 Load:  44 documents from 7 files
+          data_dictionary.csv: 14
+          email_regional_office.txt: 2
+          kpi_definitions.md: 6
+          promo_rules_2014.md: 5
+          promo_rules_2015.md: 5
+          sop_competition_reporting_v6.1.txt: 4
+          sop_store_operations_v4.2.txt: 8</div>
+      <p><b>Client question:</b> "The store operations SOP has 7 sections. Why do you say 8 pieces?"</p>
+      <h3 class="ph">Answer these (one line each)</h3>
+      <ol>
+        <li><b>AQ1</b> Answer the client question above. Name the section and the two pages.</li>
+        <li><b>AQ2</b> Why does the data dictionary give one document per row, and not one for the whole file? Name one question that row 5 answers.</li>
+        <li><b>AQ3</b> If the loader skipped a <code>.docx</code> file quietly, what would a manager see when asking about a rule that is only in that file?</li>
+        <li><b>AQ4</b> Store 262 asked about a Christmas promo. Which message answers it, and what is the answer?</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="sec" id="t4">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">12:00 · 20 min</span><span class="topic">Topic: Chunking strategies · citations</span><h2>Talk 2: Chunking strategies and citations</h2></summary>
+    <div class="body">
+      <div class="problem"><b>The problem</b>
+        <span>Cut the promo rules every 40 words, ignoring headings, and one chunk ends like this:</span>
+<div class="out">[promo_rules_2015.md &gt; Holidays and promotions (version 2015)]
+... Compare promo days with similar non-promo days in the same store, excluding holidays.
+Report results as associations, not causes, ... Use at least eight weeks of history
+before claiming a promotion</div>
+        <span>Two things went wrong. The rule "Use at least eight weeks of history before claiming a promotion works." is cut in half. And the citation says the section "Holidays and promotions", but most of the text comes from the next section of the same file, "Measuring promotion impact". A manager who opens "Holidays and promotions" in promo_rules_2015.md will not find it.</span>
+      </div>
+      <h3 class="ph">Why chunk at all</h3>
+      <p><b>Purpose:</b> search compares the question with small pieces, so the best match is the exact paragraph, not a whole file. <b>If you skip it:</b> each file becomes one long text. Every question matches every file a little, and the model gets far more text than it needs.</p>
+      <h3 class="ph">Three ways to cut</h3>
+      <div class="scroll"><table>
+        <tr><th>Strategy</th><th>How it cuts</th><th>Good at</th><th>Breaks when</th></tr>
+        <tr><td><b>fixed</b></td><td>One long text per file. A new chunk every 40 words, sharing 8 words with the last.</td><td>Simple. Every chunk is the same size.</td><td>A chunk runs over a heading. Rules get cut.</td></tr>
+        <tr><td><b>day5</b></td><td>Split at headings first, then every 40 words</td><td>Never mixes two sections</td><td>A long section is cut mid-sentence</td></tr>
+        <tr><td><b>sentence</b></td><td>Split at headings, then pack whole sentences up to 60 words</td><td>Never cuts a sentence</td><td>One very long sentence becomes one big chunk</td></tr>
+      </table></div>
+      <p><b>Overlap</b> means the next chunk repeats the last few words of the one before. <b>Purpose:</b> a sentence cut at the edge still appears whole in one of the two chunks. <b>Cost:</b> more chunks, and the same words are stored twice.</p>
+      <h3 class="ph">How we judge a strategy</h3>
+      <div class="scroll"><table>
+        <tr><th>Number</th><th>What it counts</th><th>Better is</th></tr>
+        <tr><td>found <button class="ti" data-k="found" aria-label="How found is counted">i</button></td><td>Of the 20 client questions, how many have the right file and section in the top 3 search results</td><td>Higher</td></tr>
+        <tr><td>rules cut <button class="ti" data-k="cut" aria-label="How rules cut is counted">i</button></td><td>Of the 13 key rules, how many no single chunk holds in full</td><td>Lower</td></tr>
+        <tr><td>broken <button class="ti" data-k="broken" aria-label="How broken is counted">i</button></td><td>Chunks that start or end in the middle of a sentence</td><td>Lower</td></tr>
+        <tr><td>wrong cite <button class="ti" data-k="wrong" aria-label="How wrong cite is counted">i</button></td><td>Chunks whose citation points to a place that does not hold their text</td><td>0 (the client asked for this)</td></tr>
+      </table></div>
+      <h3 class="ph">The citation</h3>
+      <p>Every chunk carries a label built from its fields. The manager reads it and knows exactly what to open.</p>
+<div class="out">promo_rules_2015.md &gt; Daily Promo (version 2015)
+sop_store_operations_v4.2.txt p.2 &gt; 2. Opening hours (version 4.2)
+data_dictionary.csv row 5 &gt; Sales</div>
+      <p class="not"><b>What chunking does NOT do:</b> it does not search, and it does not decide if a version is still in force. Search is Day 18. Versions are Challenge C.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t5">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">12:20 · 10 min</span><span class="topic">Topic: Document loaders · LangChain</span><h2>Demo: the same job with LangChain</h2></summary>
+    <div class="body">
+      <p>Watch only. The trainer runs this on their own laptop. You do not install anything.</p>
+      <p><b>LangChain</b> is a Python library with ready-made loaders for many file types (PDF, CSV, web pages) and ready-made text splitters. Much of the RAG code you will meet at clients is built on it.</p>
+      <p><b>Purpose:</b> you can read and fix client code that uses it. <b>Cost:</b> it hides the choices you made yourself this morning.</p>
+      <h3 class="ph">While you watch, note down</h3>
+      <ol>
+        <li>Which of our 7 fields does LangChain's CSV loader keep for each row? Which ones does it leave out?</li>
+        <li>Does its text splitter keep each rule whole? Find one chunk that starts mid-sentence.</li>
+        <li>For one of our files, how many lines of LangChain code replace your loader? What can you no longer see?</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="sec" id="t6">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">1:30 · 60 min</span><span class="topic">Topic: Chunking strategies · citations</span><h2>Challenge B: chunk and cite, prove it with numbers</h2></summary>
+    <div class="body">
+      <p class="fb">You need: Talk 2 (three strategies, the four numbers, the citation label), Challenge A (your loaders).</p>
+      <div class="problem"><b>Message from the Head of Store Operations</b>
+        <span>"Two things. Last week your assistant quoted half a rule. And when a manager clicks a source, it must open the exact place: the file, the page or row, the section and the version. Choose how you cut our documents, and prove your choice with numbers, not opinions."</span>
+      </div>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>The client's documents are cut into chunks that keep every key rule whole and point to the exact place they came from. You can show with numbers why you chose that way to cut.</p></div>
+      <div class="card"><div class="k">Files you will touch</div>
+        <div class="scroll"><table>
+          <tr><th>File</th><th>What it holds now</th></tr>
+          <tr><td><code>rag/chunking.py</code></td><td>The citation label, two ways to cut and the rules check are empty. The day5 way and three helpers are given.</td></tr>
+          <tr><td><code>rag/measure.py</code></td><td>Given. Day 5 toy search and the four numbers. Do not edit.</td></tr>
+          <tr><td><code>eval/day17_questions.json</code>, <code>eval/day17_key_rules.json</code></td><td>Given. The 20 questions and the 13 key rules.</td></tr>
+          <tr><td><code>results/chunking_choice.md</code></td><td>New. Your write-up for the client.</td></tr>
+          <tr><td><code>tests/test_day17_chunking.py</code></td><td>The client's acceptance tests. Read them first.</td></tr>
+        </table></div>
+        <p>Work in pairs. Write your own Copilot prompts. Plan first: on paper, cut the 2015 "Daily Promo" section all three ways. Then build it.</p>
+      </div>
+      <h3 class="ph">Run it end to end</h3>
+<pre class="code">python -m pytest -q tests/test_day17_chunking.py
+python -m scripts.compare_chunking --keep-old</pre>
+<div class="out">7 passed
+strategy       chunks   found  rules cut  broken  wrong cite  missed
+fixed 40/8         41   13/20       1/13      39          33  D04 D09 D11 D15 D16 D17 D19
+day5 40/8          51   16/20       0/13      13           0  D06 D09 D15 D19
+sentence 60        44   16/20       0/13       2           0  D06 D09 D15 D19</div>
+      <p>Then try smaller pieces:</p>
+<pre class="code">python -m scripts.compare_chunking --keep-old --size 30 --max-words 30</pre>
+      <p class="fb">You see the same three rows, plus three more. Copy all six rows into your write-up.</p>
+      <p>Then save the chunks for Day 18 and look at them:</p>
+<pre class="code">python -m scripts.ingest --keep-old</pre>
+<div class="out">...
+Old versions dropped: none
+L2 Chunk: 44 chunks (sentence)
+L3 Cite:  first chunk -&gt; data_dictionary.csv row 2 &gt; Store
+Saved 44 chunks to data/chunks/chunks.jsonl</div>
+      <p class="fb">Ignore "Old versions dropped" until Challenge C. Until then, <code>--keep-old</code> keeps every file.</p>
+      <p><b>Client question:</b> "Which way of cutting do you recommend, and what does it cost us?"</p>
+      <h3 class="ph">Answer these (one line each)</h3>
+      <ol>
+        <li><b>BQ1</b> Run <code>python -m scripts.ingest --keep-old --strategy fixed</code>, open <code>data/chunks/chunks.jsonl</code>, and find one chunk whose <code>cite</code> names one section while its text comes from another. Write both section names.</li>
+        <li><b>BQ2</b> The sentence strategy still shows 2 broken chunks. Which 2 are they? Is that a real problem for the client?</li>
+        <li><b>BQ3</b> With 30-word pieces, day5 cuts 4 rules and sentence 30 cuts none. Why?</li>
+        <li><b>BQ4</b> D19 asks "Can store 262 run a promo before Christmas?" Every strategy misses it. Run <code>python -m scripts.ask_day17 "Can store 262 run a promo before Christmas?"</code>. Which chunk comes first, and why is it not the answer?</li>
+      </ol>
+      <h3 class="ph">Write-up: <code>results/chunking_choice.md</code></h3>
+      <p>Question: <b>"Which strategy and size do you choose for the client, and why?"</b> Aim for Level 4.</p>
+      <div class="ladder">
+        <div><h3>Level 1</h3><p>Say what happened.</p><span class="ex">Name the strategy you chose.</span></div>
+        <div><h3>Level 2</h3><p>Explain why, with evidence from your own output.</p><span class="ex">Quote rows from your table.</span></div>
+        <div><h3>Level 3</h3><p>Try one fix and show the new result.</p><span class="ex">Change a size and show the new row.</span></div>
+        <div><h3>Level 4</h3><p>Say what the fix costs, with numbers.</p><span class="ex">More chunks? Fewer questions found?</span></div>
+      </div>
+      <p><b>Done when:</b> your write-up holds your six-row table, your choice, and one before and after pair of rows.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t7">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">2:30 · 35 min</span><span class="topic">Topic: Document versions · client request</span><h2>Challenge C: the client's request about an old rule</h2></summary>
+    <div class="body">
+      <p class="fb">You need: Talk 1 (the version field), Challenges A and B.</p>
+      <div class="problem"><b>Message from the Head of Store Operations</b>
+        <span>"Your assistant told a store manager he could cancel a promo day with one day's notice. That was the 2014 rule. We changed it in January 2015. Make sure an old version can never reach an answer again. And send me a list of what changed between 2014 and 2015, so I can warn my managers."</span>
+      </div>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>Only the rules in force reach an answer, and the client gets a clear list of what changed between versions.</p>
+        <p class="fb">Example from the list, shortened: "Combining promotions. 2014: discounts stack. 2015: discounts do not stack."</p></div>
+      <div class="card"><div class="k">Files you will touch</div>
+        <div class="scroll"><table>
+          <tr><th>File</th><th>What it holds now</th></tr>
+          <tr><td><code>rag/versions.py</code></td><td>Two empty spots. Two helpers are given: one finds a file's family name, one compares version numbers.</td></tr>
+          <tr><td><code>scripts/rule_changes.py</code></td><td>Given. Writes the change list to <code>results/rule_changes.md</code>.</td></tr>
+          <tr><td><code>tests/test_day17_versions.py</code></td><td>The client's acceptance tests. Read them first.</td></tr>
+        </table></div>
+        <p>Work in pairs. Write your own Copilot prompts. Plan first: what makes two files "the same document"? Which one wins? What about a file with no version?</p>
+      </div>
+      <h3 class="ph">Run it end to end</h3>
+<pre class="code">python -m pytest -q tests/test_day17_versions.py
+python -m scripts.rule_changes
+python -m scripts.ask_day17 "Can a store cancel a promo day?"</pre>
+<div class="out">4 passed
+Dropped from answers: promo_rules_2014.md
+5 sections changed. Written to results/rule_changes.md
+  - Daily Promo
+  - Promo2
+  - Combining promotions
+  - Holidays and promotions
+  - Measuring promotion impact
+Path: documents (top 3)
+0.674  [promo_rules_2015.md &gt; Daily Promo (version 2015)]
+       A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must p
+0.622  [kpi_definitions.md &gt; Promo day uplift (version 3)]
+       Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store a
+0.514  [data_dictionary.csv row 8 &gt; Promo]
+       Column Promo: Whether the store ran a store-level Promo that day. Values: 0 = no; 1 = yes. Example: 1.</div>
+      <p>Then compare with Challenge B: run <code>python -m scripts.compare_chunking</code> (old versions dropped) and put its table next to your <code>--keep-old</code> table.</p>
+      <p><b>Client question:</b> "Can a store cancel a promo day?" Answer from the top chunk, with its citation.</p>
+      <h3 class="ph">Answer these (one line each)</h3>
+      <ol>
+        <li><b>CQ1</b> After old versions are dropped, how many questions are found, for the sentence strategy? Which question id moved from missed to found?</li>
+        <li><b>CQ2</b> Open <code>results/rule_changes.md</code>. Which change would cost the client the most money if a manager followed the old rule? Why?</li>
+        <li><b>CQ3</b> The SOP versions are compared as numbers, not as text. What goes wrong if "4.10" is compared with "4.2" as text?</li>
+        <li><b>CQ4</b> The email has no version. Store 262's own message is from 28 May 2015. Should an old email ever be dropped? Who decides?</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="sec" id="t8">
+    <summary><span class="kind k-talk">Talk</span><span class="eyebrow">3:20 · 15 min</span><span class="topic">Topic: Sales data · question routing</span><h2>Talk 3: Numbers live in the sales table</h2></summary>
+    <div class="body">
+      <div class="problem"><b>The problem</b>
+        <span>A manager asks: "What were store 262 sales in July 2015?" Search the documents, and the top 2 matches are store 262's own email about Christmas and the data dictionary row for Store. No document holds this number. A model handed that chunk can only guess, and a guessed number looks exactly like a real one.</span>
+      </div>
+      <h3 class="ph">Two paths for two kinds of question</h3>
+      <div class="scroll"><table>
+        <tr><th>Question</th><th>Path</th><th>Cited as</th></tr>
+        <tr><td>"Can a store cancel a promo day?"</td><td>Documents: search the chunks</td><td><code>promo_rules_2015.md &gt; Daily Promo (version 2015)</code></td></tr>
+        <tr><td>"What were store 262 sales in July 2015?"</td><td>Sales table: calculate from the rows</td><td><code>sales table train_eda.csv &gt; Store 262, 2015-07 (31 store-days)</code></td></tr>
+      </table></div>
+      <p><b>Routing</b> means choosing the path before searching. <b>Purpose:</b> number questions get exact numbers from the data finance uses. <b>If you skip it:</b> number questions go to the documents, and the answer is made up.</p>
+      <h3 class="ph">Worked example: store 262, July 2015</h3>
+      <p>The client's rule (<code>kpi_definitions.md</code>, Sales per day): total Sales divided by the number of open days with sales above zero.</p>
+      <ul>
+        <li>Rows for store 262 in July 2015 with the store open and sales above zero: <b>31</b></li>
+        <li>Total Sales of those 31 rows: <b>673,633</b> euros</li>
+        <li>Sales per day <button class="ti" data-k="spd" aria-label="Sales per day formula">i</button>: 673,633 ÷ 31 = 21,730.1, reported as <b>21,730</b> euros (whole euros, as the client's rounding rule says)</li>
+      </ul>
+      <p>This becomes a <b>fact chunk</b>: a chunk written from the sales table, with its own citation, so the answer on Day 18 cites it like any document.</p>
+<div class="out">[sales table train_eda.csv &gt; Store 262, 2015-07 (31 store-days)]
+Store 262, 2015-07: 31 open days. Sales per day 21730 euros. Customers per day 3449. ...</div>
+      <p class="not"><b>What this does NOT do:</b> it does not understand any question in any words. It only handles "store N" plus a month and year. Questions to SQL in free words come on Day 21.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t9">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">3:35 · 45 min</span><span class="topic">Topic: Sales data · question routing</span><h2>Challenge D: number answers from the sales table</h2></summary>
+    <div class="body">
+      <p class="fb">You need: Talk 3 (two paths, the fact chunk), Day 9 (<code>load_kept</code>: open days with sales only), Day 8 (association, not cause).</p>
+      <div class="problem"><b>Message from the finance lead</b>
+        <span>"When a manager asks for a store's sales, the answer must come from our sales table, the same numbers finance sees. It must say which store, which month and how many days it used. If we don't have that store or month, say so. Never guess, and never show zero for data you don't have."</span>
+      </div>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>A manager's number question goes to the sales table and gets exact numbers that finance can check. Other questions go to the documents.</p></div>
+      <div class="card"><div class="k">Files you will touch</div>
+        <div class="scroll"><table>
+          <tr><th>File</th><th>What it holds now</th></tr>
+          <tr><td><code>rag/sales_facts.py</code></td><td>Three empty spots: spot a number question, read the store and month, build the fact chunk. The month names and number words are given.</td></tr>
+          <tr><td><code>scripts/ask_day17.py</code></td><td>Given. Sends one question down the right path and prints what an answer could cite.</td></tr>
+          <tr><td><code>data/client_docs/kpi_definitions.md</code></td><td>The client's KPI rules. Your numbers must follow them.</td></tr>
+          <tr><td><code>tests/test_day17_sales_facts.py</code></td><td>The client's acceptance tests. Read them first.</td></tr>
+        </table></div>
+        <p>Work in pairs. Write your own Copilot prompts. Plan first: write 5 questions a manager might ask. Mark each one "documents" or "sales table".</p>
+      </div>
+      <h3 class="ph">Run it end to end</h3>
+<pre class="code">python -m pytest -q tests/test_day17_sales_facts.py
+python -m scripts.ask_day17 "What were store 262 sales in July 2015?"
+python -m scripts.ask_day17 "What were store 7 sales in July 2015?"
+python -m scripts.ask_day17 "What were store 262 sales last month?"</pre>
+<div class="out">4 passed
+D1 Data: reading the sales files from disk
+Path: sales table
+[sales table train_eda.csv &gt; Store 262, 2015-07 (31 store-days)]
+Store 262, 2015-07: 31 open days. Sales per day 21730 euros. Customers per day 3449. Promo days 13, sales per day 22246. Non-promo days 18, sales per day 21357. Promo day uplift 4.2%.
+D1 Data: reading the sales files from disk
+Path: sales table
+No sales rows for store 7 in 2015-07. Say so; do not guess.
+Path: sales table
+Cannot tell which store and month. Ask the client, for example: 'store 262 in July 2015'.</div>
+      <p><b>Client question:</b> "What were store 262's sales per day in July 2015, and did promo days sell more?"</p>
+      <h3 class="ph">Answer these (one line each)</h3>
+      <ol>
+        <li><b>DQ1</b> Answer the client question with the numbers and the citation.</li>
+        <li><b>DQ2</b> Run <code>python -m scripts.ask_day17 "How did store 262 sell in July 2015?"</code>. Which path did it take? Is that right? What would you change, and what could go wrong if you did?</li>
+        <li><b>DQ3</b> Why does store 7 give "no sales rows" and not "Sales per day 0 euros"?</li>
+        <li><b>DQ4</b> The uplift is 4.2%. Can you tell the client the promo caused it? Say why, in one line.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="sec" id="t10">
+    <summary><span class="kind k-chal">Challenge</span><span class="eyebrow">4:20 · 30 min</span><span class="topic">Topic: Sprint 2 client brief · acceptance criteria</span><h2>Capstone: restate the brief and agree acceptance criteria</h2></summary>
+    <div class="body">
+      <p class="fb">You need: your notes from the client simulation, Challenges A to D.</p>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Outcome</div>
+        <p>Your team and the client agree in writing what Sprint 2 must deliver, and how each point will be checked.</p>
+        <p class="fb">Example criterion: "Every document answer cites file, section and version. Checked by: all 20 questions in <code>eval/day17_questions.json</code> show a citation with 0 wrong citations."</p></div>
+      <p>Fill in <code>docs/sprint2_brief.md</code> in your team repo. The template has four parts:</p>
+      <ol>
+        <li><b>The ask in our words:</b> 3 to 5 lines. No copying the client's message.</li>
+        <li><b>Questions sorted:</b> at least 3 questions each for "documents", "sales table" and "out of scope".</li>
+        <li><b>Acceptance criteria:</b> at least 6. Each one says how it is checked, with a number or a command.</li>
+        <li><b>Open questions for the client:</b> what you still don't know.</li>
+      </ol>
+      <p><b>Done when:</b> the file is committed on your team branch, and every criterion names how it is checked.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t11">
+    <summary><span class="kind k-sim">Show &amp; tell</span><span class="eyebrow">4:50 · 30 min</span><span class="topic">Topic: Sprint 2 client brief</span><h2>Show &amp; tell: the brief, read back to the client</h2></summary>
+    <div class="body">
+      <p>Each team has 4 minutes. The trainer plays the client.</p>
+      <ol>
+        <li>1 minute: read "The ask in our words".</li>
+        <li>2 minutes: read your 3 strongest acceptance criteria, and show one number from today's runs behind each.</li>
+        <li>1 minute: the client pushes back. Expect: "What beat it? What would you change? What gets worse if you do?"</li>
+      </ol>
+      <p>Update <code>docs/sprint2_brief.md</code> with anything the client changes, and commit it.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="t12">
+    <summary><span class="kind k-quiz">Quiz</span><span class="eyebrow">5:20 · 30 min</span><span class="topic">Topic: Weekly quiz 3 (Days 12 and 17)</span><h2>Weekly quiz 3 and submit your work</h2></summary>
+    <div class="body">
+      <p>Weekly quiz 3 is in your day17 folder: <code>day17_quiz.html</code>. Double-click it to open it in your browser.</p>
+      <ul>
+        <li>Type your name exactly as it is on the participant list.</li>
+        <li>Answer the 15 questions on Day 12 and today. Read and answer. Do not run anything. You see the right answer after you pick.</li>
+        <li>Write the 4 short answers from today's challenges (AQ4, BQ4, CQ4, DQ2). Aim for Level 4.</li>
+        <li>Click <b>Download my result</b>.</li>
+      </ul>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Submit your work</div>
+        <p>Your day is scored on the Readiness Arena: quiz 30%, Python lab 70%. Your best push counts. A push after 11:59 PM gets 80%.</p>
+        <ol>
+          <li>Download the quiz result (above). It saves a file like <code>harshit_d17_html.json</code>.</li>
+          <li>Open <code>lab_day17.py</code> in your day17 folder. Type your name on the <code>NAME</code> line, and fill in the 3 lines under "About you". Then run:
+<pre class="code">python lab_day17.py</pre>
+            It checks three levels: basic = Challenges A and B (the client's tests), challenge = Challenges C and D (the client's tests) plus your team's <code>docs/sprint2_brief.md</code>, stretch = your <code>stretch/RESULTS.md</code> from the stretch page, with one section each for S1, S2 and S3.</li>
+          <li>Open a terminal in <code>genai\dashboard</code> and run, before 11:59 PM:
+<pre class="code">python devpro.py push 17</pre>
+            Always type the 17. Without it, push sends the highest day it finds.</li>
+        </ol>
+<div class="out">basic     16/16 tests passed  (Challenges A and B: ...)
+stretch   3/3 checks passed  (Stretch S1, S2, S3: ...)
+challenge 14/14 passed  (Challenges C and D ... + team brief ...)</div>
+        <p>That is the full result. Fewer passed still count: push what you have. Each line marked NOT YET tells you which part is missing. No stretch work yet? The stretch line shows 0/3, and the other levels still count.</p>
+        <p class="not"><b>No quiz pushed = 0 for its 30%.</b> Download the quiz result before you push.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" id="tflow">
+    <summary><span class="eyebrow">Flow map</span><span class="topic">Topic: Day 17 stages</span><h2>Flow map: from the client's files to citable chunks</h2></summary>
+    <div class="body">
+<div class="flow">
+  <div class="fstep"><div class="fh"><span class="st">L1</span><b>Load</b><span class="mono fb">7 files → 44 documents, each with 7 fields</span></div><div class="fy"><b>Enables:</b> Every piece knows its file, section, page or row and version (Challenge A).</div><div class="fn"><b>Does NOT:</b> Does not know which version is in force, and does not cut text.</div><div class="fg">Gap: old rules still look as good as new ones.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">L1</span><b>Drop old versions</b><span class="mono fb">44 documents → 39 (promo_rules_2014.md dropped)</span></div><div class="fy"><b>Enables:</b> Only rules in force can reach an answer (Challenge C).</div><div class="fn"><b>Does NOT:</b> Does not judge files with no version, like the email.</div><div class="fg">Gap: documents are still too big to search well.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">L2</span><b>Chunk</b><span class="mono fb">39 documents → 39 sentence chunks</span></div><div class="fy"><b>Enables:</b> Search can find the exact paragraph, and no key rule is cut (Challenge B).</div><div class="fn"><b>Does NOT:</b> Does not search or rank anything.</div><div class="fg">Gap: a chunk alone does not say where to look.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">L3</span><b>Cite</b><span class="mono fb">fields → "file p.N &gt; section (version V)"</span></div><div class="fy"><b>Enables:</b> A manager can open the exact place and check (Challenge B).</div><div class="fn"><b>Does NOT:</b> Does not prove the answer uses the chunk correctly.</div><div class="fg">Gap: number questions have no document to cite.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep"><div class="fh"><span class="st">L4</span><b>Route</b><span class="mono fb">question → documents, or sales table → fact chunk</span></div><div class="fy"><b>Enables:</b> Number answers come from the data finance uses (Challenge D).</div><div class="fn"><b>Does NOT:</b> Does not understand free wording, only "store N" plus a month and year.</div><div class="fg">Gap: nothing writes the answer yet.</div></div>
+  <div class="farrow">↓</div>
+  <div class="fstep fnext"><div class="fh"><b>Next</b></div><div class="fy">Day 18: embed the chunks, store them, retrieve the best ones and write the answer with citations. Then measure the baseline. Day 21: questions to SQL in free words.</div></div>
+</div>
+    </div>
+  </details>
+
+  <details class="sec" id="twords">
+    <summary><span class="eyebrow">Words</span><span class="topic">Topic: Glossary</span><h2>Words used today</h2></summary>
+    <div class="body">
+<div class="scroll"><table><tr><th>Word</th><th>Meaning</th></tr>
+<tr><td><b>RAG</b></td><td>Retrieve, then generate: find the matching chunks first, then the model answers from them only.</td></tr>
+<tr><td><b>Loader</b></td><td>Code that reads one kind of file and turns it into documents.</td></tr>
+<tr><td><b>Document</b></td><td>A piece of text plus where it came from: source, section, page, row, version.</td></tr>
+<tr><td><b>Chunk</b></td><td>A small piece of a document that search compares with the question.</td></tr>
+<tr><td><b>Overlap</b></td><td>Words repeated at the start of the next chunk, so a cut sentence is whole somewhere.</td></tr>
+<tr><td><b>Citation</b></td><td>The label that tells the reader exactly where to look: file, page or row, section, version.</td></tr>
+<tr><td><b>Superseded</b></td><td>Replaced by a newer version. A superseded rule must not reach an answer.</td></tr>
+<tr><td><b>Routing</b></td><td>Choosing the path for a question before answering it: documents or sales table.</td></tr>
+<tr><td><b>Fact chunk</b></td><td>A chunk written from the sales table, with its own citation.</td></tr>
+<tr><td><b>Acceptance criterion</b></td><td>One thing the client will check before saying yes, and how it is checked.</td></tr>
+</table></div>
+    </div>
+  </details>
+</div>
+<script>
+(function(){
+  const secs=[...document.querySelectorAll('details.sec')];
+  secs.forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) secs.forEach(o=>{ if(o!==d) o.open=false; }); }));
+  function go(id){ const t=document.getElementById(id); if(t&&t.classList.contains('sec')){ t.open=true; t.scrollIntoView({block:'start'}); } }
+  document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
+  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  document.querySelectorAll('[data-go]').forEach(el=>{ const f=()=>go(el.dataset.go); el.addEventListener('click',f); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); f(); } }); });
+  if(location.hash) go(location.hash.slice(1));
+})();
+</script>
+
+<script>
+(function(){
+  const TIPS={
+    found:'found = questions whose right file AND section is in the top 3 search results. Sentence 60, old versions kept: 16 of 20 questions.',
+    cut:'rules cut = key rules that no single chunk holds word for word. Fixed 40/8: 1 of 13 ("Use at least eight weeks of history...").',
+    broken:'broken = chunks whose text does not start with a capital letter or digit, or does not end with . ! or ?. Fixed 40/8 with old versions kept: 39 of 41.',
+    wrong:'wrong cite = chunks whose text is not inside the place its citation names (same file, section, page and row). Fixed 40/8 with old versions kept: 33 of 41.',
+    spd:'Sales per day = total Sales ÷ open days with sales above 0. Store 262, July 2015: 673,633 ÷ 31 = 21,730.1 → 21,730 euros.'
+  };
+  const tip=document.createElement('div'); tip.className='tipbox'; tip.hidden=true; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+  let cur=null;
+  function closeTip(){ tip.hidden=true; if(cur) cur.setAttribute('aria-expanded','false'); cur=null; }
+  function openTip(b){
+    if(cur&&cur!==b) closeTip(); cur=b; b.setAttribute('aria-expanded','true');
+    tip.textContent=TIPS[b.dataset.k]||''; tip.hidden=false;
+    const r=b.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, vw=document.documentElement.clientWidth;
+    tip.style.left=Math.max(16,Math.min(r.left-8, vw-16-w))+'px';
+    tip.style.top=(r.bottom+8+h>window.innerHeight && r.top-8-h>0 ? r.top-8-h : r.bottom+8)+'px';
+  }
+  document.querySelectorAll('button.ti').forEach(b=>{
+    b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); cur===b ? closeTip() : openTip(b); });
+  });
+  document.addEventListener('click',e=>{ if(cur && !tip.contains(e.target)) closeTip(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeTip(); });
+  window.addEventListener('resize',closeTip);
+})();
+</script>
+</body></html>

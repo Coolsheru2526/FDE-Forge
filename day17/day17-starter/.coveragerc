@@ -1,0 +1,16 @@
+# Day 11: what the coverage report measures. Given: change only with a written reason.
+[run]
+source =
+    app
+    src
+omit =
+    # The Chainlit chat window: only screen code, checked by hand in the browser (Day 9).
+    # Its logic is in app/chat_logic.py and app/api_client.py, which are measured.
+    app/chat.py
+
+[report]
+show_missing = True
+# Lines a unit test can never run. Each one is a decision: keep this list short.
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
