@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 1 Retro - My Reflection</title>
+<meta name="claude:search" content="A one-page Sprint 1 retrospective form for training participants. Each person enters name, team and project title, self-scores six areas from 1 to 5 with a reason, notes one strength, one fix for Sprint 2 and one idea to adopt from another team, then downloads the answers as a JSON file. Charcoal header with orange and green accents .">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161616);--ink:light-dark(#231f20,#f2f2f2);--mute:light-dark(#5c5c5c,#b3b3b3);--sky:#2bb673;--card:light-dark(#f7f7f7,#222222);--line:light-dark(#e2e2e2,#383838);--acc:#f15a22;--dark:#231f20;--ok:light-dark(#137a3d,#4fd08a);--err:light-dark(#c0281b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+label{font-weight:500;font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.bad{border-color:var(--err)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--dark);color:#fff;padding:28px 0 26px;border-bottom:6px solid var(--acc)}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:8px 0 0;max-width:60ch}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:3px 10px;font-size:13px;margin-bottom:12px}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,3fr);gap:12px;margin-top:20px}
+.who input,.who select{background:#fff;color:#231f20;border-color:#fff}
+.who label{color:#d9d9d9}
+@media(max-width:640px){.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <div class="wrap">
+    <span class="tag">Tredence GenAI Nov26 · Sprint 1 Retro · 15 min</span>
+    <h1>How did I do, and what will I fix?</h1>
+    <p>Be honest, not generous. Your self-score is compared with the panel score, and the gap is the useful part.</p>
+    <div class="who">
+      <div><label for="name">Name</label><input id="name" autocomplete="name"></div>
+      <div><label for="team">Team no.</label><select id="team"></select></div>
+      <div><label for="project">Project title</label><input id="project"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:26px 0 6px}
+section h2{font-size:24px;margin-bottom:4px}
+.hint{color:var(--mute);margin:0 0 14px;font-size:15px}
+.scale{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.scale b{color:var(--ink)}
+.area{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:10px 16px;align-items:center}
+.area h3{margin:0;font-size:17px}
+.area p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.area input{grid-column:1/-1}
+.pick{display:flex;gap:6px}
+.pick button{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Poppins,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pick.bad button{border-color:var(--err)}
+@media(max-width:560px){.area{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section>
+  <h2>1. Self-score</h2>
+  <p class="hint">Pick 1–5 for each area and give one line of evidence.</p>
+  <div class="scale"><span><b>1</b> Not shown</span><span><b>2</b> Weak</span><span><b>3</b> OK</span><span><b>4</b> Good</span><span><b>5</b> Could teach others</span></div>
+  <div id="areas"></div>
+</section>
+
+<style>
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+textarea{min-height:64px;resize:vertical}
+</style>
+<section>
+  <h2>2. One thing I did well</h2>
+  <p class="hint">Something you'll keep doing in Sprint 2.</p>
+  <div class="q">
+    <div><label for="well_what">What I did</label><textarea id="well_what" placeholder="e.g. I showed the rows behind our headline number when the panel asked"></textarea></div>
+    <div><label for="well_where">Where it showed</label><select id="well_where"><option value="">Choose…</option><option>Demo</option><option>Panel Q&amp;A</option><option>Slides / pitch</option><option>Code / tests</option><option>Teamwork during the build</option></select></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. My one fix for Sprint 2</h2>
+  <p class="hint">One fix only. "Improve communication" is too vague; say what you'll actually do.</p>
+  <div class="q">
+    <div><label for="fix_what">What</label><input id="fix_what" placeholder="e.g. Explain our cost estimate"></div>
+    <div><label for="fix_how">How (a specific action)</label><input id="fix_how" placeholder="e.g. I'll build and present the cost slide myself"></div>
+    <div><label for="fix_measure">How we'll know it's fixed</label><input id="fix_measure" placeholder="e.g. I answer the panel's cost questions without help"></div>
+  </div>
+</section>
+
+<section>
+  <h2>4. One thing I'll adopt from another team</h2>
+  <p class="hint">Something another team did that you'll copy.</p>
+  <div class="q">
+    <div class="two">
+      <div><label for="adopt_team">From team</label><select id="adopt_team"></select></div>
+      <div><label for="adopt_what">What they did</label><input id="adopt_what" placeholder="e.g. Refused out-of-scope questions in the live demo"></div>
+    </div>
+    <div><label for="adopt_how">How I'll use it</label><input id="adopt_how" placeholder="e.g. Add a refusal test case to our Sprint 2 demo"></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{margin-top:28px;background:var(--card);border-top:1px solid var(--line);padding:20px 0 36px}
+.bars{display:grid;gap:6px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:10.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--sky)}
+.bar span:last-child{font-weight:600;text-align:end}
+.track{background:var(--line);border-radius:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;padding:0 20px;border-radius:8px;border:0;font:600 16px Poppins,sans-serif;cursor:pointer}
+.main{background:var(--acc);color:#fff}
+.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#msg{font-size:15px;margin:12px 0 0}
+#msg.ok{color:var(--ok)}#msg.err{color:var(--err)}
+#jsonbox{display:none;margin-top:12px;font:13px/1.4 ui-monospace,Consolas,monospace;min-height:160px}
+</style>
+<footer>
+  <div class="wrap">
+    <h2 style="font-size:22px;margin-bottom:12px">My Sprint 1 profile <span id="avg" style="color:var(--acc)"></span></h2>
+    <div class="bars" id="bars"></div>
+    <div class="acts">
+      <button class="btn main" id="dl">Download JSON</button>
+      <button class="btn sec" id="cp">Copy JSON</button>
+      <button class="btn sec" id="clr">Clear form</button>
+    </div>
+    <p id="msg"></p>
+    <textarea id="jsonbox" readonly aria-label="JSON output"></textarea>
+  </div>
+</footer>
+
+<script>
+{
+const AREAS=[
+ ["technical","Technical","Working code, tests, correct numbers"],
+ ["architecture","Architecture","Clear flow, right choices, trade-offs explained"],
+ ["embedded_disciplines","Embedded Disciplines","Security, refusals, cost estimate, locked files, Copilot rules"],
+ ["business_value","Business Value","Answered the client's question, in their words, with numbers"],
+ ["communication","Communication","Clear pitch, handled questions, spoke my part"],
+ ["mindset","Mindset","Owned gaps, said \"I'll check\", stayed calm"]];
+const TEAMS=[1,2,3,4,5,6,7];
+const KEY="retro-s1-draft";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const teamOpts=TEAMS.map(t=>`<option value="${t}">Team ${t}${t===5?" (Kaizen)":""}</option>`).join('');
+$("team").innerHTML='<option value="">Choose…</option>'+teamOpts;
+$("adopt_team").innerHTML='<option value="">Choose…</option>'+teamOpts;
+$("areas").innerHTML=AREAS.map(([k,t,d])=>`<div class="area"><div><h3>${t}</h3><p>${d}</p></div><div class="pick" id="pick_${k}" role="group" aria-label="${t} score">${[1,2,3,4,5].map(n=>`<button type="button" data-k="${k}" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div><input id="why_${k}" placeholder="One-line reason" aria-label="${t} reason"></div>`).join('');
+
+const scores={};
+const TEXT=["name","team","project","well_what","well_where","fix_what","fix_how","fix_measure","adopt_team","adopt_what","adopt_how",...AREAS.map(a=>"why_"+a[0])];
+
+function setScore(k,n){scores[k]=n;document.querySelectorAll(`#pick_${k} button`).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===n)));$("pick_"+k).classList.remove("bad");}
+function drawBars(){
+ const vals=AREAS.map(a=>scores[a[0]]).filter(Boolean);
+ $("avg").textContent=vals.length?`· avg ${(vals.reduce((x,y)=>x+y,0)/vals.length).toFixed(1)} / 5`:"";
+ $("bars").innerHTML=AREAS.map(([k,t])=>{const s=scores[k]||0;return `<div class="bar"><span>${t}</span><div class="track"><i style="width:${s*20}%"></i></div><span>${s||"–"}</span></div>`}).join('');
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({scores,f:Object.fromEntries(TEXT.map(i=>[i,$(i).value]))}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;Object.entries(d.f||{}).forEach(([i,v])=>{if($(i))$(i).value=v});Object.entries(d.scores||{}).forEach(([k,n])=>setScore(k,n))}catch(e){}}
+
+document.addEventListener("click",e=>{const b=e.target.closest(".pick button");if(!b)return;setScore(b.dataset.k,+b.dataset.n);drawBars();save();});
+document.addEventListener("input",e=>{if(e.target.id)e.target.classList.remove("bad");save();});
+document.addEventListener("change",save);
+
+function validate(){
+ let ok=true,first=null;
+ const flag=el=>{el.classList.add("bad");ok=false;first=first||el};
+ TEXT.forEach(i=>{const el=$(i);if(!el.value.trim())flag(el)});
+ AREAS.forEach(([k])=>{if(!scores[k])flag($("pick_"+k))});
+ if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
+ return ok;
+}
+function build(){
+ const v=i=>$(i).value.trim();
+ const self={};AREAS.forEach(([k])=>self[k]={score:scores[k],reason:v("why_"+k)});
+ const avg=AREAS.reduce((s,[k])=>s+scores[k],0)/AREAS.length;
+ const now=new Date();
+ return {type:"retro",program:"Tredence GenAI Nov26",sprint:1,schema:"retro-v1",submitted_at:now.toISOString(),
+  participant:{name:v("name"),team:+v("team"),project_title:v("project")},
+  self_scores:self,self_score_avg:+avg.toFixed(2),
+  did_well:{what:v("well_what"),where:v("well_where")},
+  fix_sprint2:{what:v("fix_what"),how:v("fix_how"),how_we_know:v("fix_measure")},
+  adopt_from_other_team:{team:+v("adopt_team"),what:v("adopt_what"),how:v("adopt_how")}};
+}
+function fname(d){const n=new Date(),p=x=>String(x).padStart(2,"0");const day=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`;return `retro_sprint1_team${d.participant.team}_${d.participant.name.replace(/[^A-Za-z0-9]+/g,"_")}_${day}.json`;}
+function msg(t,c){$("msg").textContent=t;$("msg").className=c||"";}
+
+$("dl").addEventListener("click",()=>{
+ if(!validate())return msg("Please fill every field marked in red.","err");
+ const d=build(),txt=JSON.stringify(d,null,2);
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=fname(d);document.body.appendChild(a);a.click();a.remove();
+  msg(`Downloaded ${fname(d)}. If nothing downloaded, use Copy JSON.`,"ok");}catch(e){msg("Download blocked here. Use Copy JSON.","err")}
+ $("jsonbox").value=txt;$("jsonbox").style.display="block";
+});
+$("cp").addEventListener("click",async()=>{
+ if(!validate())return msg("Please fill every field marked in red.","err");
+ const txt=JSON.stringify(build(),null,2);$("jsonbox").value=txt;$("jsonbox").style.display="block";
+ try{await navigator.clipboard.writeText(txt);msg("JSON copied.","ok")}catch(e){$("jsonbox").select();msg("Select the text below and copy it (Ctrl+C).","err")}
+});
+let armed=false;
+$("clr").addEventListener("click",()=>{
+ if(!armed){armed=true;$("clr").textContent="Click again to clear";setTimeout(()=>{armed=false;$("clr").textContent="Clear form"},3000);return}
+ TEXT.forEach(i=>$(i).value="");AREAS.forEach(([k])=>{delete scores[k];document.querySelectorAll(`#pick_${k} button`).forEach(b=>b.setAttribute("aria-pressed","false"))});
+ try{localStorage.removeItem(KEY)}catch(e){}
+ drawBars();msg("");$("jsonbox").style.display="none";armed=false;$("clr").textContent="Clear form";
+});
+
+load();drawBars();
+const h=window.claude?.hot;
+if(h){h.snapshot(()=>({scores,f:Object.fromEntries(TEXT.map(i=>[i,$(i).value]))}));h.ready(d=>{if(!d)return;Object.entries(d.f||{}).forEach(([i,v])=>{if($(i))$(i).value=v});Object.entries(d.scores||{}).forEach(([k,n])=>setScore(k,n));drawBars()});}
+}
+</script>
+</body>
+</html>
