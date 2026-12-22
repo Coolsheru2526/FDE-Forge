@@ -293,6 +293,7 @@ python -m pytest -q tests/test_day18_store.py tests/test_day18_pipeline.py tests
           <tr><td><code>data/incoming/</code></td><td>Given. Two files the client's operations team sent this morning</td><td>Capstone</td></tr>
           <tr><td><code>eval/capstone_questions.json</code></td><td>Given. The client's 6 questions for the upgraded assistant</td><td>Capstone</td></tr>
           <tr><td><code>scripts/build_store.py</code>, <code>scripts/ask_day18.py</code>, <code>scripts/baseline.py</code>, <code>scripts/capstone_check.py</code></td><td>Given. The programs you run</td><td>All</td></tr>
+          <tr><td><code>day18_quiz.html</code>, <code>lab_day18.py</code></td><td>Given. Your quiz and your lab result for the Readiness Arena</td><td>Checkpoint</td></tr>
           <tr><td><code>tests/test_day18_*.py</code></td><td>The client's acceptance tests. Do not change them.</td><td>Challenges A–C</td></tr>
         </table></div>
       </div>
@@ -640,12 +641,28 @@ Capstone check: 6 of 6 passed</div>
     <div class="body">
       <ol>
         <li>Run the full suite: <code>python -m pytest -q</code>. Expected: <code>348 passed</code>.</li>
-        <li>Copy the "Baseline:" line from <code>results/baseline.md</code> into the first line of <code>results/baseline_review.md</code>. It must be the run from Challenge C, on the store built from Day 17 chunks.</li>
+        <li>Copy the "Baseline:" line that <code>python -m scripts.baseline</code> printed into the first line of <code>results/baseline_review.md</code>. It must be the run from Challenge C, on the store built from Day 17 chunks.</li>
         <li>Commit <code>rag/</code>, <code>prompts/rag_answer.md</code>, <code>app/</code>, <code>results/baseline.md</code> and <code>results/baseline_review.md</code>. Do not commit <code>.env</code> or the store folder.</li>
         <li>Open the flow map below. Day 19 starts from your baseline.</li>
       </ol>
 <pre class="code">git add rag prompts app results
 git commit -m "Day 18: naive RAG pipeline and baseline"</pre>
+      <div class="card" style="border-color:var(--ok)"><div class="k">Submit your work</div>
+        <p>Your day is scored on the Readiness Arena: quiz 30%, Python lab 70%. Your best push counts. A push after 11:59 PM gets 80%.</p>
+        <ol>
+          <li>Open <code>day18_quiz.html</code> from your day18 folder in a browser. Answer the 12 questions and the 3 written answers, then click Download. It saves a file like <code>harshit_d18_html.json</code>.</li>
+          <li>Open <code>lab_day18.py</code> in your day18 folder. Type your name on the <code>NAME</code> line, and fill in the 3 lines under "About you". Then run:
+<pre class="code">python lab_day18.py</pre>
+            It checks three levels: basic = Challenges A and B (the client's tests), challenge = Challenge C (the client's tests, <code>results/baseline.md</code> and your <code>results/baseline_review.md</code>) plus the capstone check, stretch = your <code>stretch/RESULTS.md</code> from the stretch page, with one section each for S1, S2 and S3.</li>
+          <li>Open a terminal in <code>genai\dashboard</code> and run, before 11:59 PM:
+<pre class="code">python devpro.py push 18</pre>
+            Always type the 18. Without it, push sends the highest day it finds.</li>
+        </ol>
+<div class="out">basic     28/28 tests passed  (Challenges A and B: ...)
+stretch   3/3 checks passed  (Stretch S1, S2, S3: ...)
+challenge 26/26 passed  (Challenge C (baseline tests + write-up) + capstone /v2/ask (6 client questions))</div>
+        <p class="fb">The capstone check runs on your saved store. Run the lab after the store holds the operations team's new SOP.</p>
+      </div>
     </div>
   </details>
 
