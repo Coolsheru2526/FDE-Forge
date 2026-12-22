@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE Forge — Daily Lab</title>
+<script>
+/* ==================== TRAINER: EDIT ONLY THIS BLOCK ==================== */
+const LAB = {
+  "day": 18,
+  "title": "Day 18 - Naive RAG: store, checked cited answers, baseline",
+  "intro": "12 questions on today, then 3 written answers from your own work. Type your name exactly as in the participant list. Click Download at the end.",
+  "questions": [
+    {
+      "q": "A vector store keeps one vector row next to each chunk. What happens if you remove a chunk but not its vector row?",
+      "options": [
+        "The program crashes at once",
+        "Search gets faster",
+        "Every later row points to the wrong chunk, so answers cite the wrong place, with no error",
+        "Nothing: the store fixes itself"
+      ],
+      "answer": 2,
+      "hint": "Row i must belong to chunk i. What does row i point to after one chunk is gone?",
+      "why": "Nothing crashes. The citations just become wrong, which is worse."
+    },
+    {
+      "q": "Why build the store once and save it to disk?",
+      "options": [
+        "Embed every chunk once, then search many times without embedding again",
+        "The client asked for a file",
+        "Saved vectors are more accurate",
+        "So the model can read it"
+      ],
+      "answer": 0,
+      "hint": "What would every question cost if the store were rebuilt each time?",
+      "why": "Embedding is the slow part. Do it once, search many times."
+    },
+    {
+      "q": "All vectors have length 1. The question is [1, 0, 0, 0] and a chunk is [0.6, 0, 0.8, 0]. What is the score?",
+      "options": [
+        "0.8",
+        "1.4",
+        "0.48",
+        "0.6"
+      ],
+      "answer": 3,
+      "hint": "Multiply number by number and add.",
+      "why": "1 × 0.6 + 0 + 0 + 0 = 0.6."
+    },
+    {
+      "q": "The store holds SOP version 4.2. Operations sends version 4.3. What should the store do?",
+      "options": [
+        "Add the 4.3 chunks next to the 4.2 ones",
+        "Remove the 4.2 chunks and add the 4.3 chunks, without rebuilding everything",
+        "Rebuild the whole store from scratch",
+        "Keep 4.2 because it was there first"
+      ],
+      "answer": 1,
+      "hint": "Which rule may a manager be quoted?",
+      "why": "Only the version in force may be quoted. Replace one document, not the whole store."
+    },
+    {
+      "q": "Someone sends sop_competition_reporting_v5.9.txt. The store holds v6.1. What is right?",
+      "options": [
+        "Refuse it and leave the store unchanged",
+        "Replace v6.1 with v5.9",
+        "Add it next to v6.1",
+        "Delete both"
+      ],
+      "answer": 0,
+      "hint": "Which version is newer?",
+      "why": "An older file must never push out a newer one."
+    },
+    {
+      "q": "A manager asks: 'What were store 262 sales last month?' What should the pipeline do?",
+      "options": [
+        "Pick the latest month in the table",
+        "Answer from the documents",
+        "Send it to the model and let it guess",
+        "Ask which store and month, without calling the model"
+      ],
+      "answer": 3,
+      "hint": "Can the code tell which month 'last month' means?",
+      "why": "Unclear question: ask back. A model would guess a month or make up a number."
+    },
+    {
+      "q": "The sales table has no rows for store 7 in July 2015. The answer should say...",
+      "options": [
+        "Sales were 0 euros",
+        "There is no data for store 7 in that month",
+        "Store 7 is closed",
+        "The average of all stores"
+      ],
+      "answer": 1,
+      "hint": "Is 'no rows' the same as zero sales?",
+      "why": "No data is not zero."
+    },
+    {
+      "q": "The cited line says 'Sales per day 21730 euros'. The answer says 'about 21,700 euros'. What does the check report?",
+      "options": [
+        "Nothing: it is close enough",
+        "No citation",
+        "Unsupported number: 21,700 is in no cited line",
+        "Unknown source"
+      ],
+      "answer": 2,
+      "hint": "Is 21,700 written in the cited line?",
+      "why": "The check only accepts numbers it can trace to a cited line."
+    },
+    {
+      "q": "Your check says OK for an answer. What does that prove?",
+      "options": [
+        "Every number and citation in it traces to the evidence, but not that it answers the question right",
+        "The answer is correct",
+        "The client will accept it",
+        "The model followed every rule"
+      ],
+      "answer": 0,
+      "hint": "What does the check look at, and what does it ignore?",
+      "why": "A traced answer to the wrong question still passes. A sentence with no number and no citation also passes."
+    },
+    {
+      "q": "A golden question fails: search missed the right chunk, and the answer was wrong too. Which stage gets the blame?",
+      "options": [
+        "Answer",
+        "Citation",
+        "Route",
+        "Search"
+      ],
+      "answer": 3,
+      "hint": "Blame the first gate that fails, in pipeline order.",
+      "why": "The answer never had a chance: the right chunk never reached the model."
+    },
+    {
+      "q": "After loading SOP v4.3, the baseline drops from 0.78 to 0.58, but the answers look right. The most likely cause is...",
+      "options": [
+        "The model got worse",
+        "The golden set still expects v4.2, so it is stale",
+        "The store is broken",
+        "k is too small"
+      ],
+      "answer": 1,
+      "hint": "What does the golden set say the right file is?",
+      "why": "When the documents change, the golden set must change too, or the score lies."
+    },
+    {
+      "q": "You raise k from 3 to 5. Which trade-off is real?",
+      "options": [
+        "Nothing gets worse",
+        "Answers get shorter",
+        "More right chunks are found, but every prompt is longer and the model has more wrong lines to quote",
+        "Search stops working"
+      ],
+      "answer": 2,
+      "hint": "What else comes in with the extra chunks?",
+      "why": "k 5 scored 0.82 on the golden set but broke a capstone question. Measure both sides."
+    }
+  ],
+  "boxes": [
+    {
+      "prompt": "Challenge A: you searched 'Can a store cancel a promo day?' with only SOPs and emails. Which chunk came first, why, and should the assistant use it?",
+      "min_words": 30
+    },
+    {
+      "prompt": "Challenge C: give your baseline score and how many failures each stage had. Which stage would you fix first, and what would that fix cost? Use your own numbers.",
+      "min_words": 40
+    },
+    {
+      "prompt": "Capstone: name one design choice you made for /v2/ask (k, filtering, what to do when the check finds a problem). What did it fix, and what got worse?",
+      "min_words": 30
+    }
+  ]
+};
+/* ======================================================================= */
+</script>
+<style>
+  :root { --bg:#18212b; --surface:#202b37; --line:#354352; --muted:#93a3b3; --text:#e9eef3; --temper:#79b8ff;
+          --good:#7fd8a0; --bad:#ff8f80; --gold:#f3c969; --heat:#f5b83d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI", system-ui, sans-serif; line-height:1.5; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 22px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0; flex:1; min-width:220px; }
+  .pill { border:1px solid var(--line); border-radius:99px; padding:3px 12px; font-weight:700; white-space:nowrap; }
+  .xpbar { width:180px; height:8px; background:#2e3a48; border-radius:4px; overflow:hidden; }
+  .xpbar span { display:block; height:100%; width:0; background:linear-gradient(90deg,#ea7a12,var(--heat),#fff1b8); transition:width .4s; }
+  main { max-width:820px; margin:0 auto; padding:22px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .q { font-weight:650; margin-bottom:10px; }
+  .opt { display:block; width:100%; text-align:left; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:6px 0; cursor:pointer; font:inherit; }
+  .opt:hover:not(:disabled) { border-color:var(--temper); }
+  .opt.right { background:rgba(127,216,160,.15); border-color:var(--good); }
+  .opt.wrong { background:rgba(255,143,128,.15); border-color:var(--bad); }
+  .why { color:var(--muted); font-size:.9rem; margin-top:6px; }
+  .hint { background:none; border:0; color:var(--temper); cursor:pointer; padding:0; font:inherit; font-size:.85rem; }
+  textarea, input { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; }
+  textarea { min-height:90px; }
+  .wc { color:var(--muted); font-size:.82rem; margin-top:4px; }
+  .wc.ok { color:var(--good); }
+  .btn { background:var(--text); color:var(--bg); border:0; border-radius:8px; padding:12px 20px; font-weight:800; cursor:pointer; font:inherit; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .toast { position:fixed; right:20px; bottom:20px; background:var(--heat); color:#18212b; font-weight:800; padding:10px 16px; border-radius:8px; }
+  :focus-visible { outline:2px solid var(--temper); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <span class="pill" id="lvl">Rookie</span>
+  <div><div class="xpbar"><span id="xpfill"></span></div><small id="xp" style="color:var(--muted)">0 XP</small></div>
+  <span class="pill" id="streak">🔥 0</span>
+</header>
+<main>
+  <div class="card"><p id="intro" style="margin-top:0"></p>
+    <label for="name"><strong>Your name</strong> (as in the participant list)</label>
+    <input id="name" placeholder="e.g. Harshit Raj" autocomplete="name"></div>
+  <h2>Quiz</h2><div id="quiz"></div>
+  <h2>Your answers</h2><div id="boxes"></div>
+  <div class="card" style="text-align:center">
+    <p id="status" style="margin-top:0;color:var(--muted)"></p>
+    <button class="btn" id="dl">Download my result</button>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:0">Saves a file like <code>harshit_d09_html.json</code>. At day end run <code>python devpro.py push</code>.</p>
+  </div>
+</main>
+<script>
+const KEY = "forge-lab-d" + LAB.day;
+const st = JSON.parse(localStorage.getItem(KEY) || "null") || { picks: {}, texts: {}, hints: 0, start: Date.now(), name: "" };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const words = (t) => (t.trim().match(/\S+/g) || []).length;
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 1600); }
+
+function score() {
+  const correct = LAB.questions.filter((q, i) => st.picks[i] === q.answer).length;
+  const boxesOk = LAB.boxes.filter((b, i) => words(st.texts[i] || "") >= b.min_words).length;
+  let streak = 0, best = 0;
+  LAB.questions.forEach((q, i) => { if (st.picks[i] === q.answer) { streak++; best = Math.max(best, streak); } else if (st.picks[i] !== undefined) streak = 0; });
+  const xp = Math.max(0, correct * 10 + boxesOk * 8 + best * 2 - st.hints * 2);
+  return { correct, boxesOk, best, xp };
+}
+function refresh() {
+  const s = score(), max = LAB.questions.length * 12 + LAB.boxes.length * 8;
+  $("xp").textContent = `${s.xp} XP`;
+  $("xpfill").style.width = Math.min(100, (100 * s.xp) / max) + "%";
+  $("streak").textContent = `🔥 ${s.best}`;
+  $("lvl").textContent = s.xp >= max * 0.85 ? "💎 Pro" : s.xp >= max * 0.6 ? "🥇 Builder" : s.xp >= max * 0.3 ? "🥈 Apprentice" : "Rookie";
+  const answered = Object.keys(st.picks).length;
+  $("status").textContent = `Quiz ${answered}/${LAB.questions.length} answered · ${s.boxesOk}/${LAB.boxes.length} answers long enough`;
+  $("dl").disabled = !st.name.trim() || answered < LAB.questions.length;
+}
+function renderQuiz() {
+  $("quiz").innerHTML = LAB.questions.map((q, i) => {
+    const picked = st.picks[i];
+    const opts = q.options.map((o, j) => {
+      const cls = picked === undefined ? "" : j === q.answer ? "right" : j === picked ? "wrong" : "";
+      return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${picked !== undefined ? "disabled" : ""}>${esc(o)}</button>`;
+    }).join("");
+    const hint = picked === undefined && q.hint ? `<button class="hint" data-h="${i}">Need a hint? (−2 XP)</button>` : "";
+    return `<div class="card"><div class="q">${i + 1}. ${esc(q.q)}</div>${opts}${hint}<div class="why" id="why${i}">${picked !== undefined ? esc(q.why || "") : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".opt").forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.q, j = +b.dataset.o;
+    st.picks[i] = j; save(); renderQuiz(); refresh();
+    toast(j === LAB.questions[i].answer ? "+10 XP — correct!" : "Not quite — read why below");
+  }));
+  document.querySelectorAll(".hint").forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.h; st.hints++; save(); b.outerHTML = `<div class="why">💡 ${esc(LAB.questions[i].hint)}</div>`; refresh();
+  }));
+}
+function renderBoxes() {
+  $("boxes").innerHTML = LAB.boxes.map((b, i) => `<div class="card"><label for="t${i}" class="q">${esc(b.prompt)}</label>
+    <textarea id="t${i}" data-i="${i}">${esc(st.texts[i] || "")}</textarea><div class="wc" id="wc${i}"></div></div>`).join("");
+  document.querySelectorAll("textarea").forEach((t) => {
+    const upd = () => { const i = +t.dataset.i, w = words(t.value); st.texts[i] = t.value; save();
+      const el = $("wc" + i); el.textContent = `${w} words (min ${LAB.boxes[i].min_words})`; el.className = "wc" + (w >= LAB.boxes[i].min_words ? " ok" : ""); refresh(); };
+    t.oninput = upd; upd();
+  });
+}
+$("title").textContent = `Day ${LAB.day} · ${LAB.title}`;
+$("intro").textContent = LAB.intro;
+$("name").value = st.name;
+$("name").oninput = (e) => { st.name = e.target.value; save(); refresh(); };
+$("dl").onclick = () => {
+  const s = score();
+  const data = {
+    name: st.name.trim(), day: LAB.day, type: "html", lab: LAB.title,
+    quiz: { score: s.correct, total: LAB.questions.length, attempts: 1, time_sec: Math.round((Date.now() - st.start) / 1000) },
+    answers: LAB.boxes.map((b, i) => ({ q: b.prompt, text: st.texts[i] || "" })),
+    picks: LAB.questions.map((q, i) => ({ q: q.q, picked: st.picks[i] ?? null, correct: st.picks[i] === q.answer })),
+    hints_used: st.hints, xp: s.xp, saved_at: new Date().toISOString(),
+  };
+  const first = st.name.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "me";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = `${first}_d${String(LAB.day).padStart(2, "0")}_html.json`;
+  a.click();
+  toast("Saved! Now run: python devpro.py push");
+};
+renderQuiz(); renderBoxes(); refresh();
+</script>
+</body>
+</html>
