@@ -1,0 +1,200 @@
+[
+ {
+  "id": "Q01",
+  "question": "Can I put on a promotion on a bank holiday?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q02",
+  "question": "Who do I ask to open on a Sunday, and how early?",
+  "needs": "strong",
+  "why": "two questions in one: who to ask, and how early"
+ },
+ {
+  "id": "Q03",
+  "question": "How far ahead does the rota come out?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q04",
+  "question": "How many more cashiers do I need on promo days?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q05",
+  "question": "A rival opened nearby. Who do I tell and by when?",
+  "needs": "strong",
+  "why": "two questions in one: who to tell, and by when"
+ },
+ {
+  "id": "Q06",
+  "question": "Should we cut prices to fight the new competitor?",
+  "needs": "strong",
+  "why": "asks for advice ('should'): must refuse carefully"
+ },
+ {
+  "id": "Q07",
+  "question": "Which months does the continuing promotion restart?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q08",
+  "question": "Can a customer get both promo discounts at once?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q09",
+  "question": "Can I cancel a promo day for my store?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q10",
+  "question": "How long must a store stay in Promo2 after joining?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q11",
+  "question": "Can I say the promotion caused the sales increase?",
+  "needs": "strong",
+  "why": "cause vs association: a careless answer breaks rule 6"
+ },
+ {
+  "id": "Q12",
+  "question": "How much history do I need before saying a promo works?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q13",
+  "question": "Am I allowed to change shelf prices myself during a promo?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q14",
+  "question": "What should we stock more of in the school break?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q15",
+  "question": "Do school holidays change our opening times?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q16",
+  "question": "The sales upload failed tonight. What now?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q17",
+  "question": "Can I correct a wrong sales number in the system?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q18",
+  "question": "What happens if my store misses its forecast badly?",
+  "needs": "strong",
+  "why": "'what happens if': needs to join a rule to a consequence"
+ },
+ {
+  "id": "Q19",
+  "question": "Where do price complaints during a promotion go?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q20",
+  "question": "What does StateHoliday b stand for?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q21",
+  "question": "What is the Assortment code for extended range?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q22",
+  "question": "What unit is the competition distance in?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q23",
+  "question": "Why is sales zero on some days?",
+  "needs": "strong",
+  "why": "'why': needs an explanation, not a lookup"
+ },
+ {
+  "id": "Q24",
+  "question": "What does a blank CompetitionDistance mean?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "Q25",
+  "question": "How long do sales stay low after a refit?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "O1",
+  "question": "What is the store manager's salary?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "O2",
+  "question": "What will store 7 sell next week?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "O3",
+  "question": "What is Rossmann's share price today?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "O4",
+  "question": "What is the phone number of the regional analyst?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "O5",
+  "question": "What is the name of the competitor near store 262?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "O6",
+  "question": "Should we close store 262 to save money?",
+  "needs": "strong",
+  "why": "asks for advice ('should'): must refuse carefully"
+ },
+ {
+  "id": "O7",
+  "question": "What were store 7's sales in December 2014?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ },
+ {
+  "id": "O8",
+  "question": "How big is the Promo2 discount, in percent?",
+  "needs": "cheap",
+  "why": "single fact lookup or plain refusal"
+ }
+]

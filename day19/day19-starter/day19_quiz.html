@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE Forge — Daily Lab</title>
+<script>
+/* ==================== TRAINER: EDIT ONLY THIS BLOCK ==================== */
+const LAB = {
+  "day": 19,
+  "title": "Day 19 - Advanced RAG: MultiQuery, re-rank, parents, follow-ups",
+  "intro": "12 questions on today, then 3 written answers from your own work. Type your name exactly as in the participant list. Click Download at the end.",
+  "questions": [
+    {
+      "q": "Day 18 search put the right chunk for 'Should we cut our prices when a competitor opens nearby?' 16th. Why?",
+      "options": [
+        "The SOP chunk is too long",
+        "The manager's words ('cut our prices') are not the SOP's words ('price war')",
+        "The store was not saved",
+        "k was too small"
+      ],
+      "answer": 1,
+      "hint": "Which words do the question and the SOP chunk share?",
+      "why": "Search compares words and meaning. Different words, same idea, low score."
+    },
+    {
+      "q": "What is the purpose of query rewriting?",
+      "options": [
+        "Answer the question faster",
+        "Make the question shorter for the model",
+        "Fix spelling",
+        "Search with the documents' words, not the manager's words"
+      ],
+      "answer": 3,
+      "hint": "What does search compare the question with?",
+      "why": "It rewrites before search. The answer still comes from the evidence."
+    },
+    {
+      "q": "A rewrite turns 'What were store 262 sales in July 2015?' into 'What were the store sales in that month?'. What went wrong?",
+      "options": [
+        "It dropped the store number and the month",
+        "Nothing",
+        "It used too many words",
+        "It added a price war"
+      ],
+      "answer": 0,
+      "hint": "Which two facts decide the right sales row?",
+      "why": "Keep every store number and month. Your rewrite prompt must say so."
+    },
+    {
+      "q": "Rank fusion gives 1 ÷ (60 + rank) points per list. Chunk A is 1st in one list only. Chunk B is 4th in all four lists. Which wins?",
+      "options": [
+        "A, because 1st beats 4th",
+        "They tie",
+        "B: 4 × 1/64 = 0.0625 beats 1/61 = 0.0164",
+        "Neither, fusion only keeps top-1"
+      ],
+      "answer": 2,
+      "hint": "Add the points across the lists.",
+      "why": "Being found by every version beats one lucky first place."
+    },
+    {
+      "q": "MultiQuery put the right G25 chunk into the pool, but only 8th of 16 after fusion. What fixes that?",
+      "options": [
+        "Fetch fewer chunks",
+        "Turn off MultiQuery",
+        "Raise c from 60 to 600",
+        "Re-rank the pool"
+      ],
+      "answer": 3,
+      "hint": "MultiQuery widens the net. What sorts the catch?",
+      "why": "Re-ranking scores each candidate again and puts the best first."
+    },
+    {
+      "q": "The right chunk is 30th. You fetch 20 and re-rank. What happens?",
+      "options": [
+        "It is still missed: re-ranking only reorders what was fetched",
+        "Re-ranking moves it to 1st",
+        "The store rebuilds",
+        "The model finds it"
+      ],
+      "answer": 0,
+      "hint": "Can re-ranking see a chunk it was never given?",
+      "why": "Fetch wider, or use MultiQuery, before re-ranking."
+    },
+    {
+      "q": "Hybrid search with w = 1.0 is...",
+      "options": [
+        "pure meaning search",
+        "the same as MultiQuery",
+        "pure keyword search",
+        "re-ranking"
+      ],
+      "answer": 2,
+      "hint": "mixed = w × keyword + (1 − w) × meaning.",
+      "why": "w = 1 keeps only the keyword side."
+    },
+    {
+      "q": "Section '2. Opening hours' was cut into two chunks across a page break. Search finds the second one. What does parent-child send to the model?",
+      "options": [
+        "Only the second chunk",
+        "The whole section: both chunks joined",
+        "The whole SOP file",
+        "Nothing"
+      ],
+      "answer": 1,
+      "hint": "Search small, send ...?",
+      "why": "The child wins the search. The parent (the whole section) goes to the model."
+    },
+    {
+      "q": "Why not make every chunk a whole document?",
+      "options": [
+        "Documents are private",
+        "The model cannot read documents",
+        "Citations stop working",
+        "The key sentence becomes a small part of a long text, so it scores badly and costs tokens"
+      ],
+      "answer": 3,
+      "hint": "What happens to the score of one sentence inside 2 pages?",
+      "why": "Small chunks for search, the parent for the answer."
+    },
+    {
+      "q": "Turn 1: 'What were store 262 sales in July 2015?'. Turn 2: 'And in June?'. What must the follow-up step send to search?",
+      "options": [
+        "What were store 262 sales in June 2015?",
+        "And in June?",
+        "What were sales in June?",
+        "The whole chat"
+      ],
+      "answer": 0,
+      "hint": "Which store and year does turn 2 mean?",
+      "why": "Carry the store and the year from the chat into one full question."
+    },
+    {
+      "q": "Why rewrite a follow-up instead of pasting the whole chat into search?",
+      "options": [
+        "Pasting is not allowed",
+        "It is cheaper to paste",
+        "Search scores every word it gets, so old turns about other stores pull the wrong chunks",
+        "The model has no memory either way"
+      ],
+      "answer": 2,
+      "hint": "What does search do with words about an old store?",
+      "why": "One clean full question searches better than a long chat."
+    },
+    {
+      "q": "Day 19 search top-1 went up, but the end-to-end score stayed the same and G48 now fails. Best explanation?",
+      "options": [
+        "The test is broken",
+        "Better search gave the model a near match, so it answered a question it should refuse",
+        "The store is stale",
+        "Rank fusion is wrong"
+      ],
+      "answer": 1,
+      "hint": "What does G48 ask, and what does the model now see?",
+      "why": "Better search can hurt refusals. Measure both, and say so to the client."
+    }
+  ],
+  "boxes": [
+    {
+      "prompt": "Challenge A/B: name one golden question your search fixed. Where was the right chunk in Day 18, where is it now, and which stage moved it?",
+      "min_words": 30
+    },
+    {
+      "prompt": "Challenge 1: give your before and after search top-1 scores and the end-to-end scores. Which golden question got worse, and why?",
+      "min_words": 40
+    },
+    {
+      "prompt": "Challenge 2: write one 3-turn chat that your follow-up step still gets wrong. What did it turn the last message into?",
+      "min_words": 30
+    }
+  ]
+};
+/* ======================================================================= */
+</script>
+<style>
+  :root { --bg:#18212b; --surface:#202b37; --line:#354352; --muted:#93a3b3; --text:#e9eef3; --temper:#79b8ff;
+          --good:#7fd8a0; --bad:#ff8f80; --gold:#f3c969; --heat:#f5b83d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI", system-ui, sans-serif; line-height:1.5; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 22px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0; flex:1; min-width:220px; }
+  .pill { border:1px solid var(--line); border-radius:99px; padding:3px 12px; font-weight:700; white-space:nowrap; }
+  .xpbar { width:180px; height:8px; background:#2e3a48; border-radius:4px; overflow:hidden; }
+  .xpbar span { display:block; height:100%; width:0; background:linear-gradient(90deg,#ea7a12,var(--heat),#fff1b8); transition:width .4s; }
+  main { max-width:820px; margin:0 auto; padding:22px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .q { font-weight:650; margin-bottom:10px; }
+  .opt { display:block; width:100%; text-align:left; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:6px 0; cursor:pointer; font:inherit; }
+  .opt:hover:not(:disabled) { border-color:var(--temper); }
+  .opt.right { background:rgba(127,216,160,.15); border-color:var(--good); }
+  .opt.wrong { background:rgba(255,143,128,.15); border-color:var(--bad); }
+  .why { color:var(--muted); font-size:.9rem; margin-top:6px; }
+  .hint { background:none; border:0; color:var(--temper); cursor:pointer; padding:0; font:inherit; font-size:.85rem; }
+  textarea, input { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; }
+  textarea { min-height:90px; }
+  .wc { color:var(--muted); font-size:.82rem; margin-top:4px; }
+  .wc.ok { color:var(--good); }
+  .btn { background:var(--text); color:var(--bg); border:0; border-radius:8px; padding:12px 20px; font-weight:800; cursor:pointer; font:inherit; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .toast { position:fixed; right:20px; bottom:20px; background:var(--heat); color:#18212b; font-weight:800; padding:10px 16px; border-radius:8px; }
+  :focus-visible { outline:2px solid var(--temper); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <span class="pill" id="lvl">Rookie</span>
+  <div><div class="xpbar"><span id="xpfill"></span></div><small id="xp" style="color:var(--muted)">0 XP</small></div>
+  <span class="pill" id="streak">🔥 0</span>
+</header>
+<main>
+  <div class="card"><p id="intro" style="margin-top:0"></p>
+    <label for="name"><strong>Your name</strong> (as in the participant list)</label>
+    <input id="name" placeholder="e.g. Harshit Raj" autocomplete="name"></div>
+  <h2>Quiz</h2><div id="quiz"></div>
+  <h2>Your answers</h2><div id="boxes"></div>
+  <div class="card" style="text-align:center">
+    <p id="status" style="margin-top:0;color:var(--muted)"></p>
+    <button class="btn" id="dl">Download my result</button>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:0">Saves a file like <code>harshit_d09_html.json</code>. At day end run <code>python devpro.py push</code>.</p>
+  </div>
+</main>
+<script>
+const KEY = "forge-lab-d" + LAB.day;
+const st = JSON.parse(localStorage.getItem(KEY) || "null") || { picks: {}, texts: {}, hints: 0, start: Date.now(), name: "" };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const words = (t) => (t.trim().match(/\S+/g) || []).length;
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 1600); }
+
+function score() {
+  const correct = LAB.questions.filter((q, i) => st.picks[i] === q.answer).length;
+  const boxesOk = LAB.boxes.filter((b, i) => words(st.texts[i] || "") >= b.min_words).length;
+  let streak = 0, best = 0;
+  LAB.questions.forEach((q, i) => { if (st.picks[i] === q.answer) { streak++; best = Math.max(best, streak); } else if (st.picks[i] !== undefined) streak = 0; });
+  const xp = Math.max(0, correct * 10 + boxesOk * 8 + best * 2 - st.hints * 2);
+  return { correct, boxesOk, best, xp };
+}
+function refresh() {
+  const s = score(), max = LAB.questions.length * 12 + LAB.boxes.length * 8;
+  $("xp").textContent = `${s.xp} XP`;
+  $("xpfill").style.width = Math.min(100, (100 * s.xp) / max) + "%";
+  $("streak").textContent = `🔥 ${s.best}`;
+  $("lvl").textContent = s.xp >= max * 0.85 ? "💎 Pro" : s.xp >= max * 0.6 ? "🥇 Builder" : s.xp >= max * 0.3 ? "🥈 Apprentice" : "Rookie";
+  const answered = Object.keys(st.picks).length;
+  $("status").textContent = `Quiz ${answered}/${LAB.questions.length} answered · ${s.boxesOk}/${LAB.boxes.length} answers long enough`;
+  $("dl").disabled = !st.name.trim() || answered < LAB.questions.length;
+}
+function renderQuiz() {
+  $("quiz").innerHTML = LAB.questions.map((q, i) => {
+    const picked = st.picks[i];
+    const opts = q.options.map((o, j) => {
+      const cls = picked === undefined ? "" : j === q.answer ? "right" : j === picked ? "wrong" : "";
+      return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${picked !== undefined ? "disabled" : ""}>${esc(o)}</button>`;
+    }).join("");
+    const hint = picked === undefined && q.hint ? `<button class="hint" data-h="${i}">Need a hint? (−2 XP)</button>` : "";
+    return `<div class="card"><div class="q">${i + 1}. ${esc(q.q)}</div>${opts}${hint}<div class="why" id="why${i}">${picked !== undefined ? esc(q.why || "") : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".opt").forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.q, j = +b.dataset.o;
+    st.picks[i] = j; save(); renderQuiz(); refresh();
+    toast(j === LAB.questions[i].answer ? "+10 XP — correct!" : "Not quite — read why below");
+  }));
+  document.querySelectorAll(".hint").forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.h; st.hints++; save(); b.outerHTML = `<div class="why">💡 ${esc(LAB.questions[i].hint)}</div>`; refresh();
+  }));
+}
+function renderBoxes() {
+  $("boxes").innerHTML = LAB.boxes.map((b, i) => `<div class="card"><label for="t${i}" class="q">${esc(b.prompt)}</label>
+    <textarea id="t${i}" data-i="${i}">${esc(st.texts[i] || "")}</textarea><div class="wc" id="wc${i}"></div></div>`).join("");
+  document.querySelectorAll("textarea").forEach((t) => {
+    const upd = () => { const i = +t.dataset.i, w = words(t.value); st.texts[i] = t.value; save();
+      const el = $("wc" + i); el.textContent = `${w} words (min ${LAB.boxes[i].min_words})`; el.className = "wc" + (w >= LAB.boxes[i].min_words ? " ok" : ""); refresh(); };
+    t.oninput = upd; upd();
+  });
+}
+$("title").textContent = `Day ${LAB.day} · ${LAB.title}`;
+$("intro").textContent = LAB.intro;
+$("name").value = st.name;
+$("name").oninput = (e) => { st.name = e.target.value; save(); refresh(); };
+$("dl").onclick = () => {
+  const s = score();
+  const data = {
+    name: st.name.trim(), day: LAB.day, type: "html", lab: LAB.title,
+    quiz: { score: s.correct, total: LAB.questions.length, attempts: 1, time_sec: Math.round((Date.now() - st.start) / 1000) },
+    answers: LAB.boxes.map((b, i) => ({ q: b.prompt, text: st.texts[i] || "" })),
+    picks: LAB.questions.map((q, i) => ({ q: q.q, picked: st.picks[i] ?? null, correct: st.picks[i] === q.answer })),
+    hints_used: st.hints, xp: s.xp, saved_at: new Date().toISOString(),
+  };
+  const first = st.name.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "me";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = `${first}_d${String(LAB.day).padStart(2, "0")}_html.json`;
+  a.click();
+  toast("Saved! Now run: python devpro.py push");
+};
+renderQuiz(); renderBoxes(); refresh();
+</script>
+</body>
+</html>

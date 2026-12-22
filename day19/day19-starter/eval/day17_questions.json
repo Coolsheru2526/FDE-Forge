@@ -1,0 +1,25 @@
+{
+  "note": "Day 17. Document questions and where the answer lives (source file + section). Given: do not edit.",
+  "questions": [
+    {"id": "D01", "question": "Can a store cancel a promo day?", "source": "promo_rules_2015.md", "section": "Daily Promo"},
+    {"id": "D02", "question": "How many days ahead must a store ask to move a promo day?", "source": "promo_rules_2015.md", "section": "Daily Promo"},
+    {"id": "D03", "question": "Do discounts stack when Promo and Promo2 run on the same day?", "source": "promo_rules_2015.md", "section": "Combining promotions"},
+    {"id": "D04", "question": "Can a store run a promo on a state holiday?", "source": "promo_rules_2015.md", "section": "Holidays and promotions"},
+    {"id": "D05", "question": "How much history is needed before claiming a promotion works?", "source": "promo_rules_2015.md", "section": "Measuring promotion impact"},
+    {"id": "D06", "question": "Can a store leave Promo2?", "source": "promo_rules_2015.md", "section": "Promo2"},
+    {"id": "D07", "question": "Who must sign off Sunday opening and how early?", "source": "sop_store_operations_v4.2.txt", "section": "2. Opening hours"},
+    {"id": "D08", "question": "Can stores in railway stations keep extended hours?", "source": "sop_store_operations_v4.2.txt", "section": "2. Opening hours"},
+    {"id": "D09", "question": "How many extra cashiers are needed on promo days?", "source": "sop_store_operations_v4.2.txt", "section": "5. Staff planning"},
+    {"id": "D10", "question": "When must a closed day that is not a holiday be reported?", "source": "sop_store_operations_v4.2.txt", "section": "6. Refurbishment and unplanned closures"},
+    {"id": "D11", "question": "What happens if the tills differ by more than 20 euros?", "source": "sop_store_operations_v4.2.txt", "section": "7. Cash handling"},
+    {"id": "D12", "question": "What should a store do if the daily sales upload fails?", "source": "sop_competition_reporting_v6.1.txt", "section": "3. Daily reporting"},
+    {"id": "D13", "question": "When must a new competitor be reported?", "source": "sop_competition_reporting_v6.1.txt", "section": "1. New competitor nearby"},
+    {"id": "D14", "question": "How is sales per day calculated?", "source": "kpi_definitions.md", "section": "Sales per day"},
+    {"id": "D15", "question": "When does a store get a recovery plan?", "source": "kpi_definitions.md", "section": "Below forecast"},
+    {"id": "D16", "question": "How is promo day uplift measured?", "source": "kpi_definitions.md", "section": "Promo day uplift"},
+    {"id": "D17", "question": "What does the Customers column mean?", "source": "data_dictionary.csv", "section": "Customers"},
+    {"id": "D18", "question": "What do the StateHoliday letters a, b and c mean?", "source": "data_dictionary.csv", "section": "StateHoliday"},
+    {"id": "D19", "question": "Can store 262 run a promo before Christmas?", "source": "email_regional_office.txt", "section": "Christmas trading 2015 (from Regional Office North, 2015-06-02)"},
+    {"id": "D20", "question": "What time do North region stores close on 24 December?", "source": "email_regional_office.txt", "section": "Christmas trading 2015 (from Regional Office North, 2015-06-02)"}
+  ]
+}

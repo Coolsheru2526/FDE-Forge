@@ -1,0 +1,83 @@
+{
+ "note": "Day 19. Three short chats with a store manager. Each turn must keep the store and month of the chat.",
+ "chats": [
+  {
+   "id": "F1",
+   "turns": [
+    {
+     "message": "What were store 262 sales in July 2015?",
+     "route": "sales + documents",
+     "must_contain": [
+      "21730"
+     ]
+    },
+    {
+     "message": "And in June?",
+     "route": "sales + documents",
+     "must_contain": [
+      "20347"
+     ]
+    },
+    {
+     "message": "Was the promo uplift better then?",
+     "route": "sales + documents",
+     "must_contain": [
+      "5.7%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "turns": [
+    {
+     "message": "How many customers per day did store 1 have in June 2015?",
+     "route": "sales + documents",
+     "must_contain": [
+      "500"
+     ]
+    },
+    {
+     "message": "What about store 512?",
+     "route": "sales + documents",
+     "must_contain": [
+      "1444"
+     ]
+    },
+    {
+     "message": "And in January 2015?",
+     "route": "sales + documents",
+     "must_contain": [
+      "1282"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "turns": [
+    {
+     "message": "What were store 155 sales in March 2015?",
+     "route": "sales + documents",
+     "must_contain": [
+      "7153"
+     ]
+    },
+    {
+     "message": "And the promo day uplift?",
+     "route": "sales + documents",
+     "must_contain": [
+      "34.8%"
+     ]
+    },
+    {
+     "message": "What about April?",
+     "route": "sales + documents",
+     "must_contain": [
+      "30.7%"
+     ]
+    }
+   ]
+  }
+ ]
+}

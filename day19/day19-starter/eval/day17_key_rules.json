@@ -1,0 +1,18 @@
+{
+  "note": "Day 17. The client's key rules: each must reach the answer whole. Given: do not edit.",
+  "rules": [
+    "Stores cannot cancel a Promo day themselves.",
+    "To move a Promo day, ask the regional office at least three days ahead.",
+    "Discounts do not stack: the customer receives the better of the two prices.",
+    "A store must not run a store-level Promo on a state holiday unless the regional manager approves it in writing.",
+    "Use at least eight weeks of history before claiming a promotion works.",
+    "Sunday opening needs written sign-off from the regional manager at least ten days before.",
+    "On Promo days, roster at least one extra cashier for every 400 expected customers.",
+    "Report any closed day that is not a holiday as a refurbishment or an incident within 24 hours.",
+    "Differences above 20 euros must be reported to the area manager the same evening.",
+    "If the upload fails, call the IT service desk before 22:00 so the numbers reach the forecast the same night.",
+    "Closed days and days with zero sales are left out, so a store is not punished for a holiday closure.",
+    "Two months below forecast in a row trigger a recovery plan.",
+    "No store-level Promo may run between 20 and 31 December."
+  ]
+}

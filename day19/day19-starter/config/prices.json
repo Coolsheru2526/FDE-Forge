@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-11-03",
+  "currency": "USD",
+  "source": "Anthropic API price list. Check the provider's pricing page before you quote a client.",
+  "models": {
+    "claude-opus-5-5":   {"input_per_mtok": 4.00, "output_per_mtok": 20.00, "context_tokens": 1000000},
+    "claude-sonnet-5-5": {"input_per_mtok": 2.00, "output_per_mtok": 10.00, "context_tokens": 1000000},
+    "claude-haiku-5-5":  {"input_per_mtok": 0.10, "output_per_mtok": 0.50,  "context_tokens": 1000000},
+    "ollama-local":      {"input_per_mtok": 0.00, "output_per_mtok": 0.00,  "context_tokens": 4096}
+  },
+  "notes": {
+    "claude-haiku-5-5": "Price is for prompts up to 100K tokens.",
+    "ollama-local": "No token bill. You pay for the machine. 4096 is the num_ctx setting, not the model's limit."
+  }
+}
