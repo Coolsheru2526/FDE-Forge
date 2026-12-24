@@ -1,0 +1,21 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+results/*.json
+
+# Day 8 charts: rebuild with python -m src.eda_report
+results/charts/
+
+# Day 9: files the apps write while they run
+results/feedback.jsonl
+.chainlit/
+.files/
+
+# Day 11: coverage files
+.coverage
+htmlcov/
+coverage.xml
+
+# Day 18: the vector store is built on your laptop (python -m scripts.build_store)
+data/store/

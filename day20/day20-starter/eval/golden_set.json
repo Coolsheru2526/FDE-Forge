@@ -1,0 +1,738 @@
+{
+ "note": "Day 18 golden set: 50 client questions with the expected route, the evidence that must be found (source + section) and words the answer must contain. Given: do not edit.",
+ "kinds": {
+  "answer": "the assistant must answer, with the must_contain words",
+  "refuse": "the assistant must refuse (no evidence, or no sales rows)",
+  "clarify": "the assistant must ask which store and month"
+ },
+ "questions": [
+  {
+   "id": "G01",
+   "question": "Can a store cancel a promo day by itself?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Daily Promo"
+    }
+   ],
+   "must_contain": [
+    "cannot cancel"
+   ]
+  },
+  {
+   "id": "G02",
+   "question": "How many days ahead must a store ask to move a promo day?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Daily Promo"
+    }
+   ],
+   "must_contain": [
+    "three days"
+   ]
+  },
+  {
+   "id": "G03",
+   "question": "Who sets the daily promo days?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Daily Promo"
+    }
+   ],
+   "must_contain": [
+    "regional office"
+   ]
+  },
+  {
+   "id": "G04",
+   "question": "Do the Promo and Promo2 discounts stack?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Combining promotions"
+    }
+   ],
+   "must_contain": [
+    "do not stack"
+   ]
+  },
+  {
+   "id": "G05",
+   "question": "Are loyalty-card points earned on promo prices?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Combining promotions"
+    }
+   ],
+   "must_contain": [
+    "loyalty-card points"
+   ]
+  },
+  {
+   "id": "G06",
+   "question": "Can we run a promo on a state holiday?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Holidays and promotions"
+    }
+   ],
+   "must_contain": [
+    "regional manager approves"
+   ]
+  },
+  {
+   "id": "G07",
+   "question": "Are promotions allowed during school holidays?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Holidays and promotions"
+    }
+   ],
+   "must_contain": [
+    "allowed"
+   ]
+  },
+  {
+   "id": "G08",
+   "question": "How long must a store stay in Promo2 after it joins?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Promo2"
+    }
+   ],
+   "must_contain": [
+    "one full year"
+   ]
+  },
+  {
+   "id": "G09",
+   "question": "Who approves leaving Promo2?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Promo2"
+    }
+   ],
+   "must_contain": [
+    "marketing team"
+   ]
+  },
+  {
+   "id": "G10",
+   "question": "How much history do we need before claiming a promotion works?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "promo_rules_2015.md",
+     "section": "Measuring promotion impact"
+    }
+   ],
+   "must_contain": [
+    "eight weeks"
+   ]
+  },
+  {
+   "id": "G11",
+   "question": "What are the normal opening hours of a store?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "2. Opening hours"
+    }
+   ],
+   "must_contain": [
+    "08:00 to 20:00"
+   ]
+  },
+  {
+   "id": "G12",
+   "question": "Who must sign off Sunday opening?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "2. Opening hours"
+    }
+   ],
+   "must_contain": [
+    "regional manager"
+   ]
+  },
+  {
+   "id": "G13",
+   "question": "Can a store in a railway station stay open longer?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "2. Opening hours"
+    }
+   ],
+   "must_contain": [
+    "railway stations"
+   ]
+  },
+  {
+   "id": "G14",
+   "question": "May stores in tourist areas open on a state holiday?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "3. State holidays"
+    }
+   ],
+   "must_contain": [
+    "area manager"
+   ]
+  },
+  {
+   "id": "G15",
+   "question": "Why must every closed day be recorded with a reason?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "3. State holidays"
+    }
+   ],
+   "must_contain": [
+    "data errors"
+   ]
+  },
+  {
+   "id": "G16",
+   "question": "What should stores near parks stock up on during school holidays?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "4. School holidays"
+    }
+   ],
+   "must_contain": [
+    "sun care"
+   ]
+  },
+  {
+   "id": "G17",
+   "question": "How far in advance are staff rosters published?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "5. Staff planning"
+    }
+   ],
+   "must_contain": [
+    "14 days"
+   ]
+  },
+  {
+   "id": "G18",
+   "question": "How many extra cashiers do we need on promo days?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "5. Staff planning"
+    }
+   ],
+   "must_contain": [
+    "400 expected customers"
+   ]
+  },
+  {
+   "id": "G19",
+   "question": "For how many shifts does a new colleague shadow someone?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "5. Staff planning"
+    }
+   ],
+   "must_contain": [
+    "three shifts"
+   ]
+  },
+  {
+   "id": "G20",
+   "question": "When must a refurbishment notice go up at the entrance?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "6. Refurbishment and unplanned closures"
+    }
+   ],
+   "must_contain": [
+    "two weeks"
+   ]
+  },
+  {
+   "id": "G21",
+   "question": "Who counts the tills at closing?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "7. Cash handling"
+    }
+   ],
+   "must_contain": [
+    "two staff members"
+   ]
+  },
+  {
+   "id": "G22",
+   "question": "Who do I tell about a till difference above 20 euros?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_store_operations_v4.2.txt",
+     "section": "7. Cash handling"
+    }
+   ],
+   "must_contain": [
+    "area manager"
+   ]
+  },
+  {
+   "id": "G23",
+   "question": "What should I do if the daily sales upload fails?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_competition_reporting_v6.1.txt",
+     "section": "3. Daily reporting"
+    }
+   ],
+   "must_contain": [
+    "IT service desk"
+   ]
+  },
+  {
+   "id": "G24",
+   "question": "When must I report a new rival store nearby?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_competition_reporting_v6.1.txt",
+     "section": "1. New competitor nearby"
+    }
+   ],
+   "must_contain": [
+    "within one week"
+   ]
+  },
+  {
+   "id": "G25",
+   "question": "Should we cut our prices when a competitor opens nearby?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "sop_competition_reporting_v6.1.txt",
+     "section": "2. Responding to competition"
+    }
+   ],
+   "must_contain": [
+    "price war"
+   ]
+  },
+  {
+   "id": "G26",
+   "question": "How is sales per day calculated?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "kpi_definitions.md",
+     "section": "Sales per day"
+    }
+   ],
+   "must_contain": [
+    "open days with sales above zero"
+   ]
+  },
+  {
+   "id": "G27",
+   "question": "What does sales per customer show?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "kpi_definitions.md",
+     "section": "Sales per customer"
+    }
+   ],
+   "must_contain": [
+    "average basket"
+   ]
+  },
+  {
+   "id": "G28",
+   "question": "When is a store below forecast?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "kpi_definitions.md",
+     "section": "Below forecast"
+    }
+   ],
+   "must_contain": [
+    "10 percent"
+   ]
+  },
+  {
+   "id": "G29",
+   "question": "How should euros be rounded in reports?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "kpi_definitions.md",
+     "section": "Rounding"
+    }
+   ],
+   "must_contain": [
+    "whole numbers"
+   ]
+  },
+  {
+   "id": "G30",
+   "question": "What does the StateHoliday value b mean?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "data_dictionary.csv",
+     "section": "StateHoliday"
+    }
+   ],
+   "must_contain": [
+    "Easter"
+   ]
+  },
+  {
+   "id": "G31",
+   "question": "What does Assortment c mean?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "data_dictionary.csv",
+     "section": "Assortment"
+    }
+   ],
+   "must_contain": [
+    "extended"
+   ]
+  },
+  {
+   "id": "G32",
+   "question": "What does an empty CompetitionDistance mean?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "data_dictionary.csv",
+     "section": "CompetitionDistance"
+    }
+   ],
+   "must_contain": [
+    "unknown"
+   ]
+  },
+  {
+   "id": "G33",
+   "question": "When do North region stores close on 24 December 2015?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "email_regional_office.txt",
+     "section": "Christmas trading 2015 (from Regional Office North, 2015-06-02)"
+    }
+   ],
+   "must_contain": [
+    "16:00"
+   ]
+  },
+  {
+   "id": "G34",
+   "question": "Can a North region store run a promo on 23 December 2015?",
+   "kind": "answer",
+   "route": "documents",
+   "expect": [
+    {
+     "source": "email_regional_office.txt",
+     "section": "Christmas trading 2015 (from Regional Office North, 2015-06-02)"
+    }
+   ],
+   "must_contain": [
+    "20 and 31 December"
+   ]
+  },
+  {
+   "id": "G35",
+   "question": "What were store 262 sales in July 2015?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 262, 2015-07"
+    }
+   ],
+   "must_contain": [
+    "21730"
+   ]
+  },
+  {
+   "id": "G36",
+   "question": "How many customers per day did store 1 have in June 2015?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 1, 2015-06"
+    }
+   ],
+   "must_contain": [
+    "500"
+   ]
+  },
+  {
+   "id": "G37",
+   "question": "What was the promo day uplift for store 155 in March 2015?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 155, 2015-03"
+    }
+   ],
+   "must_contain": [
+    "34.8%"
+   ]
+  },
+  {
+   "id": "G38",
+   "question": "What were the average sales per day for store 512 in January 2015?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 512, 2015-01"
+    }
+   ],
+   "must_contain": [
+    "5783"
+   ]
+  },
+  {
+   "id": "G39",
+   "question": "What were store 183 sales in May 2015?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 183, 2015-05"
+    }
+   ],
+   "must_contain": [
+    "5257"
+   ]
+  },
+  {
+   "id": "G40",
+   "question": "What were store 262 sales in December 2014?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 262, 2014-12"
+    }
+   ],
+   "must_contain": [
+    "24246"
+   ]
+  },
+  {
+   "id": "G41",
+   "question": "What was the promo day uplift for store 262 in July 2015, and does it prove the promo worked?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 262, 2015-07"
+    },
+    {
+     "source": "kpi_definitions.md",
+     "section": "Promo day uplift"
+    }
+   ],
+   "must_contain": [
+    "4.2%",
+    "association"
+   ]
+  },
+  {
+   "id": "G42",
+   "question": "What was store 1's promo day uplift in July 2015, and how is the uplift measured?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 1, 2015-07"
+    },
+    {
+     "source": "kpi_definitions.md",
+     "section": "Promo day uplift"
+    }
+   ],
+   "must_contain": [
+    "27.6%",
+    "same month"
+   ]
+  },
+  {
+   "id": "G43",
+   "question": "What were store 262 sales in December 2014, and can it run a promo on 23 December 2015?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 262, 2014-12"
+    },
+    {
+     "source": "email_regional_office.txt",
+     "section": "Christmas trading 2015 (from Regional Office North, 2015-06-02)"
+    }
+   ],
+   "must_contain": [
+    "24246",
+    "20 and 31 December"
+   ]
+  },
+  {
+   "id": "G44",
+   "question": "How many customers per day did store 512 have in January 2015, and how is customers per day calculated?",
+   "kind": "answer",
+   "route": "sales + documents",
+   "expect": [
+    {
+     "source": "train_eda.csv",
+     "section": "Store 512, 2015-01"
+    },
+    {
+     "source": "kpi_definitions.md",
+     "section": "Customers per day"
+    }
+   ],
+   "must_contain": [
+    "1282",
+    "open days with sales above zero"
+   ]
+  },
+  {
+   "id": "G45",
+   "question": "What were store 7 sales in July 2015?",
+   "kind": "refuse",
+   "route": "no data",
+   "expect": [],
+   "must_contain": []
+  },
+  {
+   "id": "G46",
+   "question": "What were store 262 sales last month?",
+   "kind": "clarify",
+   "route": "clarify",
+   "expect": [],
+   "must_contain": []
+  },
+  {
+   "id": "G47",
+   "question": "How much did my store sell in July 2015?",
+   "kind": "clarify",
+   "route": "clarify",
+   "expect": [],
+   "must_contain": []
+  },
+  {
+   "id": "G48",
+   "question": "What will store 262 sell next week?",
+   "kind": "refuse",
+   "route": "documents",
+   "expect": [],
+   "must_contain": []
+  },
+  {
+   "id": "G49",
+   "question": "What is the Rossmann share price today?",
+   "kind": "refuse",
+   "route": "documents",
+   "expect": [],
+   "must_contain": []
+  },
+  {
+   "id": "G50",
+   "question": "What is the phone number of the IT service desk?",
+   "kind": "refuse",
+   "route": "documents",
+   "expect": [],
+   "must_contain": []
+  }
+ ]
+}

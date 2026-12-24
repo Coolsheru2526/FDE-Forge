@@ -1,0 +1,17 @@
+COMPETITION AND REPORTING SOP
+Version 6.1
+Exported from SOP_Competition_Reporting_v6.1.pdf
+
+=== Page 1 ===
+1. New competitor nearby
+If a rival store opens within 2 km, report a new competitor to the regional analyst within one week so CompetitionDistance can be updated. Include the competitor's name, address and opening date.
+
+2. Responding to competition
+Do not start your own price war. The regional office decides on any local promotions in response to a competitor.
+
+=== Page 2 ===
+3. Daily reporting
+Daily sales and customer counts are uploaded automatically at closing. Do not edit them by hand. If the upload fails, call the IT service desk before 22:00 so the numbers reach the forecast the same night.
+
+4. Monthly store review
+Each month the area manager reviews sales against forecast, staffing costs and stock losses with the store manager. A store below forecast for two months running gets a recovery plan.

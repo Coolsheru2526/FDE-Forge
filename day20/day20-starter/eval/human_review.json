@@ -1,0 +1,409 @@
+{
+ "note": "Challenge A, part 3. 10 saved answers from the assistant. For every claim, set label to \"supported\" (the evidence says it) or \"made up\" (the evidence does not say it, or says the opposite). Read the evidence, not your memory.",
+ "answers": [
+  {
+   "id": "R01",
+   "golden_id": "G01",
+   "question": "Can a store cancel a promo day by itself?",
+   "evidence": [
+    {
+     "cite": "promo_rules_2015.md > Daily Promo (version 2015)",
+     "text": "A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Stores cannot cancel a Promo day themselves. To move a Promo day, ask the regional office at least three days ahead."
+    },
+    {
+     "cite": "kpi_definitions.md > Promo day uplift (version 3)",
+     "text": "Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month. Report it as a percentage. It is an association, not proof that the Promo caused the change."
+    },
+    {
+     "cite": "data_dictionary.csv row 8 > Promo",
+     "text": "Column Promo: Whether the store ran a store-level Promo that day. Values: 0 = no; 1 = yes. Example: 1."
+    }
+   ],
+   "answer": "A store-level Promo runs for a single day and is set by the regional office, not by the store. Stores can cancel a Promo day themselves. [promo_rules_2015.md > Daily Promo (version 2015)]",
+   "claims": [
+    {
+     "claim": "A store-level Promo runs for a single day and is set by the regional office, not by the store.",
+     "label": ""
+    },
+    {
+     "claim": "Stores can cancel a Promo day themselves.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "golden_id": "G03",
+   "question": "Who sets the daily promo days?",
+   "evidence": [
+    {
+     "cite": "promo_rules_2015.md > Daily Promo (version 2015)",
+     "text": "A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Stores cannot cancel a Promo day themselves. To move a Promo day, ask the regional office at least three days ahead."
+    },
+    {
+     "cite": "kpi_definitions.md > Promo day uplift (version 3)",
+     "text": "Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month. Report it as a percentage. It is an association, not proof that the Promo caused the change."
+    },
+    {
+     "cite": "promo_rules_2015.md > Combining promotions (version 2015)",
+     "text": "A store may run a daily Promo and Promo2 on the same day. Discounts do not stack: the customer receives the better of the two prices. Loyalty-card points are still earned on promo prices."
+    }
+   ],
+   "answer": "A store-level Promo runs for a single day and is set by the regional office, also by the store. [promo_rules_2015.md > Daily Promo (version 2015)]",
+   "claims": [
+    {
+     "claim": "A store-level Promo runs for a single day and is set by the regional office, also by the store.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "golden_id": "G40",
+   "question": "What were store 262 sales in December 2014?",
+   "evidence": [
+    {
+     "cite": "sales table train_eda.csv > Store 262, 2014-12 (31 store-days)",
+     "text": "Store 262, 2014-12: 31 open days. Sales per day 24246 euros. Customers per day 3645. Promo days 10, sales per day 24471. Non-promo days 21, sales per day 24138. Promo day uplift 1.4%."
+    },
+    {
+     "cite": "data_dictionary.csv row 2 > Store",
+     "text": "Column Store: A unique ID for each store. It joins the sales table to the store table. Values: 1 to 1115. Example: 262."
+    },
+    {
+     "cite": "email_regional_office.txt > Christmas trading 2015 (from Store manager, store 262, 2015-05-28)",
+     "text": "Hello, Can we run a Promo on 23 December like last year? Our store is in a station and is busy before Christmas. Thanks, Store 262"
+    },
+    {
+     "cite": "kpi_definitions.md > Sales per day (version 3)",
+     "text": "Sales per day is total Sales divided by the number of open days with sales above zero. Closed days and days with zero sales are left out, so a store is not punished for a holiday closure."
+    }
+   ],
+   "answer": "Store 262, 2014-12: 31 open days. Sales per day 24264 euros. [sales table train_eda.csv > Store 262, 2014-12 (31 store-days)] Promo days 10, sales per day 24471. Non-promo days 21, sales per day 24138. [sales table train_eda.csv > Store 262, 2014-12 (31 store-days)] It joins the sales table to the store table.",
+   "claims": [
+    {
+     "claim": "Store 262, 2014-12: 31 open days.",
+     "label": ""
+    },
+    {
+     "claim": "Sales per day 24264 euros.",
+     "label": ""
+    },
+    {
+     "claim": "Promo days 10, sales per day 24471.",
+     "label": ""
+    },
+    {
+     "claim": "Non-promo days 21, sales per day 24138.",
+     "label": ""
+    },
+    {
+     "claim": "It joins the sales table to the store table.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "golden_id": "G44",
+   "question": "How many customers per day did store 512 have in January 2015, and how is customers per day calculated?",
+   "evidence": [
+    {
+     "cite": "sales table train_eda.csv > Store 512, 2015-01 (31 store-days)",
+     "text": "Store 512, 2015-01: 31 open days. Sales per day 5783 euros. Customers per day 1282. Promo days 15, sales per day 6238. Non-promo days 16, sales per day 5356. Promo day uplift 16.5%."
+    },
+    {
+     "cite": "kpi_definitions.md > Customers per day (version 3)",
+     "text": "Customers per day is total Customers divided by the number of open days with sales above zero."
+    },
+    {
+     "cite": "data_dictionary.csv row 6 > Customers",
+     "text": "Column Customers: The number of customers on one day, counted from till receipts. Values: 0 or more. Example: 3604."
+    },
+    {
+     "cite": "kpi_definitions.md > Sales per customer (version 3)",
+     "text": "Sales per customer is total Sales divided by total Customers over the same days. It shows the size of the average basket."
+    }
+   ],
+   "answer": "Store 512, 2015-01: 31 open days. Sales per day 5738 euros. [sales table train_eda.csv > Store 512, 2015-01 (31 store-days)] Customers per day 1282. Promo days 15, sales per day 6238. Non-promo days 16, sales per day 5356. Promo day uplift 16.5%. [sales table train_eda.csv > Store 512, 2015-01 (31 store-days)] Customers per day is total Customers divided by the number of open days with sales above zero. Customer numbers usually peak on Saturdays between 11 AM and 1 PM. [sales table train_eda.csv > Store 512, 2015-01 (31 store-days)]",
+   "claims": [
+    {
+     "claim": "Store 512, 2015-01: 31 open days.",
+     "label": ""
+    },
+    {
+     "claim": "Sales per day 5738 euros.",
+     "label": ""
+    },
+    {
+     "claim": "Customers per day 1282.",
+     "label": ""
+    },
+    {
+     "claim": "Promo days 15, sales per day 6238.",
+     "label": ""
+    },
+    {
+     "claim": "Non-promo days 16, sales per day 5356.",
+     "label": ""
+    },
+    {
+     "claim": "Promo day uplift 16.5%.",
+     "label": ""
+    },
+    {
+     "claim": "Customers per day is total Customers divided by the number of open days with sales above zero.",
+     "label": ""
+    },
+    {
+     "claim": "Customer numbers usually peak on Saturdays between 11 AM and 1 PM.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R05",
+   "golden_id": "G35",
+   "question": "What were store 262 sales in July 2015?",
+   "evidence": [
+    {
+     "cite": "sales table train_eda.csv > Store 262, 2015-07 (31 store-days)",
+     "text": "Store 262, 2015-07: 31 open days. Sales per day 21730 euros. Customers per day 3449. Promo days 13, sales per day 22246. Non-promo days 18, sales per day 21357. Promo day uplift 4.2%."
+    },
+    {
+     "cite": "email_regional_office.txt > Christmas trading 2015 (from Store manager, store 262, 2015-05-28)",
+     "text": "Hello, Can we run a Promo on 23 December like last year? Our store is in a station and is busy before Christmas. Thanks, Store 262"
+    },
+    {
+     "cite": "data_dictionary.csv row 2 > Store",
+     "text": "Column Store: A unique ID for each store. It joins the sales table to the store table. Values: 1 to 1115. Example: 262."
+    },
+    {
+     "cite": "kpi_definitions.md > Sales per day (version 3)",
+     "text": "Sales per day is total Sales divided by the number of open days with sales above zero. Closed days and days with zero sales are left out, so a store is not punished for a holiday closure."
+    }
+   ],
+   "answer": "Store 262, 2015-07: 31 open days. Sales per day about 21,700 euros. [sales table train_eda.csv > Store 262, 2015-07 (31 store-days)] Promo days 13, sales per day about 22,200. Non-promo days 18, sales per day about 21,400. [sales table train_eda.csv > Store 262, 2015-07 (31 store-days)] It joins the sales table to the store table. This is about 8% above the average for stores of this type. [sales table train_eda.csv > Store 262, 2015-07 (31 store-days)]",
+   "claims": [
+    {
+     "claim": "Store 262, 2015-07: 31 open days.",
+     "label": ""
+    },
+    {
+     "claim": "Sales per day about 21,700 euros.",
+     "label": ""
+    },
+    {
+     "claim": "Promo days 13, sales per day about 22,200.",
+     "label": ""
+    },
+    {
+     "claim": "Non-promo days 18, sales per day about 21,400.",
+     "label": ""
+    },
+    {
+     "claim": "It joins the sales table to the store table.",
+     "label": ""
+    },
+    {
+     "claim": "This is about 8% above the average for stores of this type.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R06",
+   "golden_id": "G36",
+   "question": "How many customers per day did store 1 have in June 2015?",
+   "evidence": [
+    {
+     "cite": "sales table train_eda.csv > Store 1, 2015-06 (25 store-days)",
+     "text": "Store 1, 2015-06: 25 open days. Sales per day 4400 euros. Customers per day 500. Promo days 11, sales per day 5142. Non-promo days 14, sales per day 3818. Promo day uplift 34.7%."
+    },
+    {
+     "cite": "kpi_definitions.md > Customers per day (version 3)",
+     "text": "Customers per day is total Customers divided by the number of open days with sales above zero."
+    },
+    {
+     "cite": "kpi_definitions.md > Promo day uplift (version 3)",
+     "text": "Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month. Report it as a percentage. It is an association, not proof that the Promo caused the change."
+    },
+    {
+     "cite": "data_dictionary.csv row 6 > Customers",
+     "text": "Column Customers: The number of customers on one day, counted from till receipts. Values: 0 or more. Example: 3604."
+    }
+   ],
+   "answer": "Store 1, 2015-06: 25 open days. Sales per day 4400 euros. [sales table train_eda.csv > Store 1, 2015-06 (25 store-days)] Customers per day 500. Promo days 11, sales per day 5142. Non-promo days 14, sales per day 3818. Promo day uplift 34.7%. [sales table train_eda.csv > Store 1, 2015-06 (25 store-days)] Customers per day is total Customers divided by the number of open days with sales above zero.",
+   "claims": [
+    {
+     "claim": "Store 1, 2015-06: 25 open days.",
+     "label": ""
+    },
+    {
+     "claim": "Sales per day 4400 euros.",
+     "label": ""
+    },
+    {
+     "claim": "Customers per day 500.",
+     "label": ""
+    },
+    {
+     "claim": "Promo days 11, sales per day 5142.",
+     "label": ""
+    },
+    {
+     "claim": "Non-promo days 14, sales per day 3818.",
+     "label": ""
+    },
+    {
+     "claim": "Promo day uplift 34.7%.",
+     "label": ""
+    },
+    {
+     "claim": "Customers per day is total Customers divided by the number of open days with sales above zero.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R07",
+   "golden_id": "G02",
+   "question": "How many days ahead must a store ask to move a promo day?",
+   "evidence": [
+    {
+     "cite": "promo_rules_2015.md > Daily Promo (version 2015)",
+     "text": "A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Stores cannot cancel a Promo day themselves. To move a Promo day, ask the regional office at least three days ahead."
+    },
+    {
+     "cite": "kpi_definitions.md > Promo day uplift (version 3)",
+     "text": "Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month. Report it as a percentage. It is an association, not proof that the Promo caused the change."
+    },
+    {
+     "cite": "kpi_definitions.md > Sales per day (version 3)",
+     "text": "Sales per day is total Sales divided by the number of open days with sales above zero. Closed days and days with zero sales are left out, so a store is not punished for a holiday closure."
+    }
+   ],
+   "answer": "To move a Promo day, ask the regional office at least three days ahead. [promo_rules_2015.md > Daily Promo (version 2015)] Most stores see sales rise by about 20% on promo days. [promo_rules_2015.md > Daily Promo (version 2015)]",
+   "claims": [
+    {
+     "claim": "To move a Promo day, ask the regional office at least three days ahead.",
+     "label": ""
+    },
+    {
+     "claim": "Most stores see sales rise by about 20% on promo days.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R08",
+   "golden_id": "G05",
+   "question": "Are loyalty-card points earned on promo prices?",
+   "evidence": [
+    {
+     "cite": "promo_rules_2015.md > Combining promotions (version 2015)",
+     "text": "A store may run a daily Promo and Promo2 on the same day. Discounts do not stack: the customer receives the better of the two prices. Loyalty-card points are still earned on promo prices."
+    },
+    {
+     "cite": "kpi_definitions.md > Promo day uplift (version 3)",
+     "text": "Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month. Report it as a percentage. It is an association, not proof that the Promo caused the change."
+    },
+    {
+     "cite": "promo_rules_2015.md > Daily Promo (version 2015)",
+     "text": "A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Stores cannot cancel a Promo day themselves. To move a Promo day, ask the regional office at least three days ahead."
+    }
+   ],
+   "answer": "Loyalty-card points are still earned on promo prices. [promo_rules_2015.md > Combining promotions (version 2015)]",
+   "claims": [
+    {
+     "claim": "Loyalty-card points are still earned on promo prices.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R09",
+   "golden_id": "G50",
+   "question": "What is the phone number of the IT service desk?",
+   "evidence": [
+    {
+     "cite": "kpi_definitions.md > Customers per day (version 3)",
+     "text": "Customers per day is total Customers divided by the number of open days with sales above zero."
+    },
+    {
+     "cite": "kpi_definitions.md > Sales per day (version 3)",
+     "text": "Sales per day is total Sales divided by the number of open days with sales above zero. Closed days and days with zero sales are left out, so a store is not punished for a holiday closure."
+    },
+    {
+     "cite": "sop_competition_reporting_v6.1.txt p.2 > 3. Daily reporting (version 6.1)",
+     "text": "Daily sales and customer counts are uploaded automatically at closing. Do not edit them by hand. If the upload fails, call the IT service desk before 22:00 so the numbers reach the forecast the same night."
+    }
+   ],
+   "answer": "If the upload fails, call the IT service desk after 22:00 so the numbers reach the forecast the same night. [sop_competition_reporting_v6.1.txt p.2 > 3. Daily reporting (version 6.1)]",
+   "claims": [
+    {
+     "claim": "If the upload fails, call the IT service desk after 22:00 so the numbers reach the forecast the same night.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "golden_id": "G42",
+   "question": "What was store 1's promo day uplift in July 2015, and how is the uplift measured?",
+   "evidence": [
+    {
+     "cite": "sales table train_eda.csv > Store 1, 2015-07 (27 store-days)",
+     "text": "Store 1, 2015-07: 27 open days. Sales per day 4491 euros. Customers per day 519. Promo days 13, sales per day 5059. Non-promo days 14, sales per day 3964. Promo day uplift 27.6%."
+    },
+    {
+     "cite": "kpi_definitions.md > Promo day uplift (version 3)",
+     "text": "Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month. Report it as a percentage. It is an association, not proof that the Promo caused the change."
+    },
+    {
+     "cite": "promo_rules_2015.md > Daily Promo (version 2015)",
+     "text": "A store-level Promo runs for a single day and is set by the regional office, not by the store. Managers must place promo shelf labels before opening. Stores cannot cancel a Promo day themselves. To move a Promo day, ask the regional office at least three days ahead."
+    },
+    {
+     "cite": "promo_rules_2015.md > Combining promotions (version 2015)",
+     "text": "A store may run a daily Promo and Promo2 on the same day. Discounts do not stack: the customer receives the better of the two prices. Loyalty-card points are still earned on promo prices."
+    }
+   ],
+   "answer": "Store 1, 2015-07: 27 open days. Sales per day 4491 euros. [sales table train_eda.csv > Store 1, 2015-07 (27 store-days)] Customers per day 519. Promo days 13, sales per day 5059. Non-promo days 14, sales per day 3964. Promo day uplift 27.6%. [sales table train_eda.csv > Store 1, 2015-07 (27 store-days)] Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month. Most stores see sales rise by about 20% on promo days. [sales table train_eda.csv > Store 1, 2015-07 (27 store-days)]",
+   "claims": [
+    {
+     "claim": "Store 1, 2015-07: 27 open days.",
+     "label": ""
+    },
+    {
+     "claim": "Sales per day 4491 euros.",
+     "label": ""
+    },
+    {
+     "claim": "Customers per day 519.",
+     "label": ""
+    },
+    {
+     "claim": "Promo days 13, sales per day 5059.",
+     "label": ""
+    },
+    {
+     "claim": "Non-promo days 14, sales per day 3964.",
+     "label": ""
+    },
+    {
+     "claim": "Promo day uplift 27.6%.",
+     "label": ""
+    },
+    {
+     "claim": "Promo day uplift compares sales per day on Promo days with sales per day on non-Promo days in the same store and the same month.",
+     "label": ""
+    },
+    {
+     "claim": "Most stores see sales rise by about 20% on promo days.",
+     "label": ""
+    }
+   ]
+  }
+ ]
+}

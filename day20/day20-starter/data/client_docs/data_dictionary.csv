@@ -1,0 +1,15 @@
+column,meaning,values,example
+Store,A unique ID for each store. It joins the sales table to the store table.,1 to 1115,262
+Date,The calendar day of the record.,YYYY-MM-DD,2015-07-31
+DayOfWeek,The day of the week.,1 = Monday to 7 = Sunday,5
+Sales,"The turnover of a store on one day, in euros. Days with Open = 0 always have 0 sales.",0 or more,5263
+Customers,"The number of customers on one day, counted from till receipts.",0 or more,3604
+Open,Whether the store was open that day.,0 = closed; 1 = open,1
+Promo,Whether the store ran a store-level Promo that day.,0 = no; 1 = yes,1
+StateHoliday,"Whether the day was a state holiday, and which kind.",a = public holiday; b = Easter; c = Christmas; 0 = none,0
+SchoolHoliday,Whether public schools near the store were closed that day.,0 = no; 1 = yes,1
+StoreType,The store model. The meaning of each letter is not published.,"a, b, c or d",b
+Assortment,The range of products the store sells.,a = basic; b = extra; c = extended,a
+CompetitionDistance,The distance in metres to the nearest rival store.,metres; empty = unknown,1270
+Promo2,Whether the store takes part in the continuing Promo2 promotion.,0 = no; 1 = yes,0
+PromoInterval,The months in which Promo2 restarts for that store.,"for example Feb,May,Aug,Nov",

@@ -1,0 +1,55 @@
+{
+ "note": "Day 18 capstone: the client's 6 questions for the upgraded assistant, asked AFTER the store has the new SOP v4.3. Given: do not edit.",
+ "questions": [
+  {
+   "id": "K1",
+   "question": "Who must sign off Sunday opening, and how early?",
+   "must_contain": [
+    "fourteen days"
+   ],
+   "source_has": "version 4.3",
+   "refused": false
+  },
+  {
+   "id": "K2",
+   "question": "What were store 262 sales in July 2015?",
+   "must_contain": [
+    "21730"
+   ],
+   "source_has": "sales table",
+   "refused": false
+  },
+  {
+   "id": "K3",
+   "question": "Above what till difference must I tell the area manager?",
+   "must_contain": [
+    "10 euros"
+   ],
+   "source_has": "version 4.3",
+   "refused": false
+  },
+  {
+   "id": "K4",
+   "question": "Can store 262 run a promo on 23 December 2015?",
+   "must_contain": [
+    "20 and 31 December"
+   ],
+   "source_has": "Regional Office North",
+   "refused": false
+  },
+  {
+   "id": "K5",
+   "question": "What were store 7 sales in July 2015?",
+   "must_contain": [],
+   "source_has": "",
+   "refused": true
+  },
+  {
+   "id": "K6",
+   "question": "What will store 262 sell next week?",
+   "must_contain": [],
+   "source_has": "",
+   "refused": true
+  }
+ ]
+}
